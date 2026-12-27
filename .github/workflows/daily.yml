@@ -2,7 +2,6 @@ name: Prism daily
 on:
   workflow_dispatch:
   schedule:
-    - cron: '47 22 * * *'
     - cron: '23 0 * * *'
     - cron: '43 3 * * *'
   push:
@@ -15,6 +14,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    outputs:
+      mode: ${{ steps.decision.outputs.mode }}
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
@@ -24,21 +25,25 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Verify daily publication before fallback
+        id: decision
+        run: python3 pipeline/decide.py
       - name: Refresh papers, code and business news
-        if: github.event_name != 'push'
+        if: steps.decision.outputs.mode == 'collect'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 pipeline/update.py
       - name: Prepare daily motion banner
-        if: github.event_name != 'push'
+        if: steps.decision.outputs.mode == 'collect'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 pipeline/pulse.py
       - name: Validate and assemble the edition
+        if: steps.decision.outputs.mode != 'skip'
         run: python3 pipeline/build.py
       - name: Save validated archive
-        if: github.event_name != 'push'
+        if: steps.decision.outputs.mode == 'collect'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -53,11 +58,13 @@ jobs:
             git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v5
+        if: steps.decision.outputs.mode != 'skip'
         with:
           path: www
           retention-days: 1
   deploy:
     needs: publish
+    if: needs.publish.outputs.mode != 'skip'
     permissions:
       pages: write
       id-token: write

@@ -81,6 +81,8 @@ def coverage(candidates):
             if not k.startswith(("arxiv/","github.com/")) or len(row["url"])>700:continue
             if k in indexed and row["date"]<indexed[k]["date"]:continue
             item={n:row[n] for n in ("title","section","kind","date","url","source","score","tags")}
+            if row.get("via") and row.get("viaUrl"):
+                item.update(via=row["via"],viaUrl=row["viaUrl"])
             if isinstance(row.get("stars"),int):item["stars"]=row["stars"]
             item.update(links=[l for l in row["links"] if key(l["url"]).startswith(("github.com/","arxiv/"))],
                 summary="",insight="",original=row["title"],seen=0,saved=0,day=DAY)
@@ -172,11 +174,12 @@ def run():
     patents.save_index(candidates,DAY)
     coverage(candidates)
     radar.update(DAY,issue["items"])
+    if issue.get("producer")!="codex":issue["producer"]="github"
     issue["checked"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     issue["note"]="" if model_state in ("ready","no candidates") else "自动摘要暂不可用，本次仅收录已核实的稿件。"
     if not issue["items"] and rejects:
         issue["note"]="候选内容未通过本次筛选，保留最近一期。"
-    report=dict(day=DAY,checked=issue["checked"],attempted=len(collect.health),available=successes,
+    report=dict(day=DAY,producer=issue["producer"],community=collect.community_report,checked=issue["checked"],attempted=len(collect.health),available=successes,
         candidates=len(candidates),before=before,editorial=verified,automated=sum(approved.values()),
         counts=dict(Counter(r["kind"] for r in issue["items"])),total=len(issue["items"]),
         failedSources=sorted(k for k,v in collect.health.items() if v<0),engine=model_state,summaryRequests=attempts,summaryResponses=responses,skipped=rejects)

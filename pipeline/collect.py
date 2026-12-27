@@ -17,6 +17,7 @@ from html.parser import HTMLParser
 import radar
 
 health: dict[str, int] = {}
+community_report = {}
 CST = dt.timezone(dt.timedelta(hours=8))
 FEEDS = {
     "IT之家": "https://www.ithome.com/rss/",
@@ -473,7 +474,43 @@ def collect() -> list[dict]:
             address = re.sub(r"v[0-9]+$", "", address)
             row["url"] = address
         unique.setdefault(address, row)
-    return list(unique.values())
+    import curated_motion, curated_imaging, community_papers
+    from build import key
+    direct={key(x["url"]):x for x in unique.values()}
+    stats={}
+    extra=set()
+    community_report.clear()
+    for module in (community_papers,curated_motion,curated_imaging):
+        if module==curated_motion:time.sleep(3.3)
+        try:linked=module.collect(today)
+        except Exception as e:
+            print("Community check failed",module.__name__,type(e).__name__)
+            health[module.__name__]=-1
+            continue
+        for name,n in module.health.items():
+            health[name]=n
+            stats[name]={"hits":0,"extra":0,"available":n>=0}
+        for row in linked:
+            if row.get("via")==curated_imaging.VIA:
+                name=row["source"]
+            else:name=row["via"]
+            try:k=key(row["url"])
+            except ValueError:continue
+            stats[name]["hits"]+=1
+            if k not in direct:
+                stats[name]["extra"]+=1
+                direct[k]=row
+                extra.add(k)
+            else:
+                old=direct[k]
+                old.setdefault("via",row["via"])
+                old.setdefault("viaUrl",row["viaUrl"])
+                for link in row["links"]:
+                    if link["url"] not in [l["url"] for l in old["links"]]:old["links"].append(link)
+    details=[{n:x[n] for n in ("url","title","kind","section","via","date","viaUrl","source")} for k,x in direct.items() if k in extra]
+    community_report.update(day=today.isoformat(),counts=stats,additional=details)
+    print("Community supplement:",len(details),"unique additions")
+    return list(direct.values())
 
 
 if __name__ == "__main__":
