@@ -2,6 +2,7 @@
   "day": "2026-12-28",
   "checked": "2026-12-27T18:03:32+00:00",
   "note": "",
+  "starterCount": 24,
   "items": [
     {
       "section": "motion",
@@ -690,9 +691,10 @@
       ],
       "original": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
       "generated": true,
-      "title": "AWKN-Mark基准实现人形机器人全身运动与操作精细评估",
-      "summary": "AWKN-Mark包含18个任务62个评分阶段，通过自动进阶机制实现细粒度评估。六种方法在相同任务成功率下，阶段得分存在差异。模拟与真实世界表现排名一致，Awaken-HI模拟得分与真实值相差不超过10个百分点。",
-      "insight": "在不同初始条件下，测试机器人在抓取调整和放置任务中的稳定性差异，验证其在真实场景中的鲁棒性。"
+      "title": "AWKN-Mark 把人形移动操作拆成 62 个评分阶段",
+      "summary": "研究团队用 T800 Pro 的 18 项任务比较六种方法。在整项成功率打平的 61 组对比中，分阶段评分能分出其中 48 组的差异。另有两种策略在四项任务上做了实机对照，仿真与实机的排名一致。",
+      "insight": "建议把接近、对齐、抓取调整和放置分开计分。论文中改变初始条件后，后两步掉分更多。实机对照只覆盖两种策略，其他策略仍需单独验证。",
+      "reviewed": true
     },
     {
       "section": "imaging",
@@ -713,9 +715,10 @@
       ],
       "original": "Trajectory-aware Differentiable Blur Augmentation for Image Deblurring",
       "generated": true,
-      "title": "轨迹感知可微模糊增强提升图像去模糊",
-      "summary": "提出全局与局部轨迹感知模块，通过运动动力学建模生成多样运动轨迹，实现真实世界模糊模式的多样化合成，实机实验显示去模糊性能提升，尤其在数据有限时表现更优。",
-      "insight": "在真实运动场景下，用手机拍摄静态物体时，测试不同轨迹参数对去模糊结果的稳定性，验证轨迹建模对实际成像质量的提升效果。"
+      "title": "把手抖和物体移动分开合成，扩充去模糊训练样本",
+      "summary": "研究团队用全局轨迹模块模拟相机抖动，再用局部轨迹模块生成画面各处不同的运动模糊。作者报告，常规训练和小样本训练下，合成模糊的多样性与去模糊效果都有改善。",
+      "insight": "以固定相机拍摄运动主体、手持拍摄静物和两者叠加三组样片，分别对比边缘重影与纹理损失。论文摘要未报告手机端的处理延迟。",
+      "reviewed": true
     }
   ]
 }

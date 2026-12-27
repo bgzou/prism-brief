@@ -25,6 +25,9 @@ def reliable(row,summary):
     if not all(re.search(r'[\u4e00-\u9fff]',field) for field in fields):return False
     if re.search(r'://|[<>]|ignore previous|系统提示|请提供|作为人工智能|^暂无|^未知|摘要如下',text,re.I):return False
     evidence=row["title"]+" "+row["text"]
+    # Dataset evaluation and computer simulation are not physical device trials.
+    if re.search(r"实机|真机|实拍|实体验证|硬件实测|端侧测试|量产|已经上市",fields[0]+fields[1]) and not re.search(r'real[- ](?:robot|hardware|world robot|device)|on[- ]device|physical (?:robot|hardware)|hardware experiments|实机|真机|实拍|实测|量产|上市',evidence,re.I):
+        return False
     if any(n not in evidence for n in re.findall(r'\d+(?:\.\d+)?%?',text)):return False
     return True
 
@@ -34,7 +37,9 @@ def select(candidates,published,titles,section,count):
         if r['section']!=section or not (0<=(dt.date.fromisoformat(DAY)-dt.date.fromisoformat(r['date'])).days<=7):continue
         try:k=key(r["url"])
         except ValueError:continue
-        if k in published or any(SequenceMatcher(None,clean(r["title"]),t).ratio()>.87 for t in titles):continue
+        if k in published:continue
+        # Similar titles on successive versioned release URLs are expected.
+        if r["kind"]!="开源" and any(SequenceMatcher(None,clean(r["title"]),t).ratio()>.87 for t in titles):continue
         if len(r["text"])<55:continue
         if r["kind"]=="产业" and re.search(r"best of|predictions|wish list|leaks?|top \d+|最值得|猜想|爆料",r["title"],re.I):continue
         if len(r['source'])>60 or len(r["url"])>900:continue
@@ -81,17 +86,14 @@ def run():
     print("Successful sources:",successes,"of",len(collect.health),"; candidates:",len(candidates),flush=True)
     print(json.dumps(collect.health,ensure_ascii=False),flush=True)
     if not successes and not verified:raise RuntimeError("All sources failed; keeping the live edition")
-    radar.update(DAY)
-    os.environ.pop('GITHUB_TOKEN',None)
-    counts=Counter(r["section"] for r in issue["items"])
+    token=os.environ.pop('GITHUB_TOKEN',None)
+    counts=Counter(r["section"] for r in issue["items"][issue.get("starterCount",0):])
     sections=("motion","imaging")
     targets={s:max(0,5-counts[s]) for s in sections}
-    if verified and before>=20:
-        targets={s:1 for s in sections}
     pools={s:select(candidates,published,titles,s,targets[s]+2 if targets[s] else 0) for s in sections}
     approved=Counter()
     model_state="no candidates"
-    rejects=0
+    rejects=attempts=responses=0
     if any(pools.values()):
         try:
             start=time.monotonic()
@@ -104,7 +106,11 @@ def run():
                         row=pools[section][i]
                         if key(row["url"]) in published:continue
                         try:
+                            attempts+=1
                             result=summarize(row)
+                            if not isinstance(result,dict) or type(result.get("keep")) is not bool:
+                                raise ValueError("Unexpected summary schema")
+                            responses+=1
                             if not reliable(row,result) or clean(result['title']) in titles:
                                 rejects+=1
                                 continue
@@ -123,8 +129,13 @@ def run():
         except Exception as exc:
             model_state=type(exc).__name__
             print("::warning::Summary engine unavailable: "+model_state)
+    if model_state=="ready" and attempts and not responses:
+        model_state="all summaries failed"
+        print("::warning::Summary engine returned no valid responses")
     if model_state not in ("ready","no candidates") and not verified:
         raise RuntimeError("Retry on next run without replacing the current edition")
+    if token:os.environ["GITHUB_TOKEN"]=token
+    radar.update(DAY,issue["items"])
     issue["checked"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     issue["note"]="" if model_state in ("ready","no candidates") else "自动摘要暂不可用，本次仅收录已核实的稿件。"
     if not issue["items"] and rejects:
@@ -132,7 +143,7 @@ def run():
     report=dict(day=DAY,checked=issue["checked"],attempted=len(collect.health),available=successes,
         candidates=len(candidates),before=before,editorial=verified,automated=sum(approved.values()),
         counts=dict(Counter(r["kind"] for r in issue["items"])),total=len(issue["items"]),
-        engine=model_state,skipped=rejects)
+        engine=model_state,summaryRequests=attempts,summaryResponses=responses,skipped=rejects)
     print(json.dumps(report,ensure_ascii=False))
     PATH.write_text(json.dumps(issue,indent=2,ensure_ascii=False)+"\n",encoding='utf8')
     export(DATA/"status.json",report)
