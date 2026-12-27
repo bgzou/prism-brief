@@ -3531,10 +3531,10 @@
     "title": "ShanmukhaGit0101/wheeled-biped",
     "section": "motion",
     "kind": "开源",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "url": "https://github.com/ShanmukhaGit0101/wheeled-biped",
     "source": "GitHub 近期推送",
-    "score": 77,
+    "score": 79,
     "tags": [
       "轮足",
       "双足",
@@ -3694,10 +3694,11 @@
     "date": "2026-12-25",
     "url": "https://github.com/Jokejoker-designer/real2dsim",
     "source": "GitHub 新仓库",
-    "score": 77,
+    "score": 81,
     "tags": [
       "四足",
-      "运动控制"
+      "实机迁移",
+      "强化学习"
     ],
     "stars": 8,
     "links": [],
@@ -5535,7 +5536,7 @@
       "双足",
       "运动控制"
     ],
-    "stars": 14725,
+    "stars": 14726,
     "links": [],
     "summary": "",
     "insight": "",
