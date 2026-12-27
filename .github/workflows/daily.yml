@@ -7,6 +7,7 @@ on:
     - cron: '43 3 * * *'
   push:
     branches: [main]
+    paths: ['www/**','data/editions/**','pipeline/build.py']
 permissions:
   contents: read
 concurrency:
@@ -64,4 +65,5 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           timeout: 1500000
+
 

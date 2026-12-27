@@ -1,0 +1,140 @@
+"""Collect, deduplicate and annotate the next edition in a clean build workspace."""
+from pathlib import Path
+from collections import Counter
+import datetime as dt
+import os, re, json, time
+from difflib import SequenceMatcher
+import collect, radar
+from build import read, export, key, validate
+from summarize import model, summarize
+
+DAY=dt.datetime.now(collect.CST).date().isoformat()
+DATA=Path('data')
+PATH=DATA/'editions'/(DAY+'.json')
+MANUAL=DATA/'editorial'/(DAY+'.json')
+def clean(t):
+    return re.sub(r'[^a-z0-9\u4e00-\u9fff]','',t.lower())
+def comparable(s):
+    return [clean(t) for t in (s["title"],s.get("original","")) if t]
+
+def reliable(row,summary):
+    if summary.get("keep") is not True:return False
+    fields=[summary[k].strip() for k in ("title","summary","insight")]
+    if not (7<=len(fields[0])<=80 and 22<=len(fields[1])<=260 and 12<=len(fields[2])<=160):return False
+    text=''.join(fields)
+    if not all(re.search(r'[\u4e00-\u9fff]',field) for field in fields):return False
+    if re.search(r'://|[<>]|ignore previous|系统提示|请提供|作为人工智能|^暂无|^未知|摘要如下',text,re.I):return False
+    evidence=row["title"]+" "+row["text"]
+    if any(n not in evidence for n in re.findall(r'\d+(?:\.\d+)?%?',text)):return False
+    return True
+
+def select(candidates,published,titles,section,count):
+    todo=[]
+    for r in candidates:
+        if r['section']!=section or not (0<=(dt.date.fromisoformat(DAY)-dt.date.fromisoformat(r['date'])).days<=7):continue
+        try:k=key(r["url"])
+        except ValueError:continue
+        if k in published or any(SequenceMatcher(None,clean(r["title"]),t).ratio()>.87 for t in titles):continue
+        if len(r["text"])<55:continue
+        if r["kind"]=="产业" and re.search(r"best of|predictions|wish list|leaks?|top \d+|最值得|猜想|爆料",r["title"],re.I):continue
+        if len(r['source'])>60 or len(r["url"])>900:continue
+        todo.append(r)
+    picked=[]
+    while todo and len(picked)<count:
+        def rank(x):
+            score=x["score"]
+            for old in picked:
+                if old["kind"]==x["kind"]:score-=7
+                if old["source"]==x["source"]:score-=3
+                if old["tags"][0]==x["tags"][0]:score-=4
+            return score,x["date"]
+        best=max(todo,key=rank)
+        picked.append(best)
+        todo.remove(best)
+    return picked
+
+def run():
+    archive=[read(f) for f in sorted((DATA/'editions').glob('*.json'),reverse=True)]
+    issue=read(PATH) if PATH.exists() else {"day":DAY,"items":[],"note":""}
+    published,titles=set(),set()
+    def remember(s):
+        published.add(key(s["url"]))
+        titles.update(comparable(s))
+        for link in s.get("links",[]):
+            if "arxiv.org/" in link["url"] or "github.com/" in link["url"]:published.add(key(link["url"]))
+    for edition in archive[:45]:
+        for s in edition["items"]:remember(s)
+    for edition in archive[45:]:
+        for s in edition["items"]:published.add(key(s["url"]))
+    before=len(issue["items"])
+    if MANUAL.exists():
+        editorial=read(MANUAL)
+        if editorial["day"]!=DAY:raise ValueError("Wrong editorial file")
+        for s in editorial["items"]:
+            validate(s,DAY)
+            if key(s["url"]) not in published and clean(s["title"]) not in titles:
+                issue["items"].append(s);remember(s)
+    verified=len(issue["items"])-before
+    print('Starting size:',before,'Editorial additions:',verified,flush=True)
+    candidates=collect.collect()
+    successes=sum(v>=0 for v in collect.health.values())
+    print("Successful sources:",successes,"of",len(collect.health),"; candidates:",len(candidates),flush=True)
+    print(json.dumps(collect.health,ensure_ascii=False),flush=True)
+    if not successes and not verified:raise RuntimeError("All sources failed; keeping the live edition")
+    radar.update(DAY)
+    os.environ.pop('GITHUB_TOKEN',None)
+    counts=Counter(r["section"] for r in issue["items"])
+    sections=("motion","imaging")
+    targets={s:max(0,5-counts[s]) for s in sections}
+    if verified and before>=20:
+        targets={s:1 for s in sections}
+    pools={s:select(candidates,published,titles,s,targets[s]+2 if targets[s] else 0) for s in sections}
+    approved=Counter()
+    model_state="no candidates"
+    rejects=0
+    if any(pools.values()):
+        try:
+            start=time.monotonic()
+            with model():
+                model_state="ready"
+                for i in range(max(map(len,pools.values()))):
+                    for section in sections:
+                        if approved[section]>=targets[section] or i>=len(pools[section]):continue
+                        if time.monotonic()-start>1100:break
+                        row=pools[section][i]
+                        if key(row["url"]) in published:continue
+                        try:
+                            result=summarize(row)
+                            if not reliable(row,result) or clean(result['title']) in titles:
+                                rejects+=1
+                                continue
+                            s={k:v for k,v in row.items() if k not in ("text","title")}
+                            s.update(original=row["title"],generated=True)
+                            s.update({k:result[k].strip() for k in ("title","summary","insight")})
+                            if s["kind"]=="论文" and key(s["url"]).startswith("arxiv/"):
+                                s["links"]=[{"label":"论文 PDF","url":"https://arxiv.org/pdf/"+key(s["url"])[6:]}]
+                            validate(s,DAY)
+                            issue["items"].append(s);remember(s)
+                            approved[section]+=1
+                            print("Added",section,s["kind"],key(s["url"])[:100],flush=True)
+                        except Exception as exc:
+                            rejects+=1
+                            print("Summary skipped:",type(exc).__name__,flush=True)
+        except Exception as exc:
+            model_state=type(exc).__name__
+            print("::warning::Summary engine unavailable: "+model_state)
+    if model_state not in ("ready","no candidates") and not verified:
+        raise RuntimeError("Retry on next run without replacing the current edition")
+    issue["checked"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    issue["note"]="" if model_state in ("ready","no candidates") else "自动摘要暂不可用，本次仅收录已核实的稿件。"
+    if not issue["items"] and rejects:
+        issue["note"]="候选内容未通过本次筛选，保留最近一期。"
+    report=dict(day=DAY,checked=issue["checked"],attempted=len(collect.health),available=successes,
+        candidates=len(candidates),before=before,editorial=verified,automated=sum(approved.values()),
+        counts=dict(Counter(r["kind"] for r in issue["items"])),total=len(issue["items"]),
+        engine=model_state,skipped=rejects)
+    print(json.dumps(report,ensure_ascii=False))
+    PATH.write_text(json.dumps(issue,indent=2,ensure_ascii=False)+"\n",encoding='utf8')
+    export(DATA/"status.json",report)
+if __name__=="__main__":run()
+
