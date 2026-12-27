@@ -28,6 +28,10 @@ def reliable(row,summary):
     # Dataset evaluation and computer simulation are not physical device trials.
     if re.search(r"实机|真机|实拍|实体验证|硬件实测|端侧测试|量产|已经上市",fields[0]+fields[1]) and not re.search(r'real[- ](?:robot|hardware|world robot|device)|on[- ]device|physical (?:robot|hardware)|hardware experiments|实机|真机|实拍|实测|量产|上市',evidence,re.I):
         return False
+    # Do not let the model turn benchmark values into unsupported rank claims.
+    if re.search(r"优于|劣于|领先|强于|刷新纪录|首次实现|最佳|全球首|全面超过|超越|第一名|排名第|实测性能|超过此前",fields[0]+fields[1]):return False
+    if re.search(r"behind|worse than|lower than|underperform",evidence,re.I) and re.search(r"高于|好于|超过|强于|提升至|胜过",text):return False
+    if len(set(re.findall(r"[0-9.]+%",fields[0]+fields[1])))>1:return False
     if any(n not in evidence for n in re.findall(r'\d+(?:\.\d+)?%?',text)):return False
     return True
 
@@ -40,7 +44,7 @@ def select(candidates,published,titles,section,count):
         if k in published:continue
         # Similar titles on successive versioned release URLs are expected.
         if r["kind"]!="开源" and any(SequenceMatcher(None,clean(r["title"]),t).ratio()>.87 for t in titles):continue
-        if len(r["text"])<55:continue
+        if len(r["text"])<55 or r["source"]=="GitHub 近期推送":continue
         if r["kind"]=="产业" and re.search(r"best of|predictions|wish list|leaks?|top \d+|最值得|猜想|爆料",r["title"],re.I):continue
         if len(r['source'])>60 or len(r["url"])>900:continue
         todo.append(r)
@@ -51,12 +55,34 @@ def select(candidates,published,titles,section,count):
             for old in picked:
                 if old["kind"]==x["kind"]:score-=7
                 if old["source"]==x["source"]:score-=3
-                if old["tags"][0]==x["tags"][0]:score-=4
+                if old["tags"][0]==x["tags"][0]:score-=8
+            if section=="motion" and x["kind"] in ("开源","论文"):score+=5
             return score,x["date"]
         best=max(todo,key=rank)
         picked.append(best)
         todo.remove(best)
     return picked
+
+def coverage(candidates):
+    # Keep unsummarized motion papers and code accessible even when the digest is full.
+    path=DATA/"coverage.json"
+    today=dt.date.fromisoformat(DAY)
+    indexed={}
+    for row in (read(path) if path.exists() else [])+candidates:
+        if row["section"]!="motion" or row["kind"] not in ("论文","开源"):continue
+        try:
+            if not 0<=(today-dt.date.fromisoformat(row["date"])).days<=6:continue
+            k=key(row["url"])
+            if not k.startswith(("arxiv/","github.com/")) or len(row["url"])>700:continue
+            if k in indexed and row["date"]<indexed[k]["date"]:continue
+            item={n:row[n] for n in ("title","section","kind","date","url","source","score","tags")}
+            item.update(links=[l for l in row["links"] if key(l["url"]).startswith(("github.com/","arxiv/"))],
+                summary="",insight="",original=row["title"],seen=0,saved=0,day=DAY)
+            item["id"]=validate(dict(item,summary="index",insight="index"),DAY)
+            indexed[k]=item
+        except (KeyError,TypeError,ValueError):continue
+    print("Motion index:",len(indexed),dict(Counter(r["kind"] for r in indexed.values())))
+    path.write_text(json.dumps(list(indexed.values()),ensure_ascii=False,indent=2)+"\n",encoding="utf8")
 
 def run():
     archive=[read(f) for f in sorted((DATA/'editions').glob('*.json'),reverse=True)]
@@ -89,7 +115,8 @@ def run():
     token=os.environ.pop('GITHUB_TOKEN',None)
     counts=Counter(r["section"] for r in issue["items"][issue.get("starterCount",0):])
     sections=("motion","imaging")
-    targets={s:max(0,5-counts[s]) for s in sections}
+    limits={"motion":8,"imaging":5}
+    targets={s:max(0,limits[s]-counts[s]) for s in sections}
     pools={s:select(candidates,published,titles,s,targets[s]+2 if targets[s] else 0) for s in sections}
     approved=Counter()
     model_state="no candidates"
@@ -118,7 +145,7 @@ def run():
                             s.update(original=row["title"],generated=True)
                             s.update({k:result[k].strip() for k in ("title","summary","insight")})
                             if s["kind"]=="论文" and key(s["url"]).startswith("arxiv/"):
-                                s["links"]=[{"label":"论文 PDF","url":"https://arxiv.org/pdf/"+key(s["url"])[6:]}]
+                                s["links"]=[{"label":"论文 PDF","url":"https://arxiv.org/pdf/"+key(s["url"])[6:]},*s.get("links",[])]
                             validate(s,DAY)
                             issue["items"].append(s);remember(s)
                             approved[section]+=1
@@ -135,6 +162,7 @@ def run():
     if model_state not in ("ready","no candidates") and not verified:
         raise RuntimeError("Retry on next run without replacing the current edition")
     if token:os.environ["GITHUB_TOKEN"]=token
+    coverage(candidates)
     radar.update(DAY,issue["items"])
     issue["checked"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     issue["note"]="" if model_state in ("ready","no candidates") else "自动摘要暂不可用，本次仅收录已核实的稿件。"

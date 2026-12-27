@@ -1,7 +1,13 @@
 name: Prism daily
 on:
   workflow_dispatch:
+    inputs:
+      pulse_only:
+        description: 'Only refresh motion alerts'
+        type: boolean
+        default: false
   schedule:
+    - cron: '13 * * * *'
     - cron: '47 22 * * *'
     - cron: '23 0 * * *'
     - cron: '43 3 * * *'
@@ -24,8 +30,13 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Check GitHub velocity and technical discussions
+        if: github.event.schedule == '13 * * * *' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 pipeline/pulse.py
       - name: Refresh papers, code and business news
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && github.event.schedule != '13 * * * *' && !inputs.pulse_only
         env:
           GITHUB_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
@@ -40,7 +51,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- data/editions data/status.json
-          if [ -f data/stars.json ]; then git add -- data/stars.json; fi
+          for item in data/stars.json data/pulse.json data/pulse-state.json data/coverage.json; do
+            if [ -f "$item" ]; then git add -- "$item"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "Refresh public reading list $(date -u +%FT%RZ)"
             git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main

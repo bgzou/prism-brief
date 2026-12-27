@@ -6,4 +6,5 @@ www/brief.json
 www/search.json
 www/radar.json
 www/status.json
-
+www/pulse.json
+www/coverage.json

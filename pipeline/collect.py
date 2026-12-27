@@ -14,6 +14,8 @@ import urllib.request as http
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
+import radar
+
 health: dict[str, int] = {}
 CST = dt.timezone(dt.timedelta(hours=8))
 FEEDS = {
@@ -45,27 +47,41 @@ RELEASES = {
     "gyroflow/gyroflow": ("imaging", ["防抖", "视频"]),
     "bjzhou/PhotonCamera": ("imaging", ["移动影像", "计算摄影"]),
 }
+MOTION_QUERIES = {
+    "灵巧手": 'ti:dexterous OR ti:"in-hand" OR ti:"robot hand" OR ti:"robotic hand" OR ti:"multi-fingered" OR abs:"dexterous hands" OR abs:"dexterous manipulation" OR abs:"in-hand manipulation" OR abs:"dexterous hand" OR ti:"hand retargeting" OR ti:"hand teleoperation"',
+    "双足": 'ti:humanoid OR ti:bipedal OR ti:biped OR abs:bipedal OR abs:"humanoid locomotion" OR abs:"humanoid robots" OR abs:"humanoid robot" OR abs:"humanoid control" OR abs:"biped robots"',
+    "四足": 'ti:quadruped OR ti:quadrupedal OR abs:quadruped OR abs:quadrupedal OR abs:quadrupeds OR abs:"robot dog" OR abs:"four-legged" OR abs:"legged robot" OR abs:"legged robots"',
+    "轮足": 'ti:"wheel-legged" OR ti:"wheeled-legged" OR ti:"wheel-leg" OR ti:"wheeled biped" OR abs:"wheel-legged" OR abs:"wheeled-legged" OR abs:"wheel-leg" OR abs:"wheeled biped" OR abs:"wheeled humanoid" OR abs:"wheeled quadruped" OR abs:"legged-wheeled" OR abs:"wheeled legged" OR abs:"wheel legged" OR abs:"wheeled legs"',
+    "通用运控": 'ti:locomotion OR ti:gait OR ti:"whole-body" OR ti:"motion control" OR ti:"trajectory tracking" OR ti:"impedance control" OR ti:"force control" OR ti:"balance control" OR ti:"motion tracking" OR ti:"sim-to-real" OR ti:"torque control" OR ti:"model predictive control" OR ti:"contact-rich" OR ti:"manipulator control" OR ti:"legged robots"',
+}
 QUERIES = {
-    "motion": 'cat:cs.RO AND (ti:humanoid OR ti:legged OR ti:quadruped OR ti:"whole-body" OR ti:locomotion OR ti:"sim-to-real" OR ti:bipedal OR ti:"dexterous hand")',
+    "motion": "cat:cs.RO AND (" + MOTION_QUERIES["通用运控"] + ")",
     "imaging": '(cat:cs.CV OR cat:eess.IV OR cat:physics.optics) AND (ti:smartphone OR ti:"event camera" OR ti:"image sensor" OR ti:"image signal processor" OR ti:"mobile photography" OR ti:"computational photography" OR ti:"image stabilization" OR ti:"low-light" OR ti:"RAW image" OR ti:"HDR imaging" OR ti:"camera phones" OR ti:"wearable camera" OR ti:deblurring OR ti:ISP OR ti:"rolling shutter" OR ti:"lensless" OR ti:"optical zoom" OR ti:"vision sensor")',
 }
 SEARCHES = {
-    "motion": ["humanoid locomotion", "legged robot", "quadruped control", "whole-body control"],
+    "motion": [
+        "humanoid locomotion", "legged robot", "quadruped", "whole-body control",
+        "dexterous hand", "dexterous manipulation", "in-hand manipulation", "bipedal",
+        "wheel-legged", "wheeled-legged", "robot motion control", "humanoid control",
+        "biped", "轮足", "灵巧手", "四足 机器人",
+    ],
     "imaging": ['"event camera"', '"computational photography"', '"mobile photography"', '"RAW denoising"'],
 }
 TOPICS = {
     "motion": {
-        "轮足": r"wheel(?:ed)?[- ]?(?:leg|biped|quadruped)|轮腿|轮足|轮式人形|轮式四足|go2[- ]?w\b",
-        "四足": r"quadruped|robot(?:ic)? dog|四足|机器狗|\bgo[12]\b",
+        "轮足": r"wheel(?:ed|s)?[- ]?(?:leg|biped|quadruped|humanoid|foot|limb)|leg(?:ged|s)?[- ]?wheel|wheel[- ]and[- ]leg|轮腿|轮足|轮式人形|轮式双足|轮式四足|go2[- ]?w\b",
+        "灵巧手": r"dexterous[- ](?:\w+[- ]){0,2}(?:hand|manipulat|grasp)|(?:multi[- ]?finger\w*|robot(?:ic)?|anthropomorphic|shadow|allegro|leap|inspire|dex|evo|ability)[- ]?hand|in[- ]hand[- ](?:manipulat|reorient|rotat|object)|hand[- ](?:retarget|teleoperat)|\bdexhand|灵巧手|灵巧操作|多指手|手内操作|机械手指",
+        "四足": r"quadruped|four[- ]legged|robot(?:ic)?[- ]dog|四足|机器狗|机器犬|\b(?:go[12]|anymal|aliengo|mini cheetah|spot robot)\b",
+        "双足": r"biped|two[- ]legged|双足|两足|\b(?:cassie|unitree [gh]1)\b",
+        "人形": r"humanoid|人形|仿人机器人",
         "楼梯": r"stair|爬楼|楼梯|台阶",
         "多地形": r"terrain|obstacle traversal|越障|多地形|复杂地形",
         "全身控制": r"whole[- ]body|\bwbc\b|全身控制|全身运控",
         "实机迁移": r"sim[- ]?(?:to|2)[- ]?real|system identification|实机迁移|系统辨识",
+        "力控": r"impedance|admittance|force control|torque control|阻抗控制|导纳控制|力控|力矩控制",
         "运动控制": r"locomotion|motion control|motor control|运动控制|运控|步态|平衡控制|gait\b",
-        "灵巧手": r"dexterous (?:hand|manipulation)|灵巧手",
+        "机械臂": r"robot(?:ic)? arm|manipulator|机械臂",
         "球类运动": r"ping.pong|table tennis|football|badminton|乒乓|羽毛球|足球",
-        "双足": r"biped|双足",
-        "人形": r"humanoid|人形",
         "强化学习": r"reinforcement learning|强化学习",
     },
     "imaging": {
@@ -85,8 +101,27 @@ TOPICS = {
 EXCLUDE = re.compile(r"\b(?:medical|endoscop\w*|surgical|satellite|microscop\w*|surveillance|security camera|remote sensing|autonomous driving|underwater|animation|dataset survey|myocard\w*)\b|遥感|车载|snake robot|soft.body locomotion|exoskeleton|安防|医疗|监控摄像|手术机器人", re.I)
 HYPE = re.compile(r"\b(?:leaks?|leaked|rumou?r\w*|tipped|reportedly|allegedly|could|might|deals?|discount|coupon|guide|giveaway|leaker|rumored|best|predictions?|winners? and losers?|top \d+|vs\.?)\b|据传|传闻|或将|有望|疑似|预计|爆料|曝光图|网传|谍照|优惠|开抢|促销|补贴|早报|晚报|周报|盘点|大促|降价|值得买|购买指南|all i want|year in review|early-20[0-9]{2}|wish list|wishlist|save [£$€]|[%] off|预告|即将|将于|下周|号称|首发预热", re.I)
 DEVICE = re.compile(r"iphone|pixel \d|galaxy|xiaomi|vivo|oppo|smartphone|android|huawei|phone|手机|华为|小米|荣耀|影像旗舰|相机|camera|镜头|glasses", re.I)
-LEG = re.compile(r"robot|locomotion|legged|biped|quadruped|humanoid|unitree|mjlab|机器狗|机器人|机器犬|人形|宇树|智元|轮足|四足|双足|灵巧手|云深处", re.I)
-MOTOR = re.compile(r"control|locomotion|stair|whole.body|gait|balance|walking|walks|motion tracking|legs|wheels|dynamics|table tennis|ping.pong|terrain|actuator|球|步态|运控|运动控制|爬楼|移动|越障|关节|步行|行走|平衡|奔跑|轮式|轮足|落地|部署", re.I)
+LEG = re.compile(r"robot|locomotion|legged|biped|quadruped|humanoid|unitree|mjlab|manipulator|exoskeleton|drone|quadrotor|hexapod|机器狗|机器人|机器犬|人形|宇树|智元|轮足|四足|双足|灵巧手|云深处|机械臂|外骨骼|无人机", re.I)
+MOTOR = re.compile(
+    r"control|locomotion|stair|whole.body|gait|balanc|walking|walks|legs|wheels|dynamics|table tennis|ping.pong|terrain|actuat|"
+    r"grasp|manipulat|reorient|retarget|teleoperat|dexterous|tactile|dextrous|in.hand|finger|contact.rich|"
+    r"motion (?:track|imitation|planning|generation|policy|retarget)|trajectory|torque|impedance|admittance|"
+    r"motor skill|motor polic|sim.to.real|sim2real|system identification|jumping|running|footstep|foot placement|kinematic|"
+    r"步态|运控|运动控制|爬楼|移动|越障|关节|步行|行走|平衡|奔跑|轮式|轮足|部署|灵巧|抓取|触觉|操作|力控|遥操|模仿|踢球|打球", re.I)
+MORPHOLOGY = ("轮足", "灵巧手", "四足", "双足", "人形")
+CODE = re.compile(
+    r"(?<![\w./:@-])(?:https?://)?(?:www\.)?github\.com/"
+    r"([a-z0-9-]+/[a-z0-9._-]+)(?=$|[\s/#?.,;:!)}\]>'\x22，。；、）])", re.I | re.ASCII)
+
+
+def paper_code(raw):
+    links = {}
+    for match in CODE.finditer(raw or ""):
+        repo = radar.repository("https://github.com/" + match[1].rstrip("."))
+        if repo and repo.lower() not in links:
+            label = "代码仓库" if not links else "代码仓库 " + str(len(links) + 1)
+            links[repo.lower()] = {"label": label, "url": "https://github.com/" + repo}
+    return list(links.values())
 
 
 class _Text(HTMLParser):
@@ -165,23 +200,39 @@ def xml(address):
 
 
 def match(section, kind, title, text):
-    if EXCLUDE.search(title) or (kind == "产业" and HYPE.search(title)):
+    if kind == "产业" and HYPE.search(title):
         return []
     focus = title + " " + text[:280]
     if section == "motion":
-        if not LEG.search(focus) or not MOTOR.search(title + " " + text[:650]):
+        # Repository slugs often hold the only useful content for brand-new projects.
+        title = re.sub(r"[_-]+", " ", title)
+        focus = title + " " + re.sub(r"[_-]+", " ", text if kind != "产业" else text[:650])
+        patterns = TOPICS["motion"]
+        shape = [k for k in MORPHOLOGY if re.search(patterns[k], focus, re.I)]
+        if not (shape or LEG.search(focus)):
             return []
-        if kind == "产业" and not (LEG.search(title) or MOTOR.search(title)):
+        if kind == "产业":
+            if EXCLUDE.search(title) or not (LEG.search(title) or MOTOR.search(title)):
+                return []
+        if not MOTOR.search(focus) and not (shape and (
+            kind == "开源" or re.search(r"skill learning|policy|policies|agility|agile|climbing|rollout|imitation|standing|traversal|recovery|parkour|acrobat|falling|推扰|抗扰|越野|翻滚|跳跃|强化学习", focus, re.I)
+        )):
             return []
-    elif kind == "产业":
+        tags = [k for k, p in patterns.items() if re.search(p, focus, re.I)]
+        # A morphology named in the title wins over platforms cited in passing.
+        tags.sort(key=lambda k: (k not in MORPHOLOGY, not re.search(patterns[k], title, re.I)))
+        if not tags or (len(tags) < 3 and not any(t in tags for t in ("全身控制", "运动控制", "力控"))):
+            tags.append("运动控制")
+        return tags[:3]
+    if EXCLUDE.search(title):
+        return []
+    if kind == "产业":
         if not DEVICE.search(title) and not any(re.search(p, title, re.I) for p in TOPICS[section].values()):
             return []
         if re.search(r"耳机|手表|tablet|watch \d|front camera|security|camera app update|laptop", title, re.I):
             return []
     tags = [name for name, patt in TOPICS[section].items() if re.search(patt, focus, re.I)]
     if section == "imaging" and "可穿戴" in tags and not re.search(r"camera|photo|拍摄|摄像头|影像|镜头|录像", focus, re.I):
-        return []
-    if section == "motion" and set(tags) <= {"人形", "强化学习"} and not MOTOR.search(title):
         return []
     return tags[:3]
 
@@ -193,8 +244,13 @@ def add(out, today, section, kind, stamp, title, source, address, text, fixed=No
         if not 0 <= age <= 7:
             return
         target = link(address)
+        links = paper_code(text) if kind == "论文" else []
         title, text = clean(title, 250), clean(text)
-        if not target or not title or len(text) < 28:
+        if not target or not title:
+            return
+        if section == "motion" and kind == "开源":
+            text = text or title
+        elif len(text) < 28:
             return
         tags = fixed or match(section, kind, title, text)
         if not tags:
@@ -207,7 +263,7 @@ def add(out, today, section, kind, stamp, title, source, address, text, fixed=No
         if any(t in tags for t in ["轮足", "楼梯", "影像传感器", "事件相机", "全身控制", "实机迁移"]):
             score += 4
         out.append(dict(section=section, kind=kind, date=date.isoformat(), title=title, source=source,
-                        url=target, text=text, tags=tags, score=max(60, min(score, 99)), links=[]))
+                        url=target, text=text, tags=tags, score=max(60, min(score, 99)), links=links))
     except (ValueError, TypeError, IndexError, OverflowError):
         return
 
@@ -232,8 +288,11 @@ def news(today, source, address):
     return result
 
 
-def papers(today, section):
-    query = url.urlencode(dict(search_query=QUERIES[section], start=0, max_results=100,
+def papers(today, section, terms=None):
+    expression = QUERIES[section]
+    if terms:
+        expression = "(cat:cs.RO OR cat:eess.SY OR cat:cs.SY OR cat:cs.LG) AND (" + terms + ")"
+    query = url.urlencode(dict(search_query=expression, start=0, max_results=150,
                                sortBy="submittedDate", sortOrder="descending"))
     doc = xml("https://export.arxiv.org/api/query?" + query)
     out = []
@@ -301,17 +360,38 @@ def release_atom(today, repo):
 
 
 def repos(today, section, keyword):
-    query = keyword + " created:>=" + (today - dt.timedelta(days=7)).isoformat() + " stars:>=2 fork:false archived:false"
-    result = github("search/repositories?" + url.urlencode(dict(q=query, sort="stars", per_page=12)))
+    since = today - dt.timedelta(days=7)
+    if section == "motion":
+        # Include old projects with new activity. A push is not a software release.
+        query = keyword + " pushed:>=" + since.isoformat() + " fork:false archived:false"
+        sort, limit = "updated", 65
+    else:
+        query = keyword + " created:>=" + since.isoformat() + " stars:>=2 fork:false archived:false"
+        sort, limit = "stars", 12
+    result = github("search/repositories?" + url.urlencode(dict(q=query, sort=sort, per_page=limit)))
     out = []
     for row in result["items"]:
-        if row.get("fork") or not row.get("language") or row.get("size", 0) < 20:
+        if row.get("fork") or row.get("archived") or row.get("private") or not row.get("size"):
+            continue
+        if section != "motion" and (not row.get("language") or row["size"] < 20):
             continue
         title = row["full_name"]
-        text = row.get("description") or ""
-        if re.search(r"awesome[-_ ]|survey|paper[-_ ]?list|newsletter|daily|[-_]skill|[-_]edu|tutorial|curriculum", title + " " + text, re.I):
+        if radar.repository(row["html_url"]) != title:
             continue
-        add(out, today, section, "开源", row["created_at"], title, "GitHub 新仓库", row["html_url"], text)
+        text = row.get("description") or ""
+        if re.search(r"awesome[-_ ]|survey|paper[-_ ]?list|newsletter|daily|[-_]skill$|[-_]edu|tutorial|curriculum", title + " " + text, re.I):
+            continue
+        stamp, source = row["created_at"], "GitHub 新仓库"
+        if section == "motion":
+            if published(stamp) < since:
+                stamp, source = row.get("pushed_at"), "GitHub 近期推送"
+                if not stamp:
+                    continue
+            topics = ", ".join(row.get("topics", [])[:12])
+            if topics:
+                text += (" · " if text else "") + topics
+        add(out, today, section, "开源", stamp, title, source, row["html_url"], text,
+            boost=-6 if source == "GitHub 近期推送" else 0)
     return out
 
 
@@ -331,15 +411,21 @@ def collect() -> list[dict]:
 
     def arxiv():
         output = []
-        for section in QUERIES:
-            rows = run("arXiv " + section, papers, section)
-            output.extend(rows)
-            if not rows:
-                for cat in (["cs.RO"] if section == "motion" else ["cs.CV", "eess.IV"]):
-                    time.sleep(3.2)
-                    output.extend(run("arXiv RSS " + cat, latest_rss, section, cat))
-            if section != "imaging":
+        backup = False
+        for topic, terms in MOTION_QUERIES.items():
+            label = "arXiv " + topic
+            output.extend(run(label, papers, "motion", terms))
+            backup |= health[label] < 0
+            time.sleep(3.2)
+        if backup or not output:
+            output.extend(run("arXiv RSS cs.RO", latest_rss, "motion", "cs.RO"))
+            time.sleep(3.2)
+        rows = run("arXiv imaging", papers, "imaging")
+        output.extend(rows)
+        if not rows:
+            for category in ("cs.CV", "eess.IV"):
                 time.sleep(3.2)
+                output.extend(run("arXiv RSS " + category, latest_rss, "imaging", category))
         return output
 
     def versions(repo):
@@ -353,7 +439,7 @@ def collect() -> list[dict]:
         for section, keys in SEARCHES.items():
             for keyword in keys:
                 output.extend(run("GitHub " + keyword, repos, section, keyword))
-                time.sleep(1.0)
+                time.sleep(2.1 if os.getenv("GITHUB_TOKEN") else 6.1)
         return output
 
     with futures.ThreadPoolExecutor(max_workers=7) as pool:
@@ -363,7 +449,11 @@ def collect() -> list[dict]:
         rows = [item for job in jobs for item in job.result()]
     unique = {}
     for row in sorted(rows, key=lambda r: (r["score"], r["date"]), reverse=True):
-        unique.setdefault(row["url"], row)
+        address = row["url"]
+        if row["kind"] == "论文":
+            address = re.sub(r"v[0-9]+$", "", address)
+            row["url"] = address
+        unique.setdefault(address, row)
     return list(unique.values())
 
 

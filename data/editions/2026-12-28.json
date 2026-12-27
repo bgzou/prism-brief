@@ -728,20 +728,26 @@
       "url": "https://arxiv.org/abs/2612.34537",
       "tags": [
         "事件相机",
-        "消费影像"
+        "动作识别",
+        "手势交互"
       ],
       "score": 76,
       "links": [
         {
           "label": "论文 PDF",
           "url": "https://arxiv.org/pdf/2612.34537"
+        },
+        {
+          "label": "复现代码",
+          "url": "https://github.com/Hypersleep-ai/clockrace-neurobench"
         }
       ],
       "original": "ClockRace on NeuroBench and Event Cameras: Race Levels with Learned Lag Clocks",
       "generated": true,
-      "title": "事件相机手势识别精度达96.64%",
-      "summary": "在DVS128 Gesture数据集上，独立训练模型达到96.64%准确率，优于此前所有已发表结果中的最低值（96.87%），作者报告实测性能。",
-      "insight": "使用包含50个未见人物动作的THU-EACT-50-CHL数据集，验证模型在跨人群动作识别中的泛化能力。"
+      "title": "ClockRace 用事件流识别动作，两个基准上的表现分化",
+      "summary": "在 THU-EACT-50-CHL 的四名未见受试者、50 类动作上，作者报告准确率为 76.53%，同数据训练的 CGSSN 为 73.85%。在 DVS128 Gesture 上，ClockRace 为 96.64%，低于论文列出的 13 个已有结果。",
+      "insight": "先复现仓库里的 THU 动作识别，再固定传感器和采样时长，对比手势误触、响应延迟和端侧功耗。仓库列出的四项复现任务不含 DVS128 Gesture。",
+      "reviewed": true
     }
   ]
 }

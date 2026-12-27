@@ -53,6 +53,18 @@ def build():
     export(Path("www/brief.json"),dict(issues=issues,recent=all_items[:400]))
     export(Path("www/radar.json"),render())
     export(Path("www/search.json"),all_items)
+    today=dt.date.fromisoformat(issues[0]['day'])
+    full={}
+    def include(item):
+        if item["section"]!="motion" or item["kind"] not in ("论文","开源"):return
+        age=(today-dt.date.fromisoformat(item["date"])).days
+        if 0<=age<=6:full[key(item["url"])]=item
+    raw=Path("data/coverage.json")
+    for row in (read(raw) if raw.exists() else []):include(row)
+    for row in reversed(all_items):include(row)
+    export(Path("www/coverage.json"),sorted(full.values(),key=lambda s:(s["date"],s["score"]),reverse=True))
+    alerts=Path("data/pulse.json")
+    export(Path("www/pulse.json"),read(alerts) if alerts.exists() else {"checked":"","tracked":0,"alerts":[]})
     status=Path("data/status.json")
     export(Path("www/status.json"),read(status) if status.exists() else {"edition":issues[0]})
     print("Archive",len(issues),"editions,",len(all_items),"items",Counter(s["kind"] for s in all_items))
