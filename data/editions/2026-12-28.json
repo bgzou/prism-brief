@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "checked": "2026-12-27T17:35:44.222Z",
+  "checked": "2026-12-27T18:03:32+00:00",
   "note": "",
   "items": [
     {
@@ -543,6 +543,179 @@
           "url": "https://www.ithome.com/1/040/115.htm"
         }
       ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "title": "SteerWBC 让 G1 跟踪手腕轨迹，实机回放成功 53 次",
+      "summary": "一套控制策略最多接收六个关键点的指令，其余关节自主协调。研究者在宇树 G1 上回放抓放、叠放和插笔动作，60 次中成功 53 次。物体位置随机变化时，接入视觉策略的闭环试验成功 41 次，共测 60 次。",
+      "insight": "约 7 毫米的腕部误差来自仿真。实机回放时各任务平均误差为 11.1 至 15.9 毫米，且使用动捕定位机身。换成本体估计后应单独测量漂移。",
+      "source": "arXiv · cs.RO",
+      "url": "https://arxiv.org/abs/2612.40660",
+      "tags": [
+        "全身控制",
+        "G1",
+        "实机操作"
+      ],
+      "score": 99,
+      "links": [
+        {
+          "label": "实机实验",
+          "url": "https://arxiv.org/html/2612.40660v1"
+        },
+        {
+          "label": "交互演示",
+          "url": "https://steerwbc.github.io/#live"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-26",
+      "title": "real2Dsim 保留厘米级地形细节，修复仿真感知漏检",
+      "summary": "这套浏览器端 MuJoCo 工具能让轮式和足式机器人在实测地形上运行。新版导入自建地图时保留 1 至 6 厘米的原始网格间距，避免统一重采样到 5 厘米后抹平沟槽。模拟传感器现在也能检测手动添加的障碍物。",
+      "insight": "可逐级降低同一段楼梯的地图分辨率，观察落足点和打滑率如何变化。内置地形测过高度，摩擦和软硬度仍靠设定，复现实机前需要另外标定。",
+      "source": "GitHub",
+      "url": "https://github.com/Jokejoker-designer/real2dsim/commit/0d6d4519a1bab669625e07dbebf6bf2e987ff40e",
+      "tags": [
+        "MuJoCo",
+        "地形建模",
+        "仿真感知"
+      ],
+      "score": 98,
+      "links": [
+        {
+          "label": "项目仓库",
+          "url": "https://github.com/Jokejoker-designer/real2dsim"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "产业",
+      "date": "2026-12-27",
+      "title": "川崎重工质疑人形机器人上量产线的经济性",
+      "summary": "据 IT 之家转述《金融时报》采访，川崎重工首席执行官桥本康彦更看好专用设备承担量产工序。另据 IEEE Spectrum 本周报道，Walden Robotics 计划在 2027 年扩大轮式人形机器人 Walden 1 的生产规模。",
+      "insight": "在平整厂房里，可把双足和轮式底盘放到同一搬运工位，比较每小时有效搬运量、待机能耗和受限空间内的取放范围。厂商判断还需要现场数据验证。",
+      "source": "IT 之家",
+      "url": "https://www.ithome.com/1/048/206.htm",
+      "tags": [
+        "量产部署",
+        "轮式人形",
+        "工厂物流"
+      ],
+      "score": 91,
+      "links": [
+        {
+          "label": "IEEE 产业采访",
+          "url": "https://spectrum.ieee.org/wheeled-humanoid-robot"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-26",
+      "title": "iPhone 18 Pro Max 两个月实拍，自动光圈如何选档",
+      "summary": "摄影师中原一雄记录，明亮环境下主摄常从最大 f/1.48 收到 f/1.8，他偏爱此时的全画面清晰度。与此前使用的 15 Pro Max 相比，他对主摄高光层次改善感受明显，超广角和长焦的变化则较小。",
+      "insight": "这是长期使用者的主观观察。可在同一照度下固定焦距和对焦距离，对照两档光圈与自动模式，分别看边缘解析力、快门速度和运动模糊。",
+      "source": "デジカメ Watch",
+      "url": "https://dc.watch.impress.co.jp/docs/review/buy/2166200.html",
+      "tags": [
+        "手机影像",
+        "可变光圈",
+        "自动曝光"
+      ],
+      "score": 97,
+      "links": []
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-25",
+      "title": "大疆 Pocket 4P 搭配手机遥控，一台云台相机切三种构图",
+      "summary": "一位视频创作者分享了发布会拍摄经验。借助 iPhone 上的第三方应用 Pocket PTZ，他可预存最多三种构图，在舞台全景与两位发言人的特写间切换。Pocket 4P 还可一键切到 6 倍变焦。",
+      "insight": "单机位跟拍的关键在切换过程。可连续往返几个预置位，记录云台回位误差、焦点恢复时间和镜头切换前后的曝光跳变。",
+      "source": "デジカメ Watch",
+      "url": "https://dc.watch.impress.co.jp/docs/review/buy/2167137.html",
+      "tags": [
+        "云台相机",
+        "远程取景",
+        "变焦"
+      ],
+      "score": 94,
+      "links": []
+    },
+    {
+      "section": "imaging",
+      "kind": "论文",
+      "date": "2026-12-22",
+      "title": "WISP 将 100 比特水印写入 RAW 转 RGB 的成像流程",
+      "summary": "研究团队把水印写入和图像信号处理合并到约 1.7 万参数的网络中。在论文测试中，相较无水印的成像基线，PSNR 高 0.13 dB，感知质量评分 MUSIQ 低 2.58 分。",
+      "insight": "参数量小有利于集成。要判断能否放进手机的实时取景链路，还需在同分辨率下测帧延迟、访存带宽和持续录像功耗，并对照肤色与纹理表现。",
+      "source": "arXiv · cs.CV",
+      "url": "https://arxiv.org/abs/2612.36685",
+      "tags": [
+        "端侧 ISP",
+        "RAW",
+        "图像水印"
+      ],
+      "score": 90,
+      "links": [
+        {
+          "label": "实验细节",
+          "url": "https://arxiv.org/html/2612.36685v1"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.41209",
+      "tags": [
+        "全身控制",
+        "运动控制",
+        "人形"
+      ],
+      "score": 87,
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.41209"
+        }
+      ],
+      "original": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
+      "generated": true,
+      "title": "AWKN-Mark基准实现人形机器人全身运动与操作精细评估",
+      "summary": "AWKN-Mark包含18个任务62个评分阶段，通过自动进阶机制实现细粒度评估。六种方法在相同任务成功率下，阶段得分存在差异。模拟与真实世界表现排名一致，Awaken-HI模拟得分与真实值相差不超过10个百分点。",
+      "insight": "在不同初始条件下，测试机器人在抓取调整和放置任务中的稳定性差异，验证其在真实场景中的鲁棒性。"
+    },
+    {
+      "section": "imaging",
+      "kind": "论文",
+      "date": "2026-12-22",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.36257",
+      "tags": [
+        "运动抓拍",
+        "消费影像"
+      ],
+      "score": 79,
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.36257"
+        }
+      ],
+      "original": "Trajectory-aware Differentiable Blur Augmentation for Image Deblurring",
+      "generated": true,
+      "title": "轨迹感知可微模糊增强提升图像去模糊",
+      "summary": "提出全局与局部轨迹感知模块，通过运动动力学建模生成多样运动轨迹，实现真实世界模糊模式的多样化合成，实机实验显示去模糊性能提升，尤其在数据有限时表现更优。",
+      "insight": "在真实运动场景下，用手机拍摄静态物体时，测试不同轨迹参数对去模糊结果的稳定性，验证轨迹建模对实际成像质量的提升效果。"
     }
   ]
 }
