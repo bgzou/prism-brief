@@ -301,7 +301,7 @@
         "裸眼 3D",
         "手机配件"
       ],
-      "score": 97,
+      "score": 95,
       "links": [
         {
           "label": "产品说明",
@@ -345,7 +345,7 @@
         "Ultra HDR",
         "测光"
       ],
-      "score": 91,
+      "score": 55,
       "links": [
         {
           "label": "项目源码",
@@ -367,7 +367,7 @@
         "运动抓拍",
         "超分辨率"
       ],
-      "score": 94,
+      "score": 55,
       "links": [
         {
           "label": "论文全文",
@@ -389,7 +389,7 @@
         "高速摄影",
         "空间影像"
       ],
-      "score": 99,
+      "score": 95,
       "links": [
         {
           "label": "动态对比",
@@ -415,7 +415,7 @@
         "相机形态",
         "计算摄影"
       ],
-      "score": 90,
+      "score": 95,
       "links": [
         {
           "label": "实测数据",
@@ -437,7 +437,7 @@
         "手机光学",
         "专利"
       ],
-      "score": 97,
+      "score": 98,
       "links": [
         {
           "label": "申请公开文本",
@@ -463,7 +463,7 @@
         "色彩科学",
         "RAW"
       ],
-      "score": 89,
+      "score": 55,
       "links": [
         {
           "label": "流程图与原理",
@@ -489,7 +489,7 @@
         "曝光恢复",
         "量化"
       ],
-      "score": 95,
+      "score": 55,
       "links": [
         {
           "label": "配套论文",
@@ -533,7 +533,7 @@
         "视频防抖",
         "第一视角"
       ],
-      "score": 93,
+      "score": 95,
       "links": [
         {
           "label": "官方规格",
@@ -646,7 +646,7 @@
         "远程取景",
         "变焦"
       ],
-      "score": 94,
+      "score": 95,
       "links": []
     },
     {
@@ -663,7 +663,7 @@
         "RAW",
         "图像水印"
       ],
-      "score": 90,
+      "score": 55,
       "links": [
         {
           "label": "实验细节",
@@ -706,7 +706,7 @@
         "运动抓拍",
         "消费影像"
       ],
-      "score": 79,
+      "score": 55,
       "links": [
         {
           "label": "论文 PDF",
@@ -731,7 +731,7 @@
         "动作识别",
         "手势交互"
       ],
-      "score": 76,
+      "score": 55,
       "links": [
         {
           "label": "论文 PDF",
@@ -849,6 +849,87 @@
       "title": "COLD 用人类反馈修正灵巧手轨迹，完成桌腿装配",
       "summary": "机器人每次开环回放后，操作员描述问题，模型结合视频、点云和关节记录修改下一轮轨迹。作者经过 7 次编辑、40 次实机运行，最终完成抓取、插入和拧紧桌腿的 52 秒任务。",
       "insight": "修改发生在两次试验之间。先看插入从 0/5 到 3/3 的两轮修正，再改变桌腿初始位姿，检查修好的轨迹能否适应新的对准误差。",
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-22",
+      "source": "USPTO · 专利授权",
+      "title": "三星堆叠传感器让多个光电转换元件共享浮动扩散节点",
+      "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12841400-20261222.html",
+      "tags": [
+        "专利",
+        "影像传感器"
+      ],
+      "score": 97,
+      "links": [
+        {
+          "label": "专利附图与全文",
+          "url": "https://patents.google.com/patent/US12841400B2/en"
+        },
+        {
+          "label": "USPTO 专利全文",
+          "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12841400.pn.&db=USPAT"
+        }
+      ],
+      "summary": "第一像素阵列中的多个光电转换元件共用浮动扩散节点，第二阵列负责将光信号转换为电信号并输出。（美国授权 US12841400B2）",
+      "original": "Stacked image sensor (US12841400B2)",
+      "insight": "跟着专利剖面与电路图追踪信号路径，核对节点共享对像素间距和读出时序的限制。",
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-15",
+      "source": "USPTO · 专利授权",
+      "title": "Google 双棱镜防抖，让两个执行器分别补偿不同转轴",
+      "url": "https://patentsgazette.uspto.gov/week50/OG/html/1553-3/US12831143-20261215.html",
+      "tags": [
+        "专利",
+        "防抖"
+      ],
+      "score": 99,
+      "links": [
+        {
+          "label": "专利附图与全文",
+          "url": "https://patents.google.com/patent/US12831143B2/en"
+        },
+        {
+          "label": "USPTO 专利全文",
+          "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12831143.pn.&db=USPAT"
+        }
+      ],
+      "summary": "镜头位于两块棱镜之间。两套执行器分别旋转棱镜，两条转轴近似垂直，控制器独立驱动两者实现光学防抖。（美国授权 US12831143B2）",
+      "original": "Dual prism optical image stabilization (US12831143B2)",
+      "insight": "先画两条转轴与折叠光路，再测同时施加俯仰和偏航时的轴间耦合与边缘像移。",
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-15",
+      "source": "USPTO · 专利授权",
+      "title": "苹果长焦固定光学组件，让传感器沿多个方向移动",
+      "url": "https://patentsgazette.uspto.gov/week50/OG/html/1553-3/US12831100-20261215.html",
+      "tags": [
+        "专利",
+        "变焦"
+      ],
+      "score": 97,
+      "links": [
+        {
+          "label": "专利附图与全文",
+          "url": "https://patents.google.com/patent/US12831100B2/en"
+        },
+        {
+          "label": "USPTO 专利全文",
+          "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12831100.pn.&db=USPAT"
+        }
+      ],
+      "summary": "光学组件包含折光元件和镜组。图像传感器相对组件沿镜组光轴及至少一个垂直方向移动。（美国授权 US12831100B2）",
+      "original": "Telephoto camera with a stationary optics assembly (US12831100B2)",
+      "insight": "对比移动镜组与移动传感器两种方案的行程、封装高度、散热路径和防尘设计。",
       "reviewed": true
     }
   ]

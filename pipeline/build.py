@@ -63,6 +63,13 @@ def build():
     for row in (read(raw) if raw.exists() else []):include(row)
     for row in reversed(all_items):include(row)
     export(Path("www/coverage.json"),sorted(full.values(),key=lambda s:(s["date"],s["score"]),reverse=True))
+    patent_index=Path("data/patents.json")
+    grants=read(patent_index) if patent_index.exists() else []
+    combined={key(r["url"]):r for r in grants}
+    for r in reversed(all_items):
+        if "专利" in r["tags"] and 0<=(today-dt.date.fromisoformat(r["date"])).days<14:
+            combined[key(r["url"])]=r
+    export(Path("www/patents.json"),sorted(combined.values(),key=lambda r:(r["date"],r["score"]),reverse=True))
     alerts=Path("data/pulse.json")
     export(Path("www/pulse.json"),read(alerts) if alerts.exists() else {"checked":"","tracked":0,"alerts":[]})
     status=Path("data/status.json")
@@ -71,4 +78,3 @@ def build():
     source_page(read(status) if status.exists() else {})
     print("Archive",len(issues),"editions,",len(all_items),"items",Counter(s["kind"] for s in all_items))
 if __name__=="__main__":build()
-

@@ -42,10 +42,8 @@ RELEASES = {
     "leggedrobotics/rsl_rl": ("motion", ["强化学习", "仿真训练"]),
     "google-deepmind/mujoco": ("motion", ["动力学", "仿真训练"]),
     "unitreerobotics/unitree_sdk2": ("motion", ["运动控制", "部署"]),
-    "darktable-org/darktable": ("imaging", ["计算摄影", "RAW"]),
     "prophesee-ai/openeb": ("imaging", ["事件相机", "传感器"]),
-    "gyroflow/gyroflow": ("imaging", ["防抖", "视频"]),
-    "bjzhou/PhotonCamera": ("imaging", ["移动影像", "计算摄影"]),
+    "luxonis/depthai-core": ("imaging", ["双目相机", "深度传感"]),
 }
 MOTION_QUERIES = {
     "灵巧手": 'ti:dexterous OR ti:"in-hand" OR ti:"robot hand" OR ti:"robotic hand" OR ti:"multi-fingered" OR abs:"dexterous hands" OR abs:"dexterous manipulation" OR abs:"in-hand manipulation" OR abs:"dexterous hand" OR ti:"hand retargeting" OR ti:"hand teleoperation"',
@@ -54,9 +52,14 @@ MOTION_QUERIES = {
     "轮足": 'ti:"wheel-legged" OR ti:"wheeled-legged" OR ti:"wheel-leg" OR ti:"wheeled biped" OR abs:"wheel-legged" OR abs:"wheeled-legged" OR abs:"wheel-leg" OR abs:"wheeled biped" OR abs:"wheeled humanoid" OR abs:"wheeled quadruped" OR abs:"legged-wheeled" OR abs:"wheeled legged" OR abs:"wheel legged" OR abs:"wheeled legs"',
     "通用运控": 'ti:locomotion OR ti:gait OR ti:"whole-body" OR ti:"motion control" OR ti:"trajectory tracking" OR ti:"impedance control" OR ti:"force control" OR ti:"balance control" OR ti:"motion tracking" OR ti:"sim-to-real" OR ti:"torque control" OR ti:"model predictive control" OR ti:"contact-rich" OR ti:"manipulator control" OR ti:"legged robots"',
 }
+IMAGING_QUERIES = {
+    "光学与驱动": 'ti:"optical zoom" OR ti:"folded optics" OR ti:"metalens" OR ti:"camera lens" OR ti:"liquid lens" OR ti:telephoto OR ti:"optical image stabilization" OR ti:"variable aperture" OR ti:"lens actuator" OR ti:"imaging optics" OR ti:"lens design" OR ti:"autofocus actuator" OR ti:"tunable lens"',
+    "传感器": 'ti:"image sensor" OR ti:"event sensor" OR ti:"pixel circuit" OR ti:"event camera" OR ti:"global shutter" OR ti:"SPAD array" OR ti:"stacked CMOS" OR ti:"time-of-flight camera" OR ti:"depth sensor" OR ti:"polarization camera"',
+    "整机与形态": 'ti:"under-display camera" OR ti:"wearable camera" OR ti:"lensless" OR ti:"smart glasses" OR ti:"camera module" OR ti:"light field camera" OR ti:"stereo camera" OR ti:"smartphone camera" OR ti:"miniature camera" OR ti:"panoramic camera" OR ti:"mobile camera" OR ti:"compact camera"',
+}
 QUERIES = {
     "motion": "cat:cs.RO AND (" + MOTION_QUERIES["通用运控"] + ")",
-    "imaging": '(cat:cs.CV OR cat:eess.IV OR cat:physics.optics) AND (ti:smartphone OR ti:"event camera" OR ti:"image sensor" OR ti:"image signal processor" OR ti:"mobile photography" OR ti:"computational photography" OR ti:"image stabilization" OR ti:"low-light" OR ti:"RAW image" OR ti:"HDR imaging" OR ti:"camera phones" OR ti:"wearable camera" OR ti:deblurring OR ti:ISP OR ti:"rolling shutter" OR ti:"lensless" OR ti:"optical zoom" OR ti:"vision sensor")',
+    "imaging": ' OR '.join(IMAGING_QUERIES.values())
 }
 SEARCHES = {
     "motion": [
@@ -65,7 +68,7 @@ SEARCHES = {
         "wheel-legged", "wheeled-legged", "robot motion control", "humanoid control",
         "biped", "轮足", "灵巧手", "四足 机器人",
     ],
-    "imaging": ['"event camera"', '"computational photography"', '"mobile photography"', '"RAW denoising"'],
+    "imaging": ['"event camera"', '"camera module"', '"camera hardware"', '"open source camera"', '"image sensor"', '"wearable camera"', '"lens actuator"'],
 }
 TOPICS = {
     "motion": {
@@ -85,17 +88,20 @@ TOPICS = {
         "强化学习": r"reinforcement learning|强化学习",
     },
     "imaging": {
-        "事件相机": r"event[- ](?:based camera|camera|vision|sensor)|neuromorphic vision|事件相机|事件视觉",
-        "影像传感器": r"image sensor|camera sensor|vision sensor|图像传感器|影像传感器|堆栈式传感器|滚动快门|rolling shutter|global shutter|\b(?:CMOS|SPAD|ISOCELL)\b",
-        "变焦": r"periscope|telephoto|optical zoom|潜望|长焦|光学变焦|可变光圈",
-        "防抖": r"stabili[sz]ation|\bOIS\b|光学防抖|视频防抖",
-        "可穿戴": r"smart glasses|camera glasses|wearable camera|AI ?眼镜|智能眼镜|拍摄眼镜",
-        "空间影像": r"spatial (?:video|photo|image)|glasses-free 3D|空间照片|空间视频|空间影像",
-        "新形态": r"action cam|360 camera|lensless|pocket camera|gimbal camera|无透镜|运动相机|全景相机|云台相机|影像套件|外接镜头",
-        "计算摄影": r"computational photography|image signal process|\bISP\b|RAW image|demosaic|RAW denois|HDR imag|计算摄影|影像芯片|图像信号处理|影像算法|多帧融合",
-        "低照度": r"low[- ]light|night mode|低照度|暗光|夜拍|夜景模式",
-        "运动抓拍": r"deblur|burst photograph|运动抓拍|去模糊",
-        "移动影像": r"phone camera|camera phone|mobile photography|smartphone photography|手机影像|手机摄影|手机拍摄|主摄|样张|超广角",
+        "专利": r"专利|patent(?:ed|s)?\b",
+        "潜望与变焦": r"periscop|telephoto|optical zoom|folded (?:optics|optical)|潜望|长焦|光学变焦|连续变焦|折叠光路|棱镜",
+        "光圈与镜组": r"metalens|aperture|lens design|imaging optics|camera lens|liquid lens|tunable lens|光圈|镜组|液态镜头|超透镜|非球面|可变焦距|镜片|超广角",
+        "驱动与防抖": r"optical imag\w* stabili[sz]|\b(?:OIS|VCM)\b|lens actuator|autofocus actuator|sensor.shift|voice coil motor|光学防抖|传感器位移|音圈马达|对焦马达|镜头驱动|悬丝",
+        "模组结构": r"camera module|camera hardware|open source camera|camera assembly|camera bump|camera island|camera teardown|lens barrel|摄像模组|摄像头模组|镜头模组|相机模组|影像模组|相机凸起|镜头凸起|影像拆解|镜筒",
+        "前摄与屏下": r"under.display camera|selfie camera|front camera|pop.up camera|屏下摄像|升降镜头|前置摄像头|前摄镜头",
+        "事件相机": r"event[- ](?:based camera|camera|vision|sensor)|neuromorphic vision|事件相机|事件视觉|事件传感",
+        "影像传感器": r"image sensor|camera sensor|vision sensor|图像传感器|影像传感器|堆栈式传感器|滚动快门|rolling shutter|global shutter|pixel circuit|全局快门|像素结构|堆叠传感器|\b(?:CMOS|CIS|SPAD|ISOCELL)\b",
+        "深度与多摄": r"depth sensor|time.of.flight camera|light field camera|stereo camera|polarization camera|\bToF\b|双目相机|偏振相机|光场相机|深度相机|多摄模组|多光谱相机",
+        "可穿戴": r"smart glasses|camera glasses|wearable camera|AI ?眼镜|智能眼镜|拍摄眼镜|胸戴相机|可穿戴相机",
+        "空间影像": r"spatial (?:video|photo|image|camera)|glasses.free 3D|空间相机|空间照片|空间视频|空间影像",
+        "相机新形态": r"action cam|360 camera|lensless|pocket camera|gimbal camera|panoramic camera|miniature camera|compact camera|modular camera|无透镜|运动相机|全景相机|云台相机|口袋相机|磁吸相机|模块化相机|影像套件|外接镜头|增距镜|可拆卸镜头",
+        "手机模组": r"smartphone camera|mobile camera|phone camera|camera phone|手机影像硬件|手机镜头|手机摄像头|主摄",
+
     }
 }
 EXCLUDE = re.compile(r"\b(?:medical|endoscop\w*|surgical|satellite|microscop\w*|surveillance|security camera|remote sensing|autonomous driving|underwater|animation|dataset survey|myocard\w*)\b|遥感|车载|snake robot|soft.body locomotion|exoskeleton|安防|医疗|监控摄像|手术机器人", re.I)
@@ -229,9 +235,14 @@ def match(section, kind, title, text):
     if kind == "产业":
         if not DEVICE.search(title) and not any(re.search(p, title, re.I) for p in TOPICS[section].values()):
             return []
-        if re.search(r"耳机|手表|tablet|watch \d|front camera|security|camera app update|laptop", title, re.I):
+        if re.search(r"security camera|camera app update|软件更新|滤镜包", title, re.I):
             return []
     tags = [name for name, patt in TOPICS[section].items() if re.search(patt, focus, re.I)]
+    if not tags or tags==["专利"]:return []
+    photo=title+" "+text[:950]
+    if kind in ("论文","开源"):
+        if not re.search(r"hardware|prototype|camera module|camera board|lens design|optical design|sensor design|fabricat|pixel pitch|pixel circuit|stacked|readout|image sensor|metalens|lensless|aperture|lens actuator|CMOS|低功耗|镜组|芯片|驱动|传感器|模组|camera driver|optics|camera system|open.source camera|camera hardware|PCB|firmware|camera rig|microcontroller|lens array|optical zoom|shutter pixel|SPAD",photo,re.I):return []
+        if re.search(r"dataset|depth estimation|object detection|image enhancement|reconstruction with|image restoration|recognition|tracking with|pose estimation|deblurr|denois",title,re.I) and not re.search(r"prototype|fabricat|chip design|new sensor|we built",photo,re.I):return []
     if section == "imaging" and "可穿戴" in tags and not re.search(r"camera|photo|拍摄|摄像头|影像|镜头|录像", focus, re.I):
         return []
     return tags[:3]
@@ -290,7 +301,9 @@ def news(today, source, address):
 
 def papers(today, section, terms=None):
     expression = QUERIES[section]
-    if terms:
+    if section=="imaging":
+        expression = "(cat:cs.CV OR cat:eess.IV OR cat:physics.optics OR cat:eess.SP OR cat:physics.ins-det) AND (" + (terms or expression) + ")"
+    elif terms:
         expression = "(cat:cs.RO OR cat:eess.SY OR cat:cs.SY OR cat:cs.LG) AND (" + terms + ")"
     query = url.urlencode(dict(search_query=expression, start=0, max_results=150,
                                sortBy="submittedDate", sortOrder="descending"))
@@ -422,7 +435,10 @@ def collect() -> list[dict]:
         if backup or not output:
             output.extend(run("arXiv RSS cs.RO", latest_rss, "motion", "cs.RO"))
             time.sleep(3.2)
-        rows = run("arXiv imaging", papers, "imaging")
+        rows = []
+        for i,(topic,terms) in enumerate(IMAGING_QUERIES.items()):
+            if i:time.sleep(3.2)
+            rows.extend(run("arXiv "+topic, papers, "imaging", terms))
         output.extend(rows)
         if not rows:
             for category in ("cs.CV", "eess.IV"):
@@ -444,8 +460,9 @@ def collect() -> list[dict]:
                 time.sleep(2.1 if os.getenv("GITHUB_TOKEN") else 6.1)
         return output
 
+    import patents
     with futures.ThreadPoolExecutor(max_workers=7) as pool:
-        jobs = [pool.submit(arxiv), pool.submit(search)]
+        jobs = [pool.submit(arxiv), pool.submit(search),pool.submit(run,"USPTO 专利授权",patents.collect)]
         jobs.extend(pool.submit(run, name, news, name, address) for name, address in FEEDS.items())
         jobs.extend(pool.submit(versions, repo) for repo in RELEASES)
         rows = [item for job in jobs for item in job.result()]

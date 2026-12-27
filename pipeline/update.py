@@ -33,6 +33,7 @@ def reliable(row,summary):
     if re.search(r"behind|worse than|lower than|underperform",evidence,re.I) and re.search(r"高于|好于|超过|强于|提升至|胜过",text):return False
     if len(set(re.findall(r"\d+(?:\.\d+)?",fields[1])))>4:return False
     if len(set(re.findall(r"[0-9.]+%",fields[0]+fields[1])))>1:return False
+    if "专利" in row["tags"] and re.search("量产|上市|发布产品|将搭载|采用了|即将推出|实测",text):return False
     if any(n not in evidence for n in re.findall(r'\d+(?:\.\d+)?%?',text)):return False
     return True
 
@@ -58,6 +59,8 @@ def select(candidates,published,titles,section,count):
                 if old["source"]==x["source"]:score-=3
                 if old["tags"][0]==x["tags"][0]:score-=8
             if section=="motion" and x["kind"] in ("开源","论文"):score+=5
+            if section=="imaging" and "专利" in x["tags"]:
+                score+=12 if not any("专利" in v["tags"] for v in picked) else -15
             return score,x["date"]
         best=max(todo,key=rank)
         picked.append(best)
@@ -165,6 +168,8 @@ def run():
     if model_state not in ("ready","no candidates") and not verified:
         raise RuntimeError("Retry on next run without replacing the current edition")
     if token:os.environ["GITHUB_TOKEN"]=token
+    import patents
+    patents.save_index(candidates,DAY)
     coverage(candidates)
     radar.update(DAY,issue["items"])
     issue["checked"]=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -179,4 +184,3 @@ def run():
     PATH.write_text(json.dumps(issue,indent=2,ensure_ascii=False)+"\n",encoding='utf8')
     export(DATA/"status.json",report)
 if __name__=="__main__":run()
-

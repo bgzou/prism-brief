@@ -1,0 +1,436 @@
+[
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "LARGAN DIGITAL 镜头驱动模组用间隔件限定轴向距离",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838407-20261222.html",
+    "tags": [
+      "专利",
+      "镜头驱动"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12838407B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12838407.pn.&db=USPAT"
+      }
+    ],
+    "summary": "屏蔽罩内的驱动机构沿光轴移动镜头，另设间隔件，在驱动机构与屏蔽罩中央孔之间保持预定距离。（美国授权 US12838407B2）",
+    "original": "Lens driving module and electronic device (US12838407B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "把罩壳、间隔件、镜组行程画成同一条尺寸链，检查跌落后干涉余量。",
+    "id": "b54020f4e19912595664a0fa",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "LARGAN DIGITAL 将塑料框与金属引脚整合进驱动模组外壳",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838406-20261222.html",
+    "tags": [
+      "专利",
+      "镜头驱动"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12838406B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12838406.pn.&db=USPAT"
+      }
+    ],
+    "summary": "外壳包含塑料框体与金属结构，多个引脚向远离中央孔的方向伸出。（美国授权 US12838406B2）",
+    "original": "Imaging lens driving module and electronic device (US12838406B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "沿引脚方向看外壳固定和电气连接如何共用空间，核对成型公差。",
+    "id": "381e4f0d48cfd788d4305547",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "三星将相机支架固定在整机内部支撑件上",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12841905-20261222.html",
+    "tags": [
+      "专利",
+      "相机模组"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12841905B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12841905.pn.&db=USPAT"
+      }
+    ],
+    "summary": "权利要求从整机外壳、内部支撑件和摄像头支架三者的连接关系界定模组结构。（美国授权 US12841905B2）",
+    "original": "Camera module and electronic device having the same (US12841905B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "关注支架如何传递装配应力，比较镜头相对整机基准面的倾斜误差。",
+    "id": "ebd1208672e5806389766060",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "三星电机让镜头载体与内部框架沿不同方向移动",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838504-20261222.html",
+    "tags": [
+      "专利",
+      "相机模组"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12838504B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12838504.pn.&db=USPAT"
+      }
+    ],
+    "summary": "相机模组内，载体沿光轴运动，载体内的第一框架沿垂直于光轴的方向移动。（美国授权 US12838504B2）",
+    "original": "Camera module (US12838504B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "把轴向与横向行程叠在一起，检查极限位置的干涉及回中误差。",
+    "id": "6836657ca92f95961981b793",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "富士变焦镜头采用正、负、正的前三组光焦度配置",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838427-20261222.html",
+    "tags": [
+      "专利",
+      "变焦"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12838427B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12838427.pn.&db=USPAT"
+      }
+    ],
+    "summary": "从物侧到像侧，第一组为正光焦度，第二组为负，第三组为正。（美国授权 US12838427B2）",
+    "original": "Zoom lens and imaging apparatus (US12838427B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "对照广角端和长焦端的组间距，核对变焦行程和光阑位置。",
+    "id": "237f2b7ac1a1c4fd11ef7142",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "大立光用反射元件折转成像光路",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838421-20261222.html",
+    "tags": [
+      "专利",
+      "移动镜组"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12838421B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12838421.pn.&db=USPAT"
+      }
+    ],
+    "summary": "权利要求以反射元件表面法线为基准，限定入射光路与出射光路的关系。（美国授权 US12838421B2）",
+    "original": "Imaging lens assembly, camera module and electronic device (US12838421B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "检查折转位置、有效面口径与入射角，估算极限视场下的遮光风险。",
+    "id": "00acf5828f42cce9a4caee53",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "大立光八片式成像镜组的光学布局",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838415-20261222.html",
+    "tags": [
+      "专利",
+      "移动镜组"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12838415B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12838415.pn.&db=USPAT"
+      }
+    ],
+    "summary": "权利要求按物侧至像侧顺序列出八片镜片，并限定镜片配置。（美国授权 US12838415B2）",
+    "original": "Photographing lens assembly (US12838415B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "核对镜片曲率和各片间距，优先比较总光学长度与边缘成像表现。",
+    "id": "b7160ed36c919f378e30cfa4",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "三星图像传感器引入反射层和谐振层",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12842065-20261222.html",
+    "tags": [
+      "专利",
+      "影像传感器"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12842065B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12842065.pn.&db=USPAT"
+      }
+    ],
+    "summary": "器件包含有效像素区和周边区域，下反射层位于基板与周边金属层上方，并与谐振层组合。（美国授权 US12842065B2）",
+    "original": "Image sensor (US12842065B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "对照剖面图确定叠层实际覆盖范围，核实入射角和膜厚变化的影响。",
+    "id": "30e164e9b7000400fdf9f2d5",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "三星图像传感器将像素隔离结构与彩色滤光层结合",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12842056-20261222.html",
+    "tags": [
+      "专利",
+      "影像传感器"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12842056B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12842056.pn.&db=USPAT"
+      }
+    ],
+    "summary": "像素含光电转换层，基板中的隔离结构分隔各像素。（美国授权 US12842056B2）",
+    "original": "Image sensor and a method of fabricating the same (US12842056B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "重点核对隔离结构和滤色片的对位关系，检查斜入射下的串扰。",
+    "id": "2901290d2ad473f51fc43366",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-22",
+    "source": "USPTO · 专利授权",
+    "title": "三星堆叠传感器让多个光电转换元件共享浮动扩散节点",
+    "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12841400-20261222.html",
+    "tags": [
+      "专利",
+      "影像传感器"
+    ],
+    "score": 97,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12841400B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12841400.pn.&db=USPAT"
+      }
+    ],
+    "summary": "第一像素阵列中的多个光电转换元件共用浮动扩散节点，第二阵列负责将光信号转换为电信号并输出。（美国授权 US12841400B2）",
+    "original": "Stacked image sensor (US12841400B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "跟着专利剖面与电路图追踪信号路径，核对节点共享对像素间距和读出时序的限制。",
+    "id": "60e716276e6a73638c470515",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-15",
+    "source": "USPTO · 专利授权",
+    "title": "Google 双棱镜防抖，让两个执行器分别补偿不同转轴",
+    "url": "https://patentsgazette.uspto.gov/week50/OG/html/1553-3/US12831143-20261215.html",
+    "tags": [
+      "专利",
+      "防抖"
+    ],
+    "score": 99,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12831143B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12831143.pn.&db=USPAT"
+      }
+    ],
+    "summary": "镜头位于两块棱镜之间。两套执行器分别旋转棱镜，两条转轴近似垂直，控制器独立驱动两者实现光学防抖。（美国授权 US12831143B2）",
+    "original": "Dual prism optical image stabilization (US12831143B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "先画两条转轴与折叠光路，再测同时施加俯仰和偏航时的轴间耦合与边缘像移。",
+    "id": "706ef01ce9d617a6b97d960c",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-15",
+    "source": "USPTO · 专利授权",
+    "title": "LG Innotek 将传感器和两层电路板置于移动组件内",
+    "url": "https://patentsgazette.uspto.gov/week50/OG/html/1553-3/US12834004-20261215.html",
+    "tags": [
+      "专利",
+      "相机模组"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12834004B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12834004.pn.&db=USPAT"
+      }
+    ],
+    "summary": "包含图像传感器和上下两块电路板的移动组件，可以沿垂直光轴的方向相对固定组件移动。（美国授权 US12834004B2）",
+    "original": "Camera device, and optical device comprising same (US12834004B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "检查柔性连接如何影响移动质量、可用位移和回中精度。",
+    "id": "b18a0c05cac959a25afc4bd6",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-15",
+    "source": "USPTO · 专利授权",
+    "title": "苹果长焦固定光学组件，让传感器沿多个方向移动",
+    "url": "https://patentsgazette.uspto.gov/week50/OG/html/1553-3/US12831100-20261215.html",
+    "tags": [
+      "专利",
+      "变焦"
+    ],
+    "score": 97,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12831100B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12831100.pn.&db=USPAT"
+      }
+    ],
+    "summary": "光学组件包含折光元件和镜组。图像传感器相对组件沿镜组光轴及至少一个垂直方向移动。（美国授权 US12831100B2）",
+    "original": "Telephoto camera with a stationary optics assembly (US12831100B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "对比移动镜组与移动传感器两种方案的行程、封装高度、散热路径和防尘设计。",
+    "id": "2edb036a6981303cc1023ad6",
+    "reviewed": true
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-15",
+    "source": "USPTO · 专利授权",
+    "title": "玉晶光四片式成像镜头的表面配置",
+    "url": "https://patentsgazette.uspto.gov/week50/OG/html/1553-3/US12831095-20261215.html",
+    "tags": [
+      "专利",
+      "移动镜组"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12831095B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12831095.pn.&db=USPAT"
+      }
+    ],
+    "summary": "权利要求从物侧至像侧列出四片镜片，并分别描述各片两侧表面的特征。（美国授权 US12831095B2）",
+    "original": "Optical imaging lens (US12831095B2)",
+    "day": "2026-12-28",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求回到光路图，核对各表面形状与总长、视场之间的关系。",
+    "id": "9727f21e32a09dfd4d679fe6",
+    "reviewed": true
+  }
+]
