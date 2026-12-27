@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "checked": "2026-12-27T18:39:40+00:00",
+  "checked": "2026-12-27T18:48:14+00:00",
   "note": "",
   "starterCount": 24,
   "items": [
@@ -931,6 +931,101 @@
       "original": "Telephoto camera with a stationary optics assembly (US12831100B2)",
       "insight": "对比移动镜组与移动传感器两种方案的行程、封装高度、散热路径和防尘设计。",
       "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "title": "PrintTac 用 3D 打印柔性结构做触觉指尖，单个成本低于 35 美元",
+      "original": "PrintTac: Reproducible Tactile Fingertips for Scalable Robot Learning",
+      "summary": "研究者用现成磁力计板与一体打印的柔性结构替代弹性体浇注。作者报告在插入、抓取和表面接触实机任务中，加入触觉的策略优于使用相同示范的纯视觉基线。",
+      "insight": "先复刻三只指尖，只用其中一只训练力估计器。测另外两只在更换触头前后的零漂、剪切力误差和插入成功率。",
+      "tags": [
+        "灵巧手",
+        "触觉",
+        "硬件复现"
+      ],
+      "date": "2026-12-23",
+      "url": "https://arxiv.org/abs/2612.39576",
+      "source": "arXiv",
+      "via": "chang-xinhai/Awesome-Robot-Data-Engine",
+      "viaUrl": "https://github.com/chang-xinhai/Awesome-Robot-Data-Engine",
+      "score": 98,
+      "reviewed": true,
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.39576"
+        },
+        {
+          "label": "硬件与代码",
+          "url": "https://github.com/Inception3D/PrintTac"
+        },
+        {
+          "label": "项目页",
+          "url": "https://peppasaur.github.io/PrintTac/"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "title": "电机电流能否代替力传感器？双向遥操作试验暴露重力干扰",
+      "original": "Sensorless Bilateral Force Feedback for Low-Cost Scaled Teleoperation",
+      "summary": "系统用机械臂电机电流估算阻力并反馈给操作者。遮挡视野时，有完整记录的 14 名操作者检测到 91% 的障碍，误报率为 20%。机械臂伸展时，自重也会被反馈成阻力。",
+      "insight": "优先看无接触伸展这一失败工况。先在相同臂姿下对比空载、负载和真实碰撞电流，再比较加重力补偿前后的误报。",
+      "tags": [
+        "机械臂",
+        "力反馈",
+        "遥操作"
+      ],
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.37569",
+      "source": "arXiv",
+      "via": "chang-xinhai/Awesome-Robot-Data-Engine",
+      "viaUrl": "https://github.com/chang-xinhai/Awesome-Robot-Data-Engine",
+      "score": 96,
+      "reviewed": true,
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.37569"
+        },
+        {
+          "label": "代码与 CAD",
+          "url": "https://github.com/theCampel/sensorless-bilateral-teleop"
+        },
+        {
+          "label": "项目演示",
+          "url": "https://www.leocamacho.co/teleop"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "title": "RGBMimic 从单目视频直接输出人形控制指令，训练时回看落足误差",
+      "original": "RGBMimic: Direct Humanoid Control from Monocular RGB Video",
+      "summary": "可微世界模型在训练时预测 20 步闭环运动，让抬脚和落地误差影响更早的控制指令。在 451 段 AIST++ 视频的仿真实验中，作者报告抬脚误差比该指标最好的对照低 47.8%。",
+      "insight": "实验使用缓存的视频特征。迁到实机前，应把视觉推理、传输延迟和掉帧加入闭环，再测落足相位与失稳率。",
+      "tags": [
+        "人形",
+        "全身控制",
+        "单目动作跟踪"
+      ],
+      "date": "2026-12-22",
+      "url": "https://arxiv.org/abs/2612.37182",
+      "source": "arXiv",
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper",
+      "score": 94,
+      "reviewed": true,
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.37182"
+        }
+      ]
     }
-  ]
+  ],
+  "producer": "codex"
 }

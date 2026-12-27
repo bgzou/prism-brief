@@ -2,6 +2,7 @@
   "2026-12-28": {
     "HybridRobotics/supersafe": 19,
     "Hypersleep-ai/clockrace-neurobench": 0,
+    "Inception3D/PrintTac": 3,
     "Jokejoker-designer/real2dsim": 8,
     "MingChaoXu/MambaSEE": 2,
     "USE-jx/Tiangong-LoNG": 5,
@@ -11,6 +12,7 @@
     "darktable-org/darktable": 13853,
     "mujocolab/mjlab": 3583,
     "rizabek2004/go1-barrier-reward-shaping": 0,
+    "theCampel/sensorless-bilateral-teleop": 0,
     "worldEngineDev/WEDex-Harness": 12
   }
 }
