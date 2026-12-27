@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "checked": "2026-12-27T18:03:32+00:00",
+  "checked": "2026-12-27T18:14:31+00:00",
   "note": "",
   "starterCount": 24,
   "items": [
@@ -719,6 +719,29 @@
       "summary": "研究团队用全局轨迹模块模拟相机抖动，再用局部轨迹模块生成画面各处不同的运动模糊。作者报告，常规训练和小样本训练下，合成模糊的多样性与去模糊效果都有改善。",
       "insight": "以固定相机拍摄运动主体、手持拍摄静物和两者叠加三组样片，分别对比边缘重影与纹理损失。论文摘要未报告手机端的处理延迟。",
       "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "论文",
+      "date": "2026-12-21",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.34537",
+      "tags": [
+        "事件相机",
+        "消费影像"
+      ],
+      "score": 76,
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.34537"
+        }
+      ],
+      "original": "ClockRace on NeuroBench and Event Cameras: Race Levels with Learned Lag Clocks",
+      "generated": true,
+      "title": "事件相机手势识别精度达96.64%",
+      "summary": "在DVS128 Gesture数据集上，独立训练模型达到96.64%准确率，优于此前所有已发表结果中的最低值（96.87%），作者报告实测性能。",
+      "insight": "使用包含50个未见人物动作的THU-EACT-50-CHL数据集，验证模型在跨人群动作识别中的泛化能力。"
     }
   ]
 }

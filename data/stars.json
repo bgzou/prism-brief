@@ -3,18 +3,11 @@
     "HybridRobotics/supersafe": 19,
     "Jokejoker-designer/real2dsim": 8,
     "MingChaoXu/MambaSEE": 2,
-    "RawTherapee/RawTherapee": 4364,
+    "USE-jx/Tiangong-LoNG": 5,
     "bjzhou/PhotonCamera": 824,
     "cognimachina/genx320-person-detection": 0,
     "couder-04/DHAV-Hy": 3,
     "darktable-org/darktable": 13853,
-    "google-deepmind/mujoco": 19327,
-    "gyroflow/gyroflow": 9906,
-    "isaac-sim/IsaacLab": 8975,
-    "leggedrobotics/rsl_rl": 3218,
-    "mujocolab/mjlab": 3581,
-    "opencv/opencv": 92206,
-    "prophesee-ai/openeb": 319,
-    "unitreerobotics/unitree_rl_gym": 3731
+    "mujocolab/mjlab": 3581
   }
 }
