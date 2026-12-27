@@ -1,6 +1,6 @@
 {
   "day": "2026-12-28",
-  "checked": "2026-12-27T18:14:31+00:00",
+  "checked": "2026-12-27T18:25:21+00:00",
   "note": "",
   "starterCount": 24,
   "items": [
@@ -748,6 +748,101 @@
       "summary": "在 THU-EACT-50-CHL 的四名未见受试者、50 类动作上，作者报告准确率为 76.53%，同数据训练的 CGSSN 为 73.85%。在 DVS128 Gesture 上，ClockRace 为 96.64%，低于论文列出的 13 个已有结果。",
       "insight": "先复现仓库里的 THU 动作识别，再固定传感器和采样时长，对比手势误触、响应延迟和端侧功耗。仓库列出的四项复现任务不含 DVS128 Gesture。",
       "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "source": "arXiv",
+      "title": "WEDex 双灵巧手实测，最强模型只有 5 项任务十次全过",
+      "original": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+      "summary": "七个模型用相同的相机、状态报告和控制接口，完成 33 项任务、4,305 次试验。表现最好的模型有 22 项至少成功一次，但只有 5 项十试全过。抓稳后再让物体作用于另一物体是常见难点。",
+      "insight": "从钥匙入锁这类接触任务入手，分别记录定位、抓持、对准和插入的成功率。再用同一组初始位姿对照标定精度、手型库与策略推理延迟。",
+      "tags": [
+        "灵巧手",
+        "双臂操作",
+        "实机评测"
+      ],
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.40532"
+        },
+        {
+          "label": "复现代码",
+          "url": "https://github.com/worldEngineDev/WEDex-Harness"
+        }
+      ],
+      "score": 98,
+      "reviewed": true,
+      "url": "https://arxiv.org/abs/2612.40532"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "source": "arXiv",
+      "title": "灵巧手触觉处理芯片把感知到控制的反应时间压到 4.6 毫秒",
+      "original": "A 28nm Tactile-to-Control Processor Enabling 4.6-ms, 1.4-mJ/Loop Agile Reaction for Scalable Dexterous-Hand Sensing",
+      "summary": "该 28 纳米原型支持视觉触觉和触点阵列，使用稀疏数据流与二次规划力控。作者报告，在 0.9 V、520 MHz 下，从触觉输入到控制输出耗时 4.6 毫秒，每次消耗 1.4 毫焦。",
+      "insight": "1 kHz 接触监测和整条力控回路的更新频率要分开看。复现时还应测总线、驱动器和机械响应时间，确定滑移后多久能真正补足握力。",
+      "tags": [
+        "灵巧手",
+        "触觉力控",
+        "端侧芯片"
+      ],
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.40755"
+        }
+      ],
+      "score": 96,
+      "reviewed": true,
+      "url": "https://arxiv.org/abs/2612.40755"
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-27",
+      "source": "GitHub 新仓库",
+      "url": "https://github.com/rizabek2004/go1-barrier-reward-shaping",
+      "tags": [
+        "四足",
+        "实机迁移",
+        "运动控制"
+      ],
+      "score": 90,
+      "links": [],
+      "original": "rizabek2004/go1-barrier-reward-shaping",
+      "generated": true,
+      "title": "Go1机器人实现奖励塑造运动控制",
+      "summary": "在Isaac Lab中用PPO训练Go1行走策略，仿真验证后通过ROS 2部署至真实机器人，实现sim-to-real迁移。",
+      "insight": "可在真实Go1上测试不同障碍物下行走稳定性，验证奖励函数对避障能力的提升。"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.41132",
+      "tags": [
+        "灵巧手",
+        "强化学习",
+        "实机迁移"
+      ],
+      "score": 87,
+      "links": [
+        {
+          "label": "论文 PDF",
+          "url": "https://arxiv.org/pdf/2612.41132"
+        }
+      ],
+      "original": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
+      "generated": true,
+      "title": "COLD系统通过LLM和人工反馈修正灵巧手轨迹",
+      "summary": "COLD利用大语言模型分析视频、点云和关节数据，结合人工反馈对7自由度臂与16自由度手的轨迹进行修正。实机实验中7次编辑完成40次运行，插入阶段成功率达3/3，最终任务完成时腿部偏转460度，偏离垂直3.6度。",
+      "insight": "可在实际装配任务中测试COLD对接触操作中微小偏差的实时修正能力，验证其在复杂灵巧手任务中的稳定性与可复现性。"
     }
   ]
 }
