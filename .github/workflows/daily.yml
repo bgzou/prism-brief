@@ -1,19 +1,13 @@
 name: Prism daily
 on:
   workflow_dispatch:
-    inputs:
-      pulse_only:
-        description: 'Only refresh motion alerts'
-        type: boolean
-        default: false
   schedule:
-    - cron: '13 * * * *'
     - cron: '47 22 * * *'
     - cron: '23 0 * * *'
     - cron: '43 3 * * *'
   push:
     branches: [main]
-    paths: ['www/**','data/editions/**','pipeline/build.py']
+    paths: ['www/**','data/editions/**','pipeline/*.py']
 permissions:
   contents: read
 concurrency:
@@ -30,17 +24,17 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Check GitHub velocity and technical discussions
-        if: github.event.schedule == '13 * * * *' || github.event_name == 'workflow_dispatch'
+      - name: Refresh papers, code and business news
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 pipeline/update.py
+      - name: Prepare daily motion banner
+        if: github.event_name != 'push'
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 pipeline/pulse.py
-      - name: Refresh papers, code and business news
-        if: github.event_name != 'push' && github.event.schedule != '13 * * * *' && !inputs.pulse_only
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
-        run: python3 pipeline/update.py
       - name: Validate and assemble the edition
         run: python3 pipeline/build.py
       - name: Save validated archive

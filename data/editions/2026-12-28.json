@@ -809,16 +809,22 @@
       "url": "https://github.com/rizabek2004/go1-barrier-reward-shaping",
       "tags": [
         "四足",
-        "实机迁移",
-        "运动控制"
+        "奖励塑形",
+        "实机迁移"
       ],
       "score": 90,
-      "links": [],
+      "links": [
+        {
+          "label": "原论文",
+          "url": "https://arxiv.org/abs/2403.01410"
+        }
+      ],
       "original": "rizabek2004/go1-barrier-reward-shaping",
       "generated": true,
-      "title": "Go1机器人实现奖励塑造运动控制",
-      "summary": "在Isaac Lab中用PPO训练Go1行走策略，仿真验证后通过ROS 2部署至真实机器人，实现sim-to-real迁移。",
-      "insight": "可在真实Go1上测试不同障碍物下行走稳定性，验证奖励函数对避障能力的提升。"
+      "title": "Go1 复现障碍函数奖励塑形，从 Isaac Lab 训练到 ROS 2 实机部署",
+      "summary": "该仓库复现 ICRA 2024 的障碍函数奖励塑形方法，在 Isaac Lab 用 PPO 训练四足步行策略，经 MuJoCo 测试后通过 ROS 2 部署到宇树 Go1。",
+      "insight": "这里的障碍函数用于约束状态，不能直接等同于绕障。固定地形和速度指令，比较加入奖励项前后的越界次数、速度跟踪误差与关节负载。",
+      "reviewed": true
     },
     {
       "section": "motion",
@@ -828,8 +834,8 @@
       "url": "https://arxiv.org/abs/2612.41132",
       "tags": [
         "灵巧手",
-        "强化学习",
-        "实机迁移"
+        "轨迹修正",
+        "接触装配"
       ],
       "score": 87,
       "links": [
@@ -840,9 +846,10 @@
       ],
       "original": "COLD: Correcting Open-Loop Dexterous Trajectories from Reinforcement Learning with LLMs and Human Feedback",
       "generated": true,
-      "title": "COLD系统通过LLM和人工反馈修正灵巧手轨迹",
-      "summary": "COLD利用大语言模型分析视频、点云和关节数据，结合人工反馈对7自由度臂与16自由度手的轨迹进行修正。实机实验中7次编辑完成40次运行，插入阶段成功率达3/3，最终任务完成时腿部偏转460度，偏离垂直3.6度。",
-      "insight": "可在实际装配任务中测试COLD对接触操作中微小偏差的实时修正能力，验证其在复杂灵巧手任务中的稳定性与可复现性。"
+      "title": "COLD 用人类反馈修正灵巧手轨迹，完成桌腿装配",
+      "summary": "机器人每次开环回放后，操作员描述问题，模型结合视频、点云和关节记录修改下一轮轨迹。作者经过 7 次编辑、40 次实机运行，最终完成抓取、插入和拧紧桌腿的 52 秒任务。",
+      "insight": "修改发生在两次试验之间。先看插入从 0/5 到 3/3 的两轮修正，再改变桌腿初始位姿，检查修好的轨迹能否适应新的对准误差。",
+      "reviewed": true
     }
   ]
 }

@@ -67,6 +67,8 @@ def build():
     export(Path("www/pulse.json"),read(alerts) if alerts.exists() else {"checked":"","tracked":0,"alerts":[]})
     status=Path("data/status.json")
     export(Path("www/status.json"),read(status) if status.exists() else {"edition":issues[0]})
+    from scope import source_page
+    source_page(read(status) if status.exists() else {})
     print("Archive",len(issues),"editions,",len(all_items),"items",Counter(s["kind"] for s in all_items))
 if __name__=="__main__":build()
 

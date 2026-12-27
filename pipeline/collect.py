@@ -392,6 +392,8 @@ def repos(today, section, keyword):
                 text += (" · " if text else "") + topics
         add(out, today, section, "开源", stamp, title, source, row["html_url"], text,
             boost=-6 if source == "GitHub 近期推送" else 0)
+        if out and out[-1]["url"]==row["html_url"]:
+            out[-1]["stars"]=row.get("stargazers_count",0)
     return out
 
 

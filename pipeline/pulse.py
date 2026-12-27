@@ -1,4 +1,4 @@
-"""Hourly public GitHub activity monitor. Only aggregate counts are retained."""
+"""Daily public GitHub activity monitor. Only aggregate counts are retained."""
 from __future__ import annotations
 
 import datetime as dt
@@ -22,7 +22,7 @@ REPORT = ROOT / "pulse.json"
 HOUR = 3600
 # Time in hours, accepted actual interval, absolute gain, smaller projects'
 # gain and minimum relative growth. No extrapolation from short intervals.
-WINDOWS = [(1, .45, 1.65, 10, 5, .20), (6, 4, 8, 30, 12, .25), (24, 19, 29, 75, 25, .30)]
+WINDOWS = [(1, .45, 1.65, 10, 5, .20), (6, 4, 8, 30, 12, .25), (24, 17, 31, 50, 15, .30)]
 TOPICS = {
     "灵巧手": r"dexterous|dexhand|dex-hand|in.hand manipulation|multi.finger|robot(ic)? hand|allegro hand|shadow hand|灵巧手|多指手",
     "轮足": r"wheel(ed)?[ _-]?(leg|biped|quadruped)|go2.w\b|轮足|轮腿|轮式双足|轮式四足",
@@ -132,7 +132,7 @@ def discover(api, now, prior):
         if section == "motion":
             watch.setdefault(repo.lower(), tags)
     # Search by recent creation as well as recent pushes to existing repositories.
-    hour = now // HOUR
+    hour = now // (24 * HOUR)
     rotation = [ROTATE[(hour * 3 + i) % len(ROTATE)] for i in range(3)]
     for i, phrase in enumerate(QUERIES + rotation):
         recent = (hour + i) % 2 == 0
@@ -155,7 +155,7 @@ def discover(api, now, prior):
             found[key] = row
     # Keep previous candidates through changes in rotating search results.
     for key, item in prior.items():
-        if (key not in watch and len(watch) < 125 and now - item[0] < 26 * HOUR
+        if (key not in watch and len(watch) < 125 and now - item[0] < 52 * HOUR
                 and repository("https://github.com/" + key) == key):
             watch[key] = item[1]
     for key, tags in watch.items():
@@ -178,7 +178,7 @@ def growth(history, key, row, now):
     # Do not assume that an existing repo's lifetime stars arrived today.
     if row.get("created_at"):
         age = now - epoch(row["created_at"])
-        if 0 < age <= 24 * HOUR and stars >= (10 if age <= HOUR else 30 if age <= 6 * HOUR else 75):
+        if 0 < age <= 24 * HOUR and stars >= (10 if age <= HOUR else 30 if age <= 6 * HOUR else 50):
             return f"仓库创建约 {max(1, round(age / 60))} 分钟，已获 {stars} 星"
     return None
 
@@ -228,7 +228,7 @@ def debate(comments, repo, now):
 
 
 def monitor(api, now, state, previous):
-    history = [[ts, obs] for ts, obs in state.get("history", []) if 0 < now - ts <= 30 * HOUR][-39:]
+    history = [[ts, obs] for ts, obs in state.get("history", []) if 0 < now - ts <= 36 * HOUR][-39:]
     alerts = {(a["repo"].lower(), a["kind"]): a for a in previous.get("alerts", [])
               if 0 <= now - epoch(a["at"]) < 48 * HOUR}
     active, snapshot = {}, {}
@@ -245,7 +245,7 @@ def monitor(api, now, state, previous):
             alerts[key, kind] = dict(id=uid, repo=repo, kind=kind, title=tags[0] + " · " + title,
                                       reason=reason, tags=tags, at=at, url=url, observed=stamp(now))
         reason = growth(history, key, row, now)
-        if not reason and not any(key in obs for _, obs in history) and warmups < 55 and snapshot[key] >= 5:
+        if not reason and not any(key in obs and 17*HOUR<=now-ts<=31*HOUR for ts, obs in history) and warmups < 55 and snapshot[key] >= 5:
             warmups += 1
             reason = initial_stars(api, repo, snapshot[key], now)
         if reason:
@@ -279,6 +279,13 @@ def monitor(api, now, state, previous):
 
 
 def main():
+    now=dt.datetime.now(CST)
+    last=read(REPORT,{}).get("checked")
+    if last:
+        prev=dt.datetime.fromtimestamp(epoch(last),CST)
+        if prev.date()==now.date() and prev.hour>=6:
+            print("Daily banner is already up to date.")
+            return
     api = API()
     state, report = monitor(api, int(time.time()), read(STATE, {}), read(REPORT, {}))
     for target, obj in ((STATE, state), (REPORT, report)):

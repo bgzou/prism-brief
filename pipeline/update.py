@@ -31,6 +31,7 @@ def reliable(row,summary):
     # Do not let the model turn benchmark values into unsupported rank claims.
     if re.search(r"优于|劣于|领先|强于|刷新纪录|首次实现|最佳|全球首|全面超过|超越|第一名|排名第|实测性能|超过此前",fields[0]+fields[1]):return False
     if re.search(r"behind|worse than|lower than|underperform",evidence,re.I) and re.search(r"高于|好于|超过|强于|提升至|胜过",text):return False
+    if len(set(re.findall(r"\d+(?:\.\d+)?",fields[1])))>4:return False
     if len(set(re.findall(r"[0-9.]+%",fields[0]+fields[1])))>1:return False
     if any(n not in evidence for n in re.findall(r'\d+(?:\.\d+)?%?',text)):return False
     return True
@@ -73,9 +74,11 @@ def coverage(candidates):
         try:
             if not 0<=(today-dt.date.fromisoformat(row["date"])).days<=6:continue
             k=key(row["url"])
+            if row["kind"]=="开源" and re.search(r"\.github\.io$|autodesk|keygen|cracked|free[-_]download|software[-_]activator|[-_]website$|[-_]portfolio$|[-_]project[-_]page$",k,re.I):continue
             if not k.startswith(("arxiv/","github.com/")) or len(row["url"])>700:continue
             if k in indexed and row["date"]<indexed[k]["date"]:continue
             item={n:row[n] for n in ("title","section","kind","date","url","source","score","tags")}
+            if isinstance(row.get("stars"),int):item["stars"]=row["stars"]
             item.update(links=[l for l in row["links"] if key(l["url"]).startswith(("github.com/","arxiv/"))],
                 summary="",insight="",original=row["title"],seen=0,saved=0,day=DAY)
             item["id"]=validate(dict(item,summary="index",insight="index"),DAY)
@@ -171,7 +174,7 @@ def run():
     report=dict(day=DAY,checked=issue["checked"],attempted=len(collect.health),available=successes,
         candidates=len(candidates),before=before,editorial=verified,automated=sum(approved.values()),
         counts=dict(Counter(r["kind"] for r in issue["items"])),total=len(issue["items"]),
-        engine=model_state,summaryRequests=attempts,summaryResponses=responses,skipped=rejects)
+        failedSources=sorted(k for k,v in collect.health.items() if v<0),engine=model_state,summaryRequests=attempts,summaryResponses=responses,skipped=rejects)
     print(json.dumps(report,ensure_ascii=False))
     PATH.write_text(json.dumps(issue,indent=2,ensure_ascii=False)+"\n",encoding='utf8')
     export(DATA/"status.json",report)

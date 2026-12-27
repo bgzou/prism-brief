@@ -12,6 +12,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -120,6 +121,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -141,6 +143,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -163,6 +166,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -185,6 +189,7 @@
       "楼梯",
       "机械臂"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -207,6 +212,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -228,6 +234,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -314,6 +321,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -336,6 +344,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -358,6 +367,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -380,6 +390,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 5,
     "links": [],
     "summary": "",
     "insight": "",
@@ -401,6 +412,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -422,6 +434,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -444,6 +457,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -599,6 +613,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -621,6 +636,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 17,
     "links": [],
     "summary": "",
     "insight": "",
@@ -643,6 +659,7 @@
       "实机迁移",
       "强化学习"
     ],
+    "stars": 25,
     "links": [],
     "summary": "",
     "insight": "",
@@ -818,6 +835,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -839,6 +857,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -860,6 +879,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -881,6 +901,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -903,6 +924,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -924,6 +946,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -945,6 +968,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -953,27 +977,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "449937c0eaa96d0eb917fcec"
-  },
-  {
-    "title": "szabika786-hue/autodesk-3ds-max",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-27",
-    "url": "https://github.com/szabika786-hue/autodesk-3ds-max",
-    "source": "GitHub 新仓库",
-    "score": 81,
-    "tags": [
-      "双足",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "szabika786-hue/autodesk-3ds-max",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "1c71cbf8044b757b59ce5d8a"
   },
   {
     "title": "AliSaleem7542/BipedalLocomotionRL",
@@ -988,6 +991,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1010,6 +1014,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1031,6 +1036,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1052,6 +1058,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1073,6 +1080,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1094,6 +1102,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1116,6 +1125,7 @@
       "人形",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1137,6 +1147,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1158,6 +1169,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1179,6 +1191,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1200,6 +1213,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1221,6 +1235,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1229,27 +1244,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "5692983c2fb10514e45ce912"
-  },
-  {
-    "title": "SteerWBC/steerwbc.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-25",
-    "url": "https://github.com/SteerWBC/steerwbc.github.io",
-    "source": "GitHub 新仓库",
-    "score": 81,
-    "tags": [
-      "人形",
-      "全身控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "SteerWBC/steerwbc.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "b9ec7c69ffcd8cd4886ba1e0"
   },
   {
     "title": "zhangjingze21/SteerWBC",
@@ -1263,6 +1257,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 10,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1285,6 +1280,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1371,6 +1367,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1393,6 +1390,7 @@
       "人形",
       "机械臂"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1415,6 +1413,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 4900,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1436,6 +1435,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1457,6 +1457,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1479,6 +1480,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1500,6 +1502,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1522,6 +1525,7 @@
       "四足",
       "多地形"
     ],
+    "stars": 74,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1543,6 +1547,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1564,6 +1569,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1630,6 +1636,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 754,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1651,6 +1658,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1672,6 +1680,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1693,6 +1702,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1715,6 +1725,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1736,6 +1747,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1758,6 +1770,7 @@
       "楼梯",
       "机械臂"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1780,6 +1793,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1802,6 +1816,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1824,6 +1839,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1846,6 +1862,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1868,6 +1885,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 134,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1890,6 +1908,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1912,6 +1931,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1934,6 +1954,7 @@
       "实机迁移",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1956,6 +1977,7 @@
       "实机迁移",
       "强化学习"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -1978,6 +2000,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2000,6 +2023,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2022,6 +2046,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2043,6 +2068,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2064,6 +2090,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2085,6 +2112,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2106,6 +2134,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2127,6 +2156,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2148,6 +2178,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2169,6 +2200,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2190,6 +2222,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2211,6 +2244,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2232,6 +2266,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2253,6 +2288,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2274,6 +2310,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2295,6 +2332,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2316,6 +2354,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2337,6 +2376,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2379,6 +2419,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2400,6 +2441,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2421,6 +2463,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2443,6 +2486,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2464,6 +2508,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2485,6 +2530,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2506,6 +2552,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2527,6 +2574,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2548,6 +2596,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2569,6 +2618,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2590,6 +2640,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2611,6 +2662,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2632,6 +2684,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2653,6 +2706,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2674,6 +2728,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2695,6 +2750,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2716,6 +2772,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2737,6 +2794,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2759,6 +2817,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2781,6 +2840,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2803,6 +2863,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2825,6 +2886,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -2847,6 +2909,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3103,6 +3166,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3124,6 +3188,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3146,6 +3211,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3295,6 +3361,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3359,6 +3426,7 @@
       "人形",
       "实机迁移"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3381,6 +3449,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 327,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3402,6 +3471,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 22,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3424,6 +3494,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3446,6 +3517,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3468,6 +3540,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3490,6 +3563,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3512,6 +3586,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3534,6 +3609,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3556,6 +3632,7 @@
       "楼梯",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3578,6 +3655,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3599,6 +3677,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3620,6 +3699,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 8,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3641,6 +3721,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3662,6 +3743,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3683,6 +3765,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 41,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3704,6 +3787,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3725,6 +3809,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3746,6 +3831,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3767,6 +3853,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3788,6 +3875,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3809,6 +3897,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3830,6 +3919,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3851,6 +3941,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3872,6 +3963,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3893,6 +3985,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3914,6 +4007,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3936,6 +4030,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3958,6 +4053,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -3979,6 +4075,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4000,6 +4097,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4022,6 +4120,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 19,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4044,6 +4143,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4066,6 +4166,7 @@
       "人形",
       "楼梯"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4088,6 +4189,7 @@
       "实机迁移",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4096,28 +4198,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "e3116fbf9f5c662040d60f6f"
-  },
-  {
-    "title": "aibrainarchitect/physical-ai-portfolio",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-23",
-    "url": "https://github.com/aibrainarchitect/physical-ai-portfolio",
-    "source": "GitHub 新仓库",
-    "score": 77,
-    "tags": [
-      "灵巧手",
-      "实机迁移",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "aibrainarchitect/physical-ai-portfolio",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "7bf383c17ab5ed73c6b7677f"
   },
   {
     "title": "etronic85/wheeled_legged_rl",
@@ -4131,6 +4211,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4153,6 +4234,7 @@
       "人形",
       "强化学习"
     ],
+    "stars": 13,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4410,6 +4492,7 @@
       "实机迁移",
       "强化学习"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4431,6 +4514,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4452,6 +4536,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4494,6 +4579,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4516,6 +4602,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4538,6 +4625,7 @@
       "人形",
       "多地形"
     ],
+    "stars": 61,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4559,6 +4647,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 32,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4581,6 +4670,7 @@
       "多地形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4602,6 +4692,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4623,6 +4714,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4644,6 +4736,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4665,6 +4758,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4686,6 +4780,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4707,6 +4802,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 4,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4728,6 +4824,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4750,6 +4847,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4758,27 +4856,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "41301ea066ccfef74b1530c0"
-  },
-  {
-    "title": "Janga786/Janga786.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-27",
-    "url": "https://github.com/Janga786/Janga786.github.io",
-    "source": "GitHub 近期推送",
-    "score": 75,
-    "tags": [
-      "人形",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "Janga786/Janga786.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "97d0a7834a444908266ed010"
   },
   {
     "title": "louielau0610/DrosoNav",
@@ -4793,6 +4870,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4815,6 +4893,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 10,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4837,6 +4916,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4858,6 +4938,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4879,6 +4960,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4900,6 +4982,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4921,6 +5004,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4942,6 +5026,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4963,6 +5048,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -4984,6 +5070,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5005,6 +5092,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 699,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5027,6 +5115,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5048,6 +5137,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5069,6 +5159,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5090,6 +5181,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5111,6 +5203,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5132,6 +5225,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5153,6 +5247,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5174,6 +5269,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5195,6 +5291,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5216,6 +5313,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 38,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5237,6 +5335,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 4,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5259,6 +5358,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5280,6 +5380,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5301,6 +5402,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 4,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5322,6 +5424,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5343,6 +5446,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5351,27 +5455,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "743d63c825c281586a54d807"
-  },
-  {
-    "title": "samlee1732/samlee1732.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-27",
-    "url": "https://github.com/samlee1732/samlee1732.github.io",
-    "source": "GitHub 近期推送",
-    "score": 75,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "samlee1732/samlee1732.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "da6ae647a29964ada464c229"
   },
   {
     "title": "QTQT233/Sign-Constrained-Reinforcement-Learning-for-Energy-Efficient-Bipedal-Foot-Placement",
@@ -5386,6 +5469,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5394,28 +5478,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "ec78e0cfbf18b16942fcce53"
-  },
-  {
-    "title": "AungKaung1928/AungKaung1928.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-27",
-    "url": "https://github.com/AungKaung1928/AungKaung1928.github.io",
-    "source": "GitHub 近期推送",
-    "score": 75,
-    "tags": [
-      "双足",
-      "强化学习",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "AungKaung1928/AungKaung1928.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "ac0a83502b6e71b76d9c12a6"
   },
   {
     "title": "CLMNTGQ/probe-or-step",
@@ -5429,6 +5491,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5450,6 +5513,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5471,6 +5535,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 14725,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5493,6 +5558,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5514,6 +5580,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5535,6 +5602,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5556,6 +5624,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5564,27 +5633,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "49f1011b8094bcae32e2c384"
-  },
-  {
-    "title": "mduebon/motiona-website",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-27",
-    "url": "https://github.com/mduebon/motiona-website",
-    "source": "GitHub 近期推送",
-    "score": 75,
-    "tags": [
-      "运动控制",
-      "机器人"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "mduebon/motiona-website",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "7c7fc975a60793fbb62fcae2"
   },
   {
     "title": "tareqmali07-cyber/ESP32-2-Axis-Motion-Control-Robotic-Arm-System",
@@ -5598,6 +5646,7 @@
       "运动控制",
       "机械臂"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5619,6 +5668,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5640,6 +5690,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5661,6 +5712,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5682,6 +5734,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5703,6 +5756,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 417,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5724,6 +5778,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5745,6 +5800,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5766,6 +5822,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 1082,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5788,6 +5845,7 @@
       "双足",
       "全身控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5809,6 +5867,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5830,6 +5889,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5851,6 +5911,7 @@
       "全身控制",
       "实机迁移"
     ],
+    "stars": 5,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5873,6 +5934,7 @@
       "实机迁移",
       "强化学习"
     ],
+    "stars": 295,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5894,6 +5956,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5915,6 +5978,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 91,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5936,6 +6000,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5957,6 +6022,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5978,6 +6044,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -5999,6 +6066,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6020,6 +6088,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6041,6 +6110,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6062,6 +6132,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 4,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6083,6 +6154,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6104,6 +6176,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6125,6 +6198,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6147,6 +6221,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6168,6 +6243,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6190,6 +6266,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6212,6 +6289,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6234,6 +6312,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6255,6 +6334,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6276,6 +6356,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6297,6 +6378,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6318,6 +6400,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6339,6 +6422,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6360,6 +6444,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 4,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6381,6 +6466,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6402,6 +6488,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6423,6 +6510,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6445,6 +6533,7 @@
       "楼梯",
       "实机迁移"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6466,6 +6555,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6488,6 +6578,7 @@
       "轮足",
       "多地形"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6509,6 +6600,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 9,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6530,6 +6622,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6659,6 +6752,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6680,6 +6774,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6701,6 +6796,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6722,6 +6818,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6743,6 +6840,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6765,6 +6863,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 5,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6787,6 +6886,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6808,6 +6908,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 388,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6829,6 +6930,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 543,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6850,6 +6952,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6871,6 +6974,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6892,6 +6996,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6913,6 +7018,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6934,6 +7040,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 73,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6955,6 +7062,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6977,6 +7085,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -6998,6 +7107,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7019,6 +7129,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7040,6 +7151,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7048,27 +7160,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "0b6d9ed874f46f68646bab92"
-  },
-  {
-    "title": "llltttwww/HandsOn-website",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-26",
-    "url": "https://github.com/llltttwww/HandsOn-website",
-    "source": "GitHub 近期推送",
-    "score": 73,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "llltttwww/HandsOn-website",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "e423cccf29d032571b81a0d2"
   },
   {
     "title": "touchbridge2026/TouchBridge",
@@ -7082,6 +7173,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 15,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7103,6 +7195,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7124,6 +7217,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7146,6 +7240,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7167,6 +7262,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7188,6 +7284,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7210,6 +7307,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7231,6 +7329,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7253,6 +7352,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7274,6 +7374,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 37,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7295,6 +7396,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7316,6 +7418,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7324,27 +7427,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "623da4659cbd4d0d298cbed0"
-  },
-  {
-    "title": "hertahikaru15552-collab/hertahikaru15552-collab.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-26",
-    "url": "https://github.com/hertahikaru15552-collab/hertahikaru15552-collab.github.io",
-    "source": "GitHub 近期推送",
-    "score": 73,
-    "tags": [
-      "运动控制",
-      "机器人"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "hertahikaru15552-collab/hertahikaru15552-collab.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "d527ebf6193b73622de24307"
   },
   {
     "title": "hesper941-ops/hesper941-ops",
@@ -7358,6 +7440,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7379,6 +7462,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7400,6 +7484,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7422,6 +7507,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7443,6 +7529,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 21,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7464,6 +7551,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7486,6 +7574,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 4,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7507,6 +7596,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7529,6 +7619,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 8,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7551,6 +7642,7 @@
       "人形",
       "实机迁移"
     ],
+    "stars": 7,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7573,6 +7665,7 @@
       "实机迁移",
       "强化学习"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7595,6 +7688,7 @@
       "双足",
       "人形"
     ],
+    "stars": 21,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7616,6 +7710,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7637,6 +7732,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7659,6 +7755,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7681,6 +7778,7 @@
       "实机迁移",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7703,6 +7801,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7724,6 +7823,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7745,6 +7845,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7767,6 +7868,7 @@
       "多地形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7788,6 +7890,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 6,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7809,6 +7912,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7830,6 +7934,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7838,27 +7943,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "b15aa92f98deaf9f43458729"
-  },
-  {
-    "title": "Laminal-battleofstmihiel103/laminal-battleofstmihiel103.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-23",
-    "url": "https://github.com/Laminal-battleofstmihiel103/laminal-battleofstmihiel103.github.io",
-    "source": "GitHub 新仓库",
-    "score": 73,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "Laminal-battleofstmihiel103/laminal-battleofstmihiel103.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "e09203362ab68e3f715f8e02"
   },
   {
     "title": "aibrainarchitect/dexterous-manipulation-between-pegs",
@@ -7872,6 +7956,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7893,6 +7978,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7901,48 +7987,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "ea4d480d1e3886619f8cb0a3"
-  },
-  {
-    "title": "DexChopchop/dexchopchop.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-23",
-    "url": "https://github.com/DexChopchop/dexchopchop.github.io",
-    "source": "GitHub 新仓库",
-    "score": 73,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "DexChopchop/dexchopchop.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "3c90d4c9a969acab499805a3"
-  },
-  {
-    "title": "yrz750/yrz750.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-23",
-    "url": "https://github.com/yrz750/yrz750.github.io",
-    "source": "GitHub 新仓库",
-    "score": 73,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "yrz750/yrz750.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "b1cb05519b05d99ec5c30356"
   },
   {
     "title": "Flx-C/PalmTurn",
@@ -7957,6 +8001,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7978,6 +8023,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -7999,6 +8045,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8020,6 +8067,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8041,6 +8089,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8062,6 +8111,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8083,6 +8133,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8104,6 +8155,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8126,6 +8178,7 @@
       "球类运动",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8147,6 +8200,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8168,6 +8222,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8190,6 +8245,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8211,6 +8267,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 5,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8232,6 +8289,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 5,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8254,6 +8312,7 @@
       "双足",
       "人形"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8275,6 +8334,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 10,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8297,6 +8357,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 5686,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8318,6 +8379,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8339,6 +8401,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8347,27 +8410,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "8fc8fb16ff6df3a84ea413be"
-  },
-  {
-    "title": "toccata-dex/toccata-dex.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-25",
-    "url": "https://github.com/toccata-dex/toccata-dex.github.io",
-    "source": "GitHub 近期推送",
-    "score": 71,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "toccata-dex/toccata-dex.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "92cdc0b53765d1ab71afa86d"
   },
   {
     "title": "PAI-SG-Library/03_Vol_06_Robot_Hand_and_Dexterous_Grasping",
@@ -8381,6 +8423,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8402,6 +8445,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8423,6 +8467,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8444,6 +8489,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8465,6 +8511,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 4,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8486,6 +8533,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8507,6 +8555,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8528,6 +8577,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8549,6 +8599,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8570,6 +8621,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 9,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8591,6 +8643,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8612,6 +8665,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 18,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8633,6 +8687,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8654,6 +8709,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8675,6 +8731,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8696,6 +8753,7 @@
       "全身控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8718,6 +8776,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8739,6 +8798,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 6,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8761,6 +8821,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8782,6 +8843,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8804,6 +8866,7 @@
       "人形",
       "多地形"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8825,6 +8888,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8847,6 +8911,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 37,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8855,27 +8920,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "270f8e662330f5f220ac0e16"
-  },
-  {
-    "title": "Levi-Zeit/Levi-Zeit.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-22",
-    "url": "https://github.com/Levi-Zeit/Levi-Zeit.github.io",
-    "source": "GitHub 新仓库",
-    "score": 71,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "Levi-Zeit/Levi-Zeit.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "5d2dba53a0cf389bf80b1837"
   },
   {
     "title": "anagharao07/Square-drawing-turtle",
@@ -8889,6 +8933,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8910,6 +8955,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8931,6 +8977,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8952,6 +8999,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8973,6 +9021,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -8995,6 +9044,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9016,6 +9066,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9037,6 +9088,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 9,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9058,6 +9110,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9080,6 +9133,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9101,6 +9155,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9122,6 +9177,7 @@
       "运动控制",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9143,6 +9199,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9164,6 +9221,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9185,6 +9243,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9206,6 +9265,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9227,6 +9287,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 110,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9248,6 +9309,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9270,6 +9332,7 @@
       "双足",
       "人形"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9292,6 +9355,7 @@
       "双足",
       "人形"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9313,6 +9377,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9334,6 +9399,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9355,6 +9421,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9377,6 +9444,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9398,6 +9466,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9419,6 +9488,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9441,6 +9511,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9462,6 +9533,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9483,6 +9555,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9504,6 +9577,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9525,6 +9599,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9547,6 +9622,7 @@
       "双足",
       "人形"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9569,6 +9645,7 @@
       "机械臂",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9590,6 +9667,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9612,6 +9690,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 14,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9634,6 +9713,7 @@
       "全身控制",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9642,27 +9722,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "9614ac5b74711a350c2afc9b"
-  },
-  {
-    "title": "Ruhsjw/ruhsjw.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-22",
-    "url": "https://github.com/Ruhsjw/ruhsjw.github.io",
-    "source": "GitHub 近期推送",
-    "score": 69,
-    "tags": [
-      "全身控制",
-      "机器人"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "Ruhsjw/ruhsjw.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "7086fadf1b3474c304a34f14"
   },
   {
     "title": "NVIDIA-ISAAC-ROS/isaac_ros_physical_ai",
@@ -9676,6 +9735,7 @@
       "人形",
       "全身控制"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9697,6 +9757,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9719,6 +9780,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9740,6 +9802,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9761,6 +9824,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9782,6 +9846,7 @@
       "轮足",
       "运动控制"
     ],
+    "stars": 2,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9804,6 +9869,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9826,6 +9892,7 @@
       "灵巧手",
       "双足"
     ],
+    "stars": 55,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9847,6 +9914,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9868,6 +9936,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9890,6 +9959,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 143,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9912,6 +9982,7 @@
       "强化学习",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9933,6 +10004,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9954,6 +10026,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9976,6 +10049,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -9984,27 +10058,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "f0eb22020be0d5a1a9a5c54d"
-  },
-  {
-    "title": "fovi-dex/fovi-dex.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-23",
-    "url": "https://github.com/fovi-dex/fovi-dex.github.io",
-    "source": "GitHub 近期推送",
-    "score": 67,
-    "tags": [
-      "灵巧手",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "fovi-dex/fovi-dex.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "40b81f5f4c1fb7a4ca79ebdc"
   },
   {
     "title": "lhj-lhj/WAC",
@@ -10018,6 +10071,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10039,6 +10093,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10060,6 +10115,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10081,6 +10137,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10103,6 +10160,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10124,6 +10182,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 16,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10145,6 +10204,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10166,6 +10226,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10187,6 +10248,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10208,6 +10270,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10229,6 +10292,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10250,6 +10314,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 46,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10272,6 +10337,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 101,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10293,6 +10359,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10314,6 +10381,7 @@
       "灵巧手",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10335,6 +10403,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 3,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10356,6 +10425,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10378,6 +10448,7 @@
       "双足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10400,6 +10471,7 @@
       "力控",
       "机械臂"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10421,6 +10493,7 @@
       "运动控制",
       "机器人"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10429,27 +10502,6 @@
     "saved": 0,
     "day": "2026-12-28",
     "id": "7a1a90a10645f75254437c7e"
-  },
-  {
-    "title": "CoLM-Humanoid/colm-humanoid.github.io",
-    "section": "motion",
-    "kind": "开源",
-    "date": "2026-12-22",
-    "url": "https://github.com/CoLM-Humanoid/colm-humanoid.github.io",
-    "source": "GitHub 近期推送",
-    "score": 65,
-    "tags": [
-      "人形",
-      "运动控制"
-    ],
-    "links": [],
-    "summary": "",
-    "insight": "",
-    "original": "CoLM-Humanoid/colm-humanoid.github.io",
-    "seen": 0,
-    "saved": 0,
-    "day": "2026-12-28",
-    "id": "4575da01fb76a261792b3071"
   },
   {
     "title": "gufarui/AAS-Robotics",
@@ -10463,6 +10515,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10484,6 +10537,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10505,6 +10559,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10527,6 +10582,7 @@
       "机械臂",
       "强化学习"
     ],
+    "stars": 0,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10549,6 +10605,7 @@
       "人形",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
@@ -10570,6 +10627,7 @@
       "四足",
       "运动控制"
     ],
+    "stars": 1,
     "links": [],
     "summary": "",
     "insight": "",
