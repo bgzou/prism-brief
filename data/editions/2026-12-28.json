@@ -1,0 +1,548 @@
+{
+  "day": "2026-12-28",
+  "checked": "2026-12-27T17:35:44.222Z",
+  "note": "",
+  "items": [
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-27",
+      "title": "SuperSafe 开放 G1 全身动作跟踪与动态避障代码",
+      "summary": "机器人要躲开飞来的球，可以偏离参考动作多少？SuperSafe 用双层优化学习这项权衡，公开了基于 mjlab 的训练、蒸馏和 ONNX 导出流程，覆盖迎面来球和贴地扫杆两种扰动。",
+      "insight": "建议在同一组动作上并排看碰撞率、跟踪误差和摔倒率。实机策略限制在起点一米内，移动避障还需单独测试。",
+      "source": "HybridRobotics",
+      "url": "https://github.com/HybridRobotics/supersafe",
+      "tags": [
+        "全身控制",
+        "避障",
+        "G1"
+      ],
+      "score": 99,
+      "links": [
+        {
+          "label": "论文",
+          "url": "https://arxiv.org/abs/2612.22962"
+        },
+        {
+          "label": "部署接口",
+          "url": "https://github.com/HybridRobotics/supersafe/blob/main/docs/deploy.md"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-26",
+      "title": "天工版 LoNG 复现公开，上下楼成功率相差近 19 个百分点",
+      "summary": "这份非官方复现将头部深度图投影成高度图，以 50 Hz 输出 31 维关节动作。项目公开了训练代码、推理权重及仿真评测，三类楼梯中上行成功 332 次，下行成功 265 次，各测 360 次。",
+      "insight": "建议按台阶高度和转向要求拆开看下楼失败案例。演示从 512 次起跑中挑选，判断泛化能力可直接查逐项评测记录。",
+      "source": "USE-jx",
+      "url": "https://github.com/USE-jx/Tiangong-LoNG",
+      "tags": [
+        "双足",
+        "楼梯",
+        "视觉导航"
+      ],
+      "score": 96,
+      "links": [
+        {
+          "label": "原论文",
+          "url": "https://arxiv.org/abs/2612.15247"
+        },
+        {
+          "label": "评测表 CSV",
+          "url": "https://raw.githubusercontent.com/USE-jx/Tiangong-LoNG/main/docs/reference-13450.csv"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "产业",
+      "date": "2026-12-25",
+      "title": "智元 X2 在滚动球体上保持平衡并控制前后移动",
+      "summary": "智元在官方视频中展示 X2 站在球上，控制球体前后滚动，最后平稳下球。团队称 AGILE 2.0 将视觉感知与运动控制结合，用于适应持续变化的支撑面。",
+      "insight": "关注换向时足底与球面的相对滑动。官方演示没有给出摩擦系数、成功率或关闭视觉后的对照，暂时难以量化视觉贡献。",
+      "source": "智元机器人",
+      "url": "https://www.youtube.com/watch?v=sGZ0QzPAPuw",
+      "tags": [
+        "人形",
+        "动态平衡",
+        "实机演示"
+      ],
+      "score": 82,
+      "links": []
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "title": "Go1 盲爬楼梯加入稳定层，扰动恢复时间缩短 18.2%",
+      "summary": "研究者用本体信号预测短时支撑状态，再由可微二次规划层修正动作。在同一楼梯几何的评测中，相比只带预测的策略，加入稳定层后上楼成功率增加 3.2 个百分点，恢复时间缩短 18.2%。",
+      "insight": "论文给出了 Go1 实机演示。要判断能否迁移到多地形，值得补测踏深突变、斜向进入和最后一级离梯时的接触误判。",
+      "source": "arXiv · cs.RO",
+      "url": "https://arxiv.org/abs/2612.40524",
+      "tags": [
+        "四足",
+        "盲爬楼梯",
+        "接触预测"
+      ],
+      "score": 99,
+      "links": [
+        {
+          "label": "阅读全文",
+          "url": "https://arxiv.org/html/2612.40524v1"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "title": "四足爬楼仿真对比六组在线强化学习与关节误差补偿",
+      "summary": "当比例增益降至标称值的 70%，六组在线强化学习在 200 回合内的爬楼完成率均为零。已知增益时，按关节跟踪误差做超前补偿的两种配置分别达到 90.33% 和 95.41%。",
+      "insight": "遇到实机爬楼退化，先查关节跟踪滞后和有效增益。论文依赖已知增益，迁移前需评估估计误差、限幅和温升的影响。",
+      "source": "arXiv · cs.RO",
+      "url": "https://arxiv.org/abs/2612.40820",
+      "tags": [
+        "四足",
+        "楼梯",
+        "系统辨识"
+      ],
+      "score": 95,
+      "links": [
+        {
+          "label": "阅读全文",
+          "url": "https://arxiv.org/html/2612.40820v1"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-23",
+      "title": "Go2 全身 MPC 实机挑战 15 厘米托盘，30 次通过 22 次",
+      "summary": "控制器从在线高程图提取落足区域和接触平面，联合优化全身运动、接触力与落足点。在操作者给定运动指令的托盘穿越试验中，求解耗时超过 12 毫秒的比例低于 1%。",
+      "insight": "重点看着地阶段的可行解比例和延迟补偿。单个托盘的通过率还不能预测连续楼梯上的表现，尤其要关注失败后的恢复。",
+      "source": "arXiv · cs.RO",
+      "url": "https://arxiv.org/abs/2612.38079",
+      "tags": [
+        "四足",
+        "MPC",
+        "实机越障"
+      ],
+      "score": 98,
+      "links": [
+        {
+          "label": "实机视频",
+          "url": "https://www.youtube.com/watch?v=U8LSuHdxcJ8"
+        },
+        {
+          "label": "阅读全文",
+          "url": "https://arxiv.org/html/2612.38079v1"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-23",
+      "title": "DHAV-Hy 公开轮足四专家策略与树莓派端侧测试",
+      "summary": "这款 16 关节轮足机器人只用惯导、关节状态和速度指令，在滚行、攀爬、疾驰与冲刺之间切换。TorchScript 策略以 50 Hz 输出 12 路腿部位置和 4 路轮速目标。",
+      "insight": "树莓派 4 上的 7.1 毫秒是早期调度配置的策略计算中位数。核算 20 毫秒周期时，还须计入采集、通信和高分位延迟。",
+      "source": "couder-04",
+      "url": "https://github.com/couder-04/DHAV-Hy",
+      "tags": [
+        "轮足",
+        "多技能",
+        "端侧部署"
+      ],
+      "score": 96,
+      "links": [
+        {
+          "label": "部署配置",
+          "url": "https://github.com/couder-04/DHAV-Hy/blob/main/submission/deploy.yaml"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-22",
+      "title": "mjlab 1.6.2 修复新环境导入和训练日志启动故障",
+      "summary": "PyTorch 2.16 移除 torch.jit.script 后，全新安装的 mjlab 可能在导入时崩溃。该补丁将 torch 限制在 2.16 以下，同时将 wandb 限制在 0.29 以下，避免开启日志时中断训练。",
+      "insight": "复现旧实验时，先核对两台训练机实际安装的依赖版本。维护者也给出了留在 1.6.1 时可使用的相同版本约束。",
+      "source": "MuJoCo Lab",
+      "url": "https://github.com/mujocolab/mjlab/releases/tag/v1.6.2",
+      "tags": [
+        "mjlab",
+        "训练环境",
+        "复现"
+      ],
+      "score": 88,
+      "links": [
+        {
+          "label": "修复记录",
+          "url": "https://github.com/mujocolab/mjlab/pull/1167"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "产业",
+      "date": "2026-12-21",
+      "title": "云深处披露山猫 P50 轮足机器人重载续航与爬楼指标",
+      "summary": "云深处为 12 月 16 日发布的山猫 P50 列出两组续航数据，空载可达 40 公里，负载 70 公斤时可达 30 公里。厂商另称该机能攀爬阶高 25 厘米、坡度 45° 的工业楼梯。",
+      "insight": "这几项指标对应的测试条件有待澄清。选型前值得追问满载连续爬楼时的电机温升、降额时间和每米爬升能耗。",
+      "source": "云深处科技",
+      "url": "https://www.deeprobotics.cn/news/detail/40.html",
+      "tags": [
+        "轮足",
+        "负载",
+        "能耗"
+      ],
+      "score": 94,
+      "links": [
+        {
+          "label": "发布日报道",
+          "url": "https://www.ithome.com/1/043/078.htm"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-21",
+      "title": "SmartPNT-WLR 用轮速和腿部运动约束修正落地漂移",
+      "summary": "武汉大学团队在山猫 M20 Pro 上采集 17 条路线共 12.54 公里轨迹。WLR-LIVO 利用承重轮估算速度，补回落地冲击导致惯导量程饱和时丢失的速度增量，11 条路线的定位误差低于 FAST-LIVO2。",
+      "insight": "可挑跨楼层和打滑路段，逐帧对齐轮速、关节状态和惯导峰值，检查承重轮判断失误时，速度约束会否放大定位偏差。",
+      "source": "武汉大学",
+      "url": "https://arxiv.org/abs/2612.33859",
+      "tags": [
+        "轮足",
+        "状态估计",
+        "数据集"
+      ],
+      "score": 92,
+      "links": [
+        {
+          "label": "路线与数据集",
+          "url": "https://yanyanlai.github.io/WLR-LIVO/"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-16",
+      "title": "WMsysID 用世界模型辨识负载，减少人形机器人停步后补步",
+      "summary": "研究者用实机轨迹与世界模型的多步预测误差反推动力学参数，并估计每个参数的可信度。负重实测中，向控制策略提供在线辨识结果后，停止指令后的补步比例从 32.2% 降至 19.0%。",
+      "insight": "项目页可交互改变左右手负重和观测窗口。先看哪些参数会互相混淆，再决定是否缩窄训练中的随机化范围。",
+      "source": "arXiv · cs.RO",
+      "url": "https://arxiv.org/abs/2612.25700",
+      "tags": [
+        "系统辨识",
+        "Sim2Real",
+        "负载"
+      ],
+      "score": 91,
+      "links": [
+        {
+          "label": "交互实验",
+          "url": "https://wenxichen2746.github.io/WMsysID/"
+        }
+      ]
+    },
+    {
+      "section": "motion",
+      "kind": "产业",
+      "date": "2026-12-16",
+      "title": "Agility 披露 Digit 商用搬运进展，GXO 拟再部署两处",
+      "summary": "Agility 称，Digit 在美国佐治亚州的 GXO 物流场地累计搬运超过 10 万个周转箱。双方计划于 2027 年初在另外两处物流设施开始部署，下一代 Digit 5 的机载计算平台将采用 NVIDIA IGX Thor。",
+      "insight": "累计搬运量缺少机器人台数和运行时长这两个分母。对标实机时，更值得追踪单机每小时吞吐、人工接管频率和故障恢复时间。",
+      "source": "Agility Robotics",
+      "url": "https://www.agilityrobotics.com/content/agility-robotics-highlights-growing-commercial-momentum-and-advances-in-physical-ai",
+      "tags": [
+        "人形",
+        "商用部署",
+        "机载计算"
+      ],
+      "score": 83,
+      "links": []
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-27",
+      "title": "三款旗舰手机夜拍实测，暗部纹理与点光源各有赢家",
+      "summary": "Tom’s Guide 同场实拍时，iPhone 18 Pro Max 在主摄和 5 倍夜景样张里保留了更多纹理，Galaxy S26 Ultra 的超广角更清楚。拍节日灯串时，Pixel 11 Pro XL 更能分清相邻灯珠。",
+      "insight": "这组样张的胜负随焦段和场景变化。复测时把高光溢出、暗部纹理和手持成功率分别评分，再看夜景算法如何分配曝光时间。",
+      "source": "Tom’s Guide",
+      "url": "https://www.tomsguide.com/phones/iphones/iphone-18-pro-max-galaxy-s26-ultra-and-pixel-11-pro-xl-low-light-camera-shootout-see-the-side-by-side-night-photos-that-crowned-a-clear-outdoor-winner-and-left-googles-flagship-in-dead-last",
+      "tags": [
+        "手机夜景",
+        "样张对比",
+        "动态范围"
+      ],
+      "score": 99,
+      "links": []
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-26",
+      "title": "CubicScreen 贴膜实测，用 iPhone 裸眼看空间影像",
+      "summary": "评测者在 iPhone 17 Pro Max 贴上 CubicScreen，用随附的镜子完成校准，再通过配套应用播放空间照片和视频。贴膜把不同视图分别送到左右眼，评测者观察到了明显的前后景分离。",
+      "insight": "手机拍完就能看到立体效果，可能改变空间拍摄的使用频率。还需测横向移动时的串扰、可用视距和普通文字显示的清晰度。",
+      "source": "Tom’s Guide",
+      "url": "https://www.tomsguide.com/phones/iphones/i-just-gave-my-iphone-glasses-free-3d-with-this-screen-protector-and-apple-needs-to-steal-this-for-the-iphone-20-right-now",
+      "tags": [
+        "空间影像",
+        "裸眼 3D",
+        "手机配件"
+      ],
+      "score": 97,
+      "links": [
+        {
+          "label": "产品说明",
+          "url": "https://cubicscreen.com/"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-25",
+      "title": "尼康 Z70 在日本开售，每秒 120 张连拍需裁切画面",
+      "summary": "尼康 Z70 配备 4102 万有效像素的背照式 APS-C 传感器和五轴机身防抖。尼康说明，最高约每秒 120 张的 C120 模式限定为 2.4 倍裁切，仅输出标准画质的 JPEG。",
+      "insight": "手机高速抓拍也有类似取舍。对比连拍能力时，先核对有效视场、输出尺寸和编码格式，再用横向高速运动测试果冻效应与追焦成功率。",
+      "source": "デジカメ Watch",
+      "url": "https://dc.watch.impress.co.jp/docs/news/release/2167815.html",
+      "tags": [
+        "高速连拍",
+        "CIS",
+        "机身防抖"
+      ],
+      "score": 88,
+      "links": [
+        {
+          "label": "尼康中国规格",
+          "url": "https://www.nikon.com.cn/sc_CN/product/mirrorless/z70"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "开源",
+      "date": "2026-12-25",
+      "title": "PhotonCamera 允许分别设置预览和拍照分辨率",
+      "summary": "开源安卓相机 PhotonCamera 1.29.5.1 允许在拍照模式分别指定预览和成片分辨率，便于排查部分机型取景异常。此次更新还修复了 Ultra HDR 失效、部分机型白平衡和测光异常等问题。",
+      "insight": "适合做第三方相机兼容性测试。固定曝光和场景，切换预览分辨率，再检查成片的增益图、色温和快门时延是否一起变化。",
+      "source": "GitHub",
+      "url": "https://github.com/bjzhou/PhotonCamera/releases/tag/1.29.5.1",
+      "tags": [
+        "安卓相机",
+        "Ultra HDR",
+        "测光"
+      ],
+      "score": 91,
+      "links": [
+        {
+          "label": "项目源码",
+          "url": "https://github.com/bjzhou/PhotonCamera"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "论文",
+      "date": "2026-12-24",
+      "title": "ARTIST 先估计运动轨迹，再给长曝光视频去模糊、补帧",
+      "summary": "研究团队用双向光流估计运动轨迹，通过约束加速度，在低分辨率上恢复帧间运动，再用单步生成模型补回空间细节。论文展示了将真实模糊视频恢复为原帧率四倍的 4K 视频的结果。",
+      "insight": "用球拍、飞球和来回摆动的手指做对照，逐帧比对转向点和遮挡边缘。生成的纹理可能看着清晰，却改变了真实运动。",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.41152",
+      "tags": [
+        "视频去模糊",
+        "运动抓拍",
+        "超分辨率"
+      ],
+      "score": 94,
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.41152"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "论文",
+      "date": "2026-12-23",
+      "title": "4DCVS 用传感器同步输出的差分信号重建高速动作",
+      "summary": "互补视觉传感器同步输出 RGB、空间差分和时间差分。4DCVS 使用曝光期间的差分信息减轻运动模糊，再借帧间差分恢复动作细节，同时估计相机位姿、深度和动态三维场景。",
+      "insight": "论文在 RTX 4090 上处理含 13 个时刻的片段平均耗时 1.618 秒，输入为 320×640。评估手机慢动作拍摄时，应另测持续读出功耗和端侧处理延迟。",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.38305",
+      "tags": [
+        "互补视觉",
+        "高速摄影",
+        "空间影像"
+      ],
+      "score": 99,
+      "links": [
+        {
+          "label": "动态对比",
+          "url": "https://4dcvs.github.io/"
+        },
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.38305v1"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "论文",
+      "date": "2026-12-23",
+      "title": "Lensless Live 用编码掩模替换镜头，实测无透镜取景",
+      "summary": "研究团队在索尼 α7S III 卡口安装编码掩模，保留机身与传感器。用标定的点扩散函数做维纳滤波，再由预训练模型细化画面。两步合计只需 73 毫秒，整机每秒却只能更新约 1.8 幅图像。",
+      "insight": "瓶颈在静态照片的采集与传输。若考虑超薄穿戴相机，先用连续读出验证端到端帧率，再测掩模装配偏差对分辨率的影响。",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.38406",
+      "tags": [
+        "无透镜成像",
+        "相机形态",
+        "计算摄影"
+      ],
+      "score": 90,
+      "links": [
+        {
+          "label": "实测数据",
+          "url": "https://arxiv.org/html/2612.38406v1"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-22",
+      "title": "苹果多档光圈专利获授权，用同心电极控制通光口径",
+      "summary": "苹果获授权的美国专利 US 12,838,495 B2 描述了电致变色光圈。中心区域保持透光，周围的同心环可独立改变透光状态，以电子方式调节有效孔径。专利未确认具体产品或量产日期。",
+      "insight": "若要替代机械叶片，应先比较低温切换速度、透光状态下的残余偏色和环形边界的相位畸变，再看厚度与可靠性收益。",
+      "source": "Apple 专利",
+      "url": "https://patents.google.com/patent/US12838495B2/en",
+      "tags": [
+        "可变光圈",
+        "手机光学",
+        "专利"
+      ],
+      "score": 97,
+      "links": [
+        {
+          "label": "申请公开文本",
+          "url": "https://patents.google.com/patent/US20230093313A1/en"
+        },
+        {
+          "label": "中文报道",
+          "url": "https://www.ithome.com/1/047/186.htm"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "开源",
+      "date": "2026-12-21",
+      "title": "darktable 5.8 让白平衡同时指导高光恢复与色彩校准",
+      "summary": "新版 RAW 处理流程先用色温、色调参数指导高光恢复与去马赛克，再在输入色彩配置前切回相机的 D65 参考增益。最终校色沿用同一组用户设置，混合光场景仍可分区处理。",
+      "insight": "可用相同 RAW 对照新旧流程。重点比较暖光下的高光偏色、饱和边缘假色和中性灰误差，分清误差出在前端增益还是后级校色。",
+      "source": "darktable",
+      "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+      "tags": [
+        "白平衡",
+        "色彩科学",
+        "RAW"
+      ],
+      "score": 89,
+      "links": [
+        {
+          "label": "流程图与原理",
+          "url": "https://www.darktable.org/2026/12/meet-new-wb-workflow/"
+        },
+        {
+          "label": "版本代码",
+          "url": "https://github.com/darktable-org/darktable/releases/tag/release-5.8.0"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "开源",
+      "date": "2026-12-19",
+      "title": "MambaSEE 开源，融合事件流与三帧图像恢复明暗细节",
+      "summary": "MambaSEE 只读取当前帧和此前两帧，融合对应的事件数据，按目标曝光重建画面。作者报告在 SEE-600K 上，相比 SEENet 公布的结果，低照和强光输入的 PSNR 分别高 2.01 和 1.39 dB。",
+      "insight": "权重存储开销约等于 48 万个 FP32 参数。部署前还要测事件预处理、时序缓存和混合精度算子的实际功耗，尤其是手持快速转场时。",
+      "source": "GitHub",
+      "url": "https://github.com/MingChaoXu/MambaSEE",
+      "tags": [
+        "EVS",
+        "曝光恢复",
+        "量化"
+      ],
+      "score": 95,
+      "links": [
+        {
+          "label": "配套论文",
+          "url": "https://arxiv.org/abs/2612.32010"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "开源",
+      "date": "2026-12-14",
+      "title": "GenX320 搭配 Cortex-M7 实测常开检测功耗",
+      "summary": "开源项目提供 STM32F746 固件、数据处理和功耗测量工具。人体检测结果每秒更新 3.5 次。场景静止时，传感器活动图配合处理器休眠，将实测整板功耗从 1.65 W 降至 1.26 W。",
+      "insight": "用于眼镜常开感知时，佩戴者自身运动就会触发大量事件。应对照静置、步行和频繁转头三种工况，比较平均功耗及误唤醒率。",
+      "source": "GitHub",
+      "url": "https://github.com/cognimachina/genx320-person-detection",
+      "tags": [
+        "EVS",
+        "传感器内计算",
+        "常开感知"
+      ],
+      "score": 92,
+      "links": [
+        {
+          "label": "配套论文",
+          "url": "https://arxiv.org/abs/2612.32794"
+        }
+      ]
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-10",
+      "title": "小米 AI 眼镜 Pro 镜头下倾 10°，防抖会改变成片分辨率",
+      "summary": "小米将第一视角拍摄镜头向下倾斜 10°，支持最高 4K 录制。官方说明普通录像会根据防抖程度动态调整成片分辨率，长时间高分辨率录制在极端情况下可能触发过热保护。",
+      "insight": "用骑行、步行和桌面操作三类场景测试，记录双手入画率、稳定后视场角和持续录制时长，才能判断固定下倾角覆盖哪些任务。",
+      "source": "小米",
+      "url": "https://www.mi.com/prod/xiaomi-ai-glasses-pro",
+      "tags": [
+        "拍摄眼镜",
+        "视频防抖",
+        "第一视角"
+      ],
+      "score": 93,
+      "links": [
+        {
+          "label": "官方规格",
+          "url": "https://www.mi.com/prod/xiaomi-ai-glasses-pro/specs"
+        },
+        {
+          "label": "发布报道",
+          "url": "https://www.ithome.com/1/040/115.htm"
+        }
+      ]
+    }
+  ]
+}
