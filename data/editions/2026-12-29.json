@@ -1,0 +1,322 @@
+{
+  "day": "2026-12-29",
+  "items": [
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-28",
+      "score": 97,
+      "source": "Unitree Robotics",
+      "url": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin/commit/c94e1e8496f743f469d14475475166b14923747c",
+      "title": "宇树补齐 Dex5s 转笔实机代码，50 Hz 控制如何接上视觉跟踪",
+      "original": "Unitree Dex5s Pen Spin · real-robot deployment and RealSense pen tracking",
+      "summary": "12 月 24 日首版之后，宇树在 28 日加入右手实机部署流程。RealSense 提供笔的位姿，控制程序以 50 Hz 运行，分阶段进入跟踪。仓库另有 10 段训练动作的仿真评测，不能据此推算实机成功率。",
+      "insight": "控制周期只有 20 毫秒。复现时可分别记录相机曝光、位姿输出和指令下发时间，查看换指瞬间用到的笔位姿究竟滞后了几帧。",
+      "tags": [
+        "灵巧手",
+        "手内操作",
+        "实机部署"
+      ],
+      "links": [
+        {
+          "label": "实机部署说明",
+          "url": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin/blob/c94e1e8496f743f469d14475475166b14923747c/docs/DEPLOYMENT.md"
+        },
+        {
+          "label": "训练与演示",
+          "url": "https://github.com/unitreerobotics/unitree_dex5s_pen_spin"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-28",
+      "score": 94,
+      "source": "OpenDriveLab",
+      "url": "https://github.com/OpenDriveLab/SoftSkill",
+      "title": "SoftSkill 开源软手训练代码，清洗食材 30 次试验成功 28 次",
+      "original": "SoftSkill",
+      "summary": "软手靠柔顺结构适应接触，策略把操作拆成多个阶段，先模仿再在实机上逐段优化。团队报告每项任务每种策略各试 30 次。相较微调的 π0.5，抓取从 25 次成功升至 30 次，翻页从 24 次升至 30 次，清洗食材从 16 次升至 28 次。",
+      "insight": "清洗任务提升最大，但新策略多了在线交互。比较训练成本时，应把各阶段的实机试错次数和人工复位时间也算进去。",
+      "tags": [
+        "灵巧手",
+        "软体机器人",
+        "强化学习"
+      ],
+      "links": [
+        {
+          "label": "训练代码首版",
+          "url": "https://github.com/OpenDriveLab/SoftSkill/commit/0d36378f21ea41f3ebd28fe68074fa7b5680e0be"
+        },
+        {
+          "label": "项目演示",
+          "url": "https://opendrivelab.com/SoftSkill"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-28",
+      "score": 90,
+      "source": "IIT DLS Lab",
+      "url": "https://github.com/iit-DLSLab/Quadruped-PyMPC/commit/796d6985d044288651d459ee8552857ad152a279",
+      "title": "Quadruped-PyMPC 用四个足端拟合地面，修正对角垫高时的坡度估计",
+      "original": "Quadruped-PyMPC · fix terrain estimator",
+      "summary": "新代码把四个足端位置转入航向坐标系，用最小二乘法拟合地面，取代分边计算倾角再平均。横滚和俯仰滤波每次给新读数的权重从 1% 降到 0.5%，按 500 Hz 调用时，时间常数约为 0.4 秒。",
+      "insight": "平滑能压低抖动，也会拖慢坡顶换向时的响应。可用同一段足端日志回放对角垫高与上下坡，分别量出虚假倾角和跟踪时延。提交未给出实机通过率。",
+      "tags": [
+        "四足",
+        "MPC",
+        "状态估计"
+      ],
+      "links": [
+        {
+          "label": "控制器仓库",
+          "url": "https://github.com/iit-DLSLab/Quadruped-PyMPC"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-23",
+      "score": 96,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.39744",
+      "title": "不看物体也能在手中转正，DLR 灵巧手用关节反馈做了 112 次实测",
+      "original": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+      "summary": "DLR-Hand II 不知道物体起始姿态，靠关节位置和力矩逐步排除不可能的朝向。策略以 10 Hz 发目标角，底层阻抗环以 1 kHz 跟踪。四种物体共测 112 次，松鼠模型和 R 形件各有 95% 成功率，旅行转接头为 76%。",
+      "insight": "每种物体单独训练，实机也没有硬性超时。若关心装配节拍，可固定同一时间上限，再比较不同形状的成功率和掉落率。",
+      "tags": [
+        "灵巧手",
+        "触觉",
+        "手内操作"
+      ],
+      "links": [
+        {
+          "label": "论文图 13",
+          "url": "https://arxiv.org/pdf/2612.39744#page=15"
+        }
+      ],
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper",
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-23",
+      "score": 93,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.38709",
+      "title": "ReTone 保留人形动作策略，按负载和延迟调整关节阻抗",
+      "original": "ReTone: Adapting Joint Impedance Beneath Frozen Humanoid Motion Trackers",
+      "summary": "负载增加时关节可能需要更硬，延迟增大时又要限制刚度。ReTone 先选目标阻抗，再补偿执行器变化。BodyShift 仿真中，五种跟踪器各测 15,238 个场景，平均成功率为 79.6%，调优后的固定增益为 71.2%。",
+      "insight": "实机证据可看附图 S17。智元 X2 Ultra 背部和左前臂合计负重 3.5 千克，加入 20 毫秒延迟后完成两段舞蹈。要估计稳定边界，还需在相同动作下分别扫描负载与延迟。",
+      "tags": [
+        "人形机器人",
+        "阻抗控制",
+        "执行器"
+      ],
+      "links": [
+        {
+          "label": "论文与实机附录",
+          "url": "https://arxiv.org/html/2612.38709v1"
+        }
+      ],
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper",
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-23",
+      "score": 91,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.38887",
+      "title": "LATCH 学习端子插接纠错，15 次预设故障实测全部恢复",
+      "original": "LATCH: Sim-to-Real Visual-Force Learning to Assemble a Terminal into a Connector Housing with Recovery",
+      "summary": "研究者用 3,424 条仿真示范训练策略，保留卡滞前后的图像和夹爪轴向力历史，剔除故意制造失败的动作。常规实机插接成功 19/20。另从三类预设故障出发，加入恢复示范后，锁止成功从 1/15 升至 15/15。",
+      "insight": "两组试验的起点不同，不能合并计算产线良率。下一步可换线材刚度和端子批次，检查恢复动作会不会把线缆进一步顶弯。",
+      "tags": [
+        "机械臂",
+        "力控",
+        "接触装配"
+      ],
+      "links": [
+        {
+          "label": "实机试验与消融",
+          "url": "https://arxiv.org/html/2612.38887v1"
+        }
+      ],
+      "via": "chang-xinhai/Awesome-Robot-Data-Engine",
+      "viaUrl": "https://github.com/chang-xinhai/Awesome-Robot-Data-Engine",
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-23",
+      "score": 87,
+      "source": "MicroDuck · GitHub Issue",
+      "url": "https://github.com/pollen-robotics/microduck/issues/751",
+      "title": "MicroDuck 社区讨论慢速夹持，仿真中卸力能松开，也会让机器人摔倒",
+      "original": "Safety: a joint that closes on a finger keeps squeezing. Simulation measurements and a possible release",
+      "summary": "报告者在仿真中用弹性障碍物模拟头部转动受阻，观察到约 48 牛的持续夹持。模拟卸力后，接触力在 0.3 秒内归零，但初次挤压仍然存在，腿部也有漏检。帖子未提供实机测量。",
+      "insight": "讨论焦点是误触发和指令优先级。卸力会失去支撑，保持姿态又可能持续施力。评测应同时记录峰值力、受力时长、误触发与跌倒次数。",
+      "tags": [
+        "双足",
+        "关节控制",
+        "社区讨论"
+      ],
+      "links": [
+        {
+          "label": "关于保持指令优先级的追问",
+          "url": "https://github.com/pollen-robotics/microduck/issues/751#issuecomment-8010601197"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-22",
+      "score": 90,
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.37229",
+      "title": "TinyDog 只靠关节位置反馈起身，完全倒扣时仍只成功 1 次",
+      "original": "A Big BARK for a TinyDog: Kinematic Instinct for Locomotion and Recovery",
+      "summary": "这台 12 自由度四足机器人用编码器历史推断机身姿态和触地情况。研究者在平地设置五种起始姿态，每种试五次。基础策略恢复行走 6/25，加入独立恢复模块后达到 20/25，其中完全倒扣只从 0/5 提升到 1/5。",
+      "insight": "总体成功率掩盖了最难的姿态。复现时可按落地朝向分组，在地毯和硬地上分别统计首次撑起和恢复连续行走的比例。",
+      "tags": [
+        "四足",
+        "跌倒恢复",
+        "实机迁移"
+      ],
+      "links": [
+        {
+          "label": "实机分姿态结果",
+          "url": "https://arxiv.org/html/2612.37229v1"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-28",
+      "score": 96,
+      "source": "三星半导体",
+      "url": "https://semiconductor.samsung.com/image-sensor/mobile-image-sensor/isocell-hpu/",
+      "title": "三星发布两亿像素 ISOCELL HPU，像素间距增至 0.7 微米",
+      "original": "ISOCELL HPU",
+      "summary": "HPU 采用 1/1.1 英寸光学规格。三星称，增大光电二极管面积后，单像素满阱容量上限从 HPC 的 16 万电子升至 18 万，增加 12.5%。厂商另称灵敏度提高 36%，两项指标衡量的是不同特性。",
+      "insight": "满阱容量影响高光何时饱和，暗部还受读出噪声影响。可在同一镜头、照度和输出模式下，对比 RAW 高光截断点与阴影噪声，检验增益能否同时兑现。",
+      "tags": [
+        "手机影像",
+        "CIS",
+        "像素结构"
+      ],
+      "links": [
+        {
+          "label": "12 月 28 日发布报道",
+          "url": "https://9to5google.com/2026/12/28/samsungs-latest-200mp-camera-sensor-is-40-larger-than-the-one-in-the-galaxy-s26-ultra/"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-28",
+      "score": 87,
+      "source": "IT之家 · 深光产品资料",
+      "url": "https://www.ithome.com/1/048/762.htm",
+      "title": "深光推出 GFX 中画幅 55mm F2 自动镜头，金属镜身约 393 克",
+      "original": "深光 Horizon AF 55mm F2.0 GFX",
+      "summary": "深光公布的结构图显示，这支中画幅镜头采用 8 组 10 片结构，镜身长 68.2 毫米。步进马达驱动对焦，最近对焦距离 0.55 米，光圈由 9 片叶片组成，可从 F2 收至 F16。12 月 28 日开始预售。",
+      "insight": "结构图标出了高折射率镜片，边缘画质仍要看实拍。可在最近对焦距离和远景各拍一组平面标靶，比较 F2 与 F4 的四角解析度，并检查重新对焦能否改善边缘。",
+      "tags": [
+        "中画幅",
+        "镜头设计",
+        "自动对焦"
+      ],
+      "links": [
+        {
+          "label": "产品规格表",
+          "url": "https://img.ithome.com/newsuploadfiles/2026/12/3517d5db-2bed-4723-89d1-09eba44c9ea3.jpg"
+        },
+        {
+          "label": "尺寸与镜片结构图",
+          "url": "https://img.ithome.com/newsuploadfiles/2026/12/468a5f43-780c-4441-b288-f49c51033aac.jpg"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-22",
+      "score": 89,
+      "source": "USPTO · 三星电子",
+      "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12842065-20261222.html",
+      "title": "三星传感器专利把谐振层做成两种厚度，跨过外围金属台阶",
+      "original": "Image sensor (US12842065B2)",
+      "summary": "US12842065B2 的权利要求 1 将谐振层夹在上下反射层之间。附图中，外围金属层抬高了谐振层底面，外围厚度 H2 小于有效像素区的 H1。最早优先权日为 2023-01-30，美国申请于 2024-08-01 公开，2026-12-22 获授权。",
+      "insight": "可沿阵列边缘量测膜厚与透射光谱，观察台阶处的工艺偏差会影响多宽的像素区域。授权文件没有证实这套结构用于哪款量产传感器。",
+      "tags": [
+        "专利",
+        "CIS",
+        "光学薄膜"
+      ],
+      "links": [
+        {
+          "label": "授权全文与同族记录",
+          "url": "https://patents.google.com/patent/US12842065B2/en"
+        },
+        {
+          "label": "公报附图",
+          "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12842065-20261222-D00000.gif"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-22",
+      "score": 88,
+      "source": "USPTO · 三星电机",
+      "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838504-20261222.html",
+      "title": "三星电机相机模组专利用三处缓冲限制对焦和防抖机构碰撞",
+      "original": "Camera module (US12838504B2)",
+      "summary": "载体沿光轴移动，内部框架可横向双轴移动。US12838504B2 把三组缓冲件分布在壳体与限位件上，分别面对不同方向的相邻部件。最早优先权日为 2024-03-22，美国申请于 2025-09-25 公开，2026-12-22 获授权。",
+      "insight": "缓冲件会占用活动余量。可把焦点移到两端，再测各方向的防抖行程和冲击后回中误差。专利未给出量产机的跌落实测结果。",
+      "tags": [
+        "专利",
+        "镜头模组",
+        "AF/OIS"
+      ],
+      "links": [
+        {
+          "label": "授权全文与同族记录",
+          "url": "https://patents.google.com/patent/US12838504B2/en"
+        },
+        {
+          "label": "公报附图",
+          "url": "https://patentsgazette.uspto.gov/week51/OG/html/1553-4/US12838504-20261222-D00000.gif"
+        }
+      ],
+      "reviewed": true
+    }
+  ],
+  "note": "",
+  "checked": "2026-12-28T23:14:43+00:00",
+  "producer": "codex"
+}
