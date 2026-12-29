@@ -34,5 +34,29 @@
     "theCampel/sensorless-bilateral-teleop": 0,
     "unitreerobotics/unitree_dex5s_pen_spin": 23,
     "worldEngineDev/WEDex-Harness": 15
+  },
+  "2026-12-30": {
+    "HybridRobotics/supersafe": 24,
+    "Hypersleep-ai/clockrace-neurobench": 0,
+    "Inception3D/PrintTac": 4,
+    "Jokejoker-designer/real2dsim": 10,
+    "MingChaoXu/MambaSEE": 2,
+    "OpenDriveLab/SoftSkill": 1,
+    "USE-jx/Tiangong-LoNG": 9,
+    "YuTaoV5/as2w-unitreestyle": 0,
+    "bjzhou/PhotonCamera": 830,
+    "cognimachina/genx320-person-detection": 0,
+    "couder-04/DHAV-Hy": 4,
+    "darktable-org/darktable": 13880,
+    "iit-DLSLab/Quadruped-PyMPC": 544,
+    "isaac-sim/IsaacLab": 8999,
+    "lean-retarget/lean-retarget": 127,
+    "mujocolab/mjlab": 3595,
+    "pollen-robotics/microduck": 14778,
+    "rizabek2004/go1-barrier-reward-shaping": 1,
+    "theCampel/sensorless-bilateral-teleop": 0,
+    "unitreerobotics/unitree_dex5s_pen_spin": 61,
+    "worldEngineDev/WEDex-Harness": 16,
+    "xvirobotics/xvi-h2-wbc": 1
   }
 }

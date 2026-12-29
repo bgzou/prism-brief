@@ -2,6 +2,246 @@
   {
     "section": "imaging",
     "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "SAMSUNG ELECTRONICS CO. · 相机模组专利 US12849702B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849702-20261229.html",
+    "tags": [
+      "专利",
+      "相机模组"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12849702B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849702.pn.&db=USPAT"
+      }
+    ],
+    "summary": "SAMSUNG ELECTRONICS CO. 的美国授权专利 US12849702B2，授权日为 2026-12-29。原题为 Image sensor, camera module including the image sensor, electronic device including the camera module, and method of manufacturing the image sensor。",
+    "original": "Image sensor, camera module including the image sensor, electronic device including the camera module, and method of manufacturing the image sensor (US12849702B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位相机模组的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "33c4c49b37c997343b39887a"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "SAMSUNG ELECTRONICS CO. · 相机模组专利 US12849545B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849545-20261229.html",
+    "tags": [
+      "专利",
+      "相机模组"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12849545B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849545.pn.&db=USPAT"
+      }
+    ],
+    "summary": "SAMSUNG ELECTRONICS CO. 的美国授权专利 US12849545B2，授权日为 2026-12-29。原题为 Contact structure of camera module and electronic device comprising same。",
+    "original": "Contact structure of camera module and electronic device comprising same (US12849545B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位相机模组的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "f127003c3f2aad155e614e3e"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "SAMSUNG ELECTRONICS CO. · 相机模组专利 US12849490B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849490-20261229.html",
+    "tags": [
+      "专利",
+      "相机模组"
+    ],
+    "score": 94,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12849490B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849490.pn.&db=USPAT"
+      }
+    ],
+    "summary": "SAMSUNG ELECTRONICS CO. 的美国授权专利 US12849490B2，授权日为 2026-12-29。原题为 Camera module with improved degree of design freedom, and electronic device comprising same。",
+    "original": "Camera module with improved degree of design freedom, and electronic device comprising same (US12849490B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位相机模组的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "89a0b9efde38573e0f8e3106"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "Samsung Electro-Mechanics Co. · 移动镜组专利 US12846114B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12846114-20261229.html",
+    "tags": [
+      "专利",
+      "移动镜组"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12846114B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12846114.pn.&db=USPAT"
+      }
+    ],
+    "summary": "Samsung Electro-Mechanics Co. 的美国授权专利 US12846114B2，授权日为 2026-12-29。原题为 Optical imaging system including five lenses of +−+−+, +−++- or +−−+− refractive powers。",
+    "original": "Optical imaging system including five lenses of +−+−+, +−++- or +−−+− refractive powers (US12846114B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位移动镜组的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "edbbea134c6549487f3eeb67"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "Samsung Electro-Mechanics Co. · 移动镜组专利 US12846112B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12846112-20261229.html",
+    "tags": [
+      "专利",
+      "移动镜组"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12846112B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12846112.pn.&db=USPAT"
+      }
+    ],
+    "summary": "Samsung Electro-Mechanics Co. 的美国授权专利 US12846112B2，授权日为 2026-12-29。原题为 Optical imaging system。",
+    "original": "Optical imaging system (US12846112B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位移动镜组的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "dbdb572eed17cab8343b65d4"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "CANON KABUSHIKI KAISHA · 影像传感器专利 US12849701B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849701-20261229.html",
+    "tags": [
+      "专利",
+      "影像传感器"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12849701B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849701.pn.&db=USPAT"
+      }
+    ],
+    "summary": "CANON KABUSHIKI KAISHA 的美国授权专利 US12849701B2，授权日为 2026-12-29。原题为 Photoelectric conversion device and imaging system。",
+    "original": "Photoelectric conversion device and imaging system (US12849701B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位影像传感器的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "02fab6048e849296b18239a4"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "CANON KABUSHIKI KAISHA · 影像传感器专利 US12849697B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849697-20261229.html",
+    "tags": [
+      "专利",
+      "影像传感器"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12849697B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849697.pn.&db=USPAT"
+      }
+    ],
+    "summary": "CANON KABUSHIKI KAISHA 的美国授权专利 US12849697B2，授权日为 2026-12-29。原题为 Photoelectric conversion apparatus and equipment for transferring a charge from a photoelectric conversion element to a semiconductor region。",
+    "original": "Photoelectric conversion apparatus and equipment for transferring a charge from a photoelectric conversion element to a semiconductor region (US12849697B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位影像传感器的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "c59ab40a3571c81a0b461a0e"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
+    "date": "2026-12-29",
+    "source": "USPTO · 专利授权",
+    "title": "CANON KABUSHIKI KAISHA · 影像传感器专利 US12849066B2",
+    "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849066-20261229.html",
+    "tags": [
+      "专利",
+      "影像传感器"
+    ],
+    "score": 89,
+    "links": [
+      {
+        "label": "专利附图与全文",
+        "url": "https://patents.google.com/patent/US12849066B2/en"
+      },
+      {
+        "label": "USPTO 专利全文",
+        "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849066.pn.&db=USPAT"
+      }
+    ],
+    "summary": "CANON KABUSHIKI KAISHA 的美国授权专利 US12849066B2，授权日为 2026-12-29。原题为 Solid-state imaging device and imaging system。",
+    "original": "Solid-state imaging device and imaging system (US12849066B2)",
+    "day": "2026-12-30",
+    "saved": 0,
+    "seen": 0,
+    "insight": "从第一项权利要求定位影像传感器的必要组件，再对照附图检查空间布局、装配公差和整机约束。授权本身不能证明有量产机采用。",
+    "id": "53f99f7d85f9b6b3730eb1c7"
+  },
+  {
+    "section": "imaging",
+    "kind": "产业",
     "date": "2026-12-22",
     "source": "USPTO · 专利授权",
     "title": "LARGAN DIGITAL 镜头驱动模组用间隔件限定轴向距离",

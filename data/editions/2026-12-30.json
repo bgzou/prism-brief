@@ -1,0 +1,330 @@
+{
+  "day": "2026-12-30",
+  "items": [
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-26",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.42549",
+      "title": "双手抛接沙包 23,414 次，30 Hz 与 60 Hz 另测仅差 0.03 个百分点",
+      "original": "Bringing π₀.₅ to 60 Hz: Real-Time Inference for Dynamic Dexterous Manipulation",
+      "score": 98,
+      "summary": "WUJI 的双臂工作站搭载 Hand 2，用单张 RTX 5090 每秒重规划约 60 次。32 轮实测接住 23,352 次，接收手持稳至少 100 毫秒才算成功。另用双 IMU 测得，操作者手部到机械臂法兰的跟踪延迟中位数为 25.2 毫秒。",
+      "insight": "表 5 单独比较了执行频率。用 60 Hz 数据训练后，按 30 Hz 和 60 Hz 执行的接住率分别为 99.23% 和 99.20%。复现时应固定训练采样率，分开统计出手偏差和接住后滑落。",
+      "tags": [
+        "灵巧手",
+        "动态抓取",
+        "实机",
+        "延迟"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.42549"
+        }
+      ],
+      "reviewed": true,
+      "via": "chang-xinhai/Awesome-Robot-Data-Engine",
+      "viaUrl": "https://github.com/chang-xinhai/Awesome-Robot-Data-Engine"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-28",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.44305",
+      "title": "遥操双手拧亮灯泡，补上手指姿态约束后平均用时 20 秒",
+      "original": "Unifying Fingertip Motion and Joint Posture for Dexterous Hand Retargeting",
+      "score": 96,
+      "summary": "研究团队在匹配指尖轨迹的同时约束各关节的弯曲比例。八款机械手采用光学跟踪输入时，平均弯曲相关系数从仅匹配指尖的 0.58 升至 0.91。双臂人形搭载 Allex 手，以 30 Hz 遥操拧灯泡，四种方法均成功 5 次，新方法平均用时 20 秒，SBR 为 33 秒。",
+      "insight": "同一操作者每项只试 5 次。单手连续抓两个方块时，新方法与 GeoRT 都成功 4 次。可换一组操作者逐帧标记指腹滑移，检查提速来自握得更稳还是更熟练。",
+      "tags": [
+        "灵巧手",
+        "重定向",
+        "遥操作",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.44305"
+        }
+      ],
+      "reviewed": true,
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-27",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.43260",
+      "title": "低摩擦托盘仿真中，触觉模型胜过纯视觉，触觉置零却也能成功 46 次",
+      "original": "DexTacMimic: Toward Long-Horizon Dexterous Manipulation via Touch World Modeling",
+      "score": 93,
+      "summary": "DexTacMimic 用掌面和指尖的法向力、剪切力调整双手动作。低摩擦托盘任务每组 50 局，纯视觉版本成功 37 局，完整模型 45 局。保留训练好的模型、只在执行时把触觉置零，仍成功 46 局。",
+      "insight": "训练时去掉触觉和执行时屏蔽触觉回答的是两个问题。表 4 中，低摩擦下六项任务的平均成功率在置零后从 67.7% 降至 63.3%。应逐任务、跨随机种子复核触觉在滑移前的作用。",
+      "tags": [
+        "触觉",
+        "双手操作",
+        "仿真",
+        "消融实验"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.43260"
+        },
+        {
+          "label": "任务回放",
+          "url": "https://hybdxxw.github.io/DexTacMimic/"
+        }
+      ],
+      "reviewed": true,
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper"
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-29",
+      "source": "GitHub · YuTaoV5",
+      "url": "https://github.com/YuTaoV5/as2w-unitreestyle",
+      "title": "AS2-W 轮足上十级台阶，连续低速训练的优势在第 501 轮消失",
+      "original": "YuTaoV5/as2w-unitreestyle",
+      "score": 97,
+      "summary": "开源项目用相同初态做了 24 组配对仿真，台阶高 17 厘米、深 26 厘米，前进指令为 0.35 米/秒。限时 23 秒时，连续上梯课程 H3E 在第 251 轮通过 13 局，基础课程 H3D 通过 4 局。第 501 轮两者分别只通过 3 局和 8 局。",
+      "insight": "把时限放宽到 45 秒，第 501 轮 H3E 仍有 18 局超时。建议回看轮子顶住台阶后的回退和侧漂。两种时限共用初态，不能相加统计，项目尚未通过实机验收。",
+      "tags": [
+        "轮足",
+        "楼梯",
+        "强化学习",
+        "仿真"
+      ],
+      "links": [
+        {
+          "label": "同初态评估",
+          "url": "https://github.com/YuTaoV5/as2w-unitreestyle/blob/5a109e6a27d30c401db969504f73f6921cc01feb/PROJECT.md"
+        },
+        {
+          "label": "课程实现",
+          "url": "https://github.com/YuTaoV5/as2w-unitreestyle/blob/5a109e6a27d30c401db969504f73f6921cc01feb/climb_v1/course.py"
+        }
+      ],
+      "reviewed": true,
+      "via": "Alpen-Robotics/awesome-unitree-as2",
+      "viaUrl": "https://github.com/Alpen-Robotics/awesome-unitree-as2"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-28",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.44993",
+      "title": "PACT 拼接手脚接触顺序，G1 实机连跨三栏、翻窗和爬梯各试 5 次",
+      "original": "PACT: Learning Perceptive Humanoid Traversal through Contact and Path Composition",
+      "score": 95,
+      "summary": "PACT 从短示范中组合手脚落点与接触顺序，再补齐接触之间的轨迹，用逆运动学生成训练动作。宇树 G1 在三类场景中各测一种布局、各 5 次，全部完成。爬梯时机器人上到第三阶后返回地面。",
+      "insight": "实机使用双目深度和本体反馈，操作者发出走停及爬梯折返信号。论文中连续六栏的 98.6% 成功率来自仿真。实机复测可先随机改变栏间距，记录落脚点是否仍留出第二步空间。",
+      "tags": [
+        "人形",
+        "全身控制",
+        "接触规划",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.44993"
+        },
+        {
+          "label": "实验视频",
+          "url": "https://yoontaecho.github.io/pact/"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-27",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.43811",
+      "title": "Aliengo 爬 20° 松散土坡，把人工纠偏时间也算进成绩",
+      "original": "Slope-Aware Resistive Force Theory for Learning Quadruped Locomotion on Loose Granular Slopes",
+      "score": 94,
+      "summary": "在未参与训练的火星模拟土坡上，每种策略各爬两次。加入坡度修正和地形惩罚后，操作者发出转向指令的时间占比分别为 5.4% 和 0%，基础三维阻力模型为 38.7% 和 27.1%。按硬地训练的策略一度下滑停滞。",
+      "insight": "只加坡度修正、未加惩罚项时，两次纠偏占比为 19.7% 和 36.5%。实测样本很少，建议同步记录外部定位轨迹与侧视视频，区分转向少、打滑少和真正向上走得远。",
+      "tags": [
+        "四足",
+        "地形建模",
+        "实机",
+        "强化学习"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.43811"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-29",
+      "source": "GitHub · XVI Robotics",
+      "url": "https://github.com/xvirobotics/xvi-h2-wbc/releases/tag/v1.0",
+      "title": "H2 全身遥操代码发布，行走与姿态跟踪之间留出 2 秒过渡",
+      "original": "XVI-H2-WBC v1.0",
+      "score": 92,
+      "summary": "XVI-H2-WBC v1.0 将步行规划、动作回放、PICO 全身遥操和 Wuji Hand 2 接到同一套控制程序。作者报告在 H2-Plus 的 Jetson AGX Thor 上完成硬件验证，普通 H2 可走 ONNX Runtime 的 CPU 路径。",
+      "insight": "发布页列出的 24 组对照测的是计算输出差异。评估实机切换质量还要在同一段回放中记录踝关节峰值速度、足底滑移和跟踪信号中断后的恢复时间。",
+      "tags": [
+        "双足",
+        "全身控制",
+        "遥操作",
+        "部署"
+      ],
+      "links": [
+        {
+          "label": "代码与硬件支持表",
+          "url": "https://github.com/xvirobotics/xvi-h2-wbc"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-29",
+      "source": "GitHub · Isaac Lab",
+      "url": "https://github.com/isaac-sim/IsaacLab/issues/9990",
+      "title": "Isaac Lab 用户报告，Go2 仿真中 PD 控制器可能连续读到旧关节角",
+      "original": "[Bug Report] isaaclab_physx (v3.0.0): use_newton_actuators=True uses stale joint_pos across decimation substeps when has_joint_ordering is False",
+      "score": 91,
+      "summary": "Issue #9990 指向 v3.0.0 的 PhysX 后端。报告者采用 5 毫秒物理步长，每 4 步更新一次动作。没有关节重排时，原生执行器计算前的显式位置刷新受条件限制。开启与关闭该路径，首个控制周期结束时左前小腿关节角分别为 −1.347 和 −1.362 弧度。",
+      "insight": "该报告仍待维护者确认。逐步读取关节角本身可能触发刷新，掩盖差异。可并行跑两组相同指令，只在控制周期结束时取样，再与每个子步都读位置的结果对照。",
+      "tags": [
+        "四足",
+        "关节控制",
+        "仿真",
+        "社区讨论"
+      ],
+      "links": [
+        {
+          "label": "对应版本源码",
+          "url": "https://github.com/isaac-sim/IsaacLab/blob/v3.0.0/source/isaaclab_physx/isaaclab_physx/assets/articulation/actuator_control.py#L101-L112"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-29",
+      "source": "GitHub · LeanRetarget",
+      "url": "https://github.com/lean-retarget/lean-retarget/pull/1",
+      "title": "LeanRetarget 在 DGX Spark 上编译受阻，社区提交两处兼容修改",
+      "original": "Add Linux aarch64 (GB10) support and NVRTC PTX fallback for Lean IK",
+      "score": 88,
+      "summary": "贡献者在 GB10 上遇到两道门槛。依赖配置只放行 x86_64，随 PyTorch 安装的 NVRTC 12.8 又不接受 sm_121。PR #1 提议加入 Linux aarch64，并在原生编译失败时改用 PTX 交给驱动编译。",
+      "insight": "提案尚未合并。作者报告最后一次提交通过 643 项测试，跳过 16 项，并跑通运动学重定向。完整五阶段流程用的是早期版本，复核应在最终提交上比较手指接触误差和运行耗时。",
+      "tags": [
+        "灵巧手",
+        "重定向",
+        "部署",
+        "社区讨论"
+      ],
+      "links": [
+        {
+          "label": "修改文件",
+          "url": "https://github.com/lean-retarget/lean-retarget/pull/1/files"
+        },
+        {
+          "label": "项目主页",
+          "url": "https://github.com/lean-retarget/lean-retarget"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "PetaPixel · TELESIN",
+      "url": "https://petapixel.com/2026/12/29/telesin-launches-camera-grip-for-iphone-18-pro-with-optional-400mm-telephoto-lens/",
+      "title": "TELESIN 为 iPhone 18 Pro 系列配上实体快门和两款可换长焦",
+      "original": "Telesin Launches Camera Grip for iPhone 18 Pro With Optional 400mm Telephoto Lens",
+      "score": 92,
+      "summary": "12 月 29 日，PetaPixel 报道了这款手机拍摄套件。专用手机壳连接手柄，提供两段式快门、变焦拨杆和 3,200 毫安时无线充电电池。外接镜头可选 2× 或 3.5×，厂商标称后者最远可拍到 400 毫米等效视角。",
+      "insight": "两款镜头需要更换。要判断最远端有多少光学收益，可固定机位拍同一块分辨率标板，对比裸机裁切与外接镜头，并记录开启电子防抖后损失的视角。",
+      "tags": [
+        "手机摄影",
+        "外接镜头",
+        "长焦",
+        "拍摄手柄"
+      ],
+      "links": [
+        {
+          "label": "厂商规格",
+          "url": "https://www.telesinstore.com/products/telesin-master-grip-kit-for-iphone-18-pro-series"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 专利授权",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12846114-20261229.html",
+      "title": "三星电机五片式长焦专利，焦距限定在成像面对角线的 2 至 3 倍之间",
+      "original": "Optical imaging system including five lenses of +−+−+, +−++- or +−−+− refractive powers (US12846114B2)",
+      "score": 91,
+      "summary": "美国专利 US12846114B2 的权利要求 1 限定，系统焦距与成像面对角线之比大于 2、小于 3。第五片像侧面到成像面的距离与同一对角线之比大于 0.7、小于 1.5。韩国优先权日为 2022 年 9 月 14 日，美国申请于 2024 年 3 月 14 日公开，2026 年 12 月 29 日获授权。",
+      "insight": "这里的比值描述单套光学系统的尺寸关系，不能读作连续变焦倍率。布局评估可先代入目标传感器的有效对角线，再检查滤光片和对焦行程能否放进剩余空间。授权未说明机型。",
+      "tags": [
+        "专利",
+        "长焦",
+        "镜头设计"
+      ],
+      "links": [
+        {
+          "label": "美国专利公报附图",
+          "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12846114-20261229-D00000.gif"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 专利授权",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849702-20261229.html",
+      "title": "三星图像传感器专利在像素隔离结构中放入两种掺杂浓度的多晶硅",
+      "original": "Image sensor, camera module including the image sensor, electronic device including the camera module, and method of manufacturing the image sensor (US12849702B2)",
+      "score": 89,
+      "summary": "US12849702B2 描述了贯穿衬底的像素隔离结构。俯视时，一部分区域只含第一种填充层，另一部分同时含两种填充层，内层侧壁由外层包覆。韩国优先权日为 2022 年 1 月 6 日，美国申请于 2023 年 7 月 6 日公开，2026 年 12 月 29 日获授权。",
+      "insight": "附图可定位像素边界和交汇处。若要判断双层填充的收益，可在相同像素间距和温度下对比暗电流分布与相邻像素串扰。授权文件不能证明量产表现。",
+      "tags": [
+        "专利",
+        "图像传感器",
+        "像素隔离"
+      ],
+      "links": [
+        {
+          "label": "美国专利公报附图",
+          "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849702-20261229-D00000.gif"
+        }
+      ],
+      "reviewed": true
+    }
+  ],
+  "note": "",
+  "checked": "2026-12-29T23:17:34+00:00",
+  "producer": "codex"
+}
