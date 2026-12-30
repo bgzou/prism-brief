@@ -58,5 +58,33 @@
     "unitreerobotics/unitree_dex5s_pen_spin": 61,
     "worldEngineDev/WEDex-Harness": 16,
     "xvirobotics/xvi-h2-wbc": 1
+  },
+  "2026-12-31": {
+    "HybridRobotics/supersafe": 25,
+    "Hypersleep-ai/clockrace-neurobench": 0,
+    "Inception3D/PrintTac": 4,
+    "Jokejoker-designer/real2dsim": 15,
+    "LYHrmer/ddt-d1-rl-lab": 1,
+    "MingChaoXu/MambaSEE": 2,
+    "OpenDriveLab/SoftSkill": 7,
+    "USE-jx/Tiangong-LoNG": 9,
+    "YuTaoV5/as2w-unitreestyle": 0,
+    "bjzhou/PhotonCamera": 838,
+    "cognimachina/genx320-person-detection": 1,
+    "couder-04/DHAV-Hy": 4,
+    "darktable-org/darktable": 13890,
+    "google-deepmind/mujoco": 19463,
+    "iit-DLSLab/Quadruped-PyMPC": 544,
+    "isaac-sim/IsaacLab": 9006,
+    "lean-retarget/lean-retarget": 136,
+    "linker-bot/linkerbot-hand-cpp-sdk": 0,
+    "mujocolab/mjlab": 3597,
+    "pollen-robotics/microduck": 14805,
+    "rizabek2004/go1-barrier-reward-shaping": 1,
+    "theCampel/sensorless-bilateral-teleop": 0,
+    "unitreerobotics/unitree_dex5s_pen_spin": 107,
+    "wangziming0527/OmniTree-Release": 10,
+    "worldEngineDev/WEDex-Harness": 16,
+    "xvirobotics/xvi-h2-wbc": 10
   }
 }

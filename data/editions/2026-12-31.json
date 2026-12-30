@@ -1,0 +1,365 @@
+{
+  "day": "2026-12-31",
+  "items": [
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-29",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.46347",
+      "title": "Shadow 灵巧手按压实测，忽略关节干摩擦会低估 44% 的峰值力",
+      "original": "Energy-based modelling of a coupled tendon-driven robot finger with locking friction: identification from built-in sensors and prediction of contact behaviour on the Shadow Dexterous Hand",
+      "summary": "研究者用手内传感器和砝码辨识食指，再用电子秤做独立按压试验。指尖受阻时，中间关节锁住，末端关节继续弯曲。秤上峰值读数为 217 克，带锁止摩擦的模型预测 187 克。保留肌腱弹性、只去掉干摩擦后，预测降至 122 克。",
+      "insight": "无干摩擦时，中间关节从 52° 退到 41°，耦合角度仍可达标。标定抓力时要分别记录两处关节角度和秤读数，再反向卸载检查滞回。",
+      "score": 98,
+      "tags": [
+        "灵巧手",
+        "腱驱动",
+        "系统辨识",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.46347"
+        }
+      ],
+      "reviewed": true,
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-29",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.46234",
+      "title": "双手弹奏 368 个音符，残差学习后剩下的 38 个错误怎么消掉",
+      "original": "Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement",
+      "summary": "RS2R 用双臂和两只 20 自由度手反复演奏同一段 45 秒乐曲，每轮用实机记录重估仿真参数。初次有 245 个错漏音，修正参考轨迹后剩 131 个，残差强化学习后剩 38 个。再按实测结果局部修正，累计采纳 34 轮更新后连续三次零错漏。",
+      "insight": "键盘 MIDI 按同音高、时间差不超过 150 毫秒一一配对，漏按和多按都计错。执行时机器人不感知琴键，评估精细控制还应单列按键时长误差和重复演奏的波动。",
+      "score": 97,
+      "tags": [
+        "灵巧手",
+        "双臂",
+        "实机迁移",
+        "强化学习"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.46234"
+        },
+        {
+          "label": "团队演示",
+          "url": "https://persimlabs.ai/blog/announcement/#closing-loop"
+        }
+      ],
+      "reviewed": true,
+      "via": "chang-xinhai/Awesome-Robot-Data-Engine",
+      "viaUrl": "https://github.com/chang-xinhai/Awesome-Robot-Data-Engine"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-29",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.46197",
+      "title": "同一批 G1 跳跃换个计时基准，SONIC 和 SuperMimic 的排名对调",
+      "original": "Do Humanoid Motion Trackers Execute the Flights They Are Asked For? A Flight-Event Audit",
+      "summary": "在 7,784 段参考腾空时间偏长的仿真样本上，按原时序评分，SONIC 和 SuperMimic 复现版的完成率分别为 34.7% 和 24.8%。按起跳速度推算弹道时间再评分，两者变为 46.1% 和 54.2%。另用 SONIC 在 G1 上实测 36 次，视频测得的腾空时间均短于原目标。",
+      "insight": "换算评分时用的是同一批动作。应先核对参考质心轨迹是否符合重力约束，再用足底接触和高速视频对齐离地、着地时刻，避免把评分变化算成控制器进步。",
+      "score": 96,
+      "tags": [
+        "人形",
+        "双足",
+        "动作跟踪",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.46197"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-29",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.46047",
+      "title": "触觉何时该修正动作？TCR-ARM 六项实机任务平均成功率达 70.3%",
+      "original": "TCR-ARM: Tactile Context Representation and Action Refinement for Contact-Rich Robotic Manipulation",
+      "summary": "TCR-ARM 持续用触觉判断接触状态，再由模型选择何时用细粒度触觉修正动作。在 Flexiv Rizon4 上，每项任务用三组随机种子，每组试 20 次。六项等权平均成功率为 70.3%，对照 Dream-Tac 为 54.4%。装移液枪吸头仅成功 43.3%，插试管达到 98.3%。",
+      "insight": "保留两条触觉通路、去掉分通路预训练后，均值降至 59.4%。复现时可从装吸头入手，把初次对准、接触后滑移和压入不足分别计数。",
+      "score": 95,
+      "tags": [
+        "触觉",
+        "接触控制",
+        "实机",
+        "机械臂"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.46047"
+        },
+        {
+          "label": "任务演示与消融",
+          "url": "https://zhushil.github.io/tcrarm/"
+        }
+      ],
+      "reviewed": true,
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper"
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-30",
+      "source": "DDT D1 复现实验 · GitHub",
+      "url": "https://github.com/LYHrmer/ddt-d1-rl-lab/blob/47972b798f86df646fae0d1ca7375136d3fb1ac5/d1_mac/ECHO.md",
+      "title": "D1 轮足仿真越障，清空跨障记忆后只少通过 1 条路线",
+      "original": "Echo · 第二障能改变第一跳，尚未提高独立通过率",
+      "summary": "Echo 每 20 毫秒调整起跳距离、腿部目标和轮速，底层 PD 控制器输出力矩。224 条独立仿真路线中，Echo 通过 163 条，固定规则通过 160 条，直接预测通过 175 条。清空两层跨障记忆仍能通过 162 条。",
+      "insight": "与固定规则逐条配对，Echo 独赢 20 条、独输 17 条，差异未达显著。复测可固定首障落地姿态，单独统计第二障的高速漏跳和低速后足碰撞。",
+      "score": 94,
+      "tags": [
+        "轮足",
+        "越障",
+        "仿真",
+        "消融实验"
+      ],
+      "links": [
+        {
+          "label": "配对统计",
+          "url": "https://github.com/LYHrmer/ddt-d1-rl-lab/blob/47972b798f86df646fae0d1ca7375136d3fb1ac5/d1_mac/results/echo/summary.json"
+        },
+        {
+          "label": "代码提交",
+          "url": "https://github.com/LYHrmer/ddt-d1-rl-lab/commit/47972b798f86df646fae0d1ca7375136d3fb1ac5"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-30",
+      "source": "LinkerBot · GitHub",
+      "url": "https://github.com/linker-bot/linkerbot-hand-cpp-sdk/releases/tag/v2.1.1",
+      "title": "LinkerBot 开放 O30 的 20 个关节停转阈值，触觉轮询少查一次",
+      "original": "LinkerBot Dexterous Hand C++ SDK v2.1.1",
+      "summary": "C++ SDK 2.1.1 支持逐关节读写 0 至 255 的停转阈值。HOP 依据设备返回的布局读取触觉数据，检查选页应答和数据完整性后，省去末尾的选页查询。合并记录列出了离线测试，未给出实机延迟数据。",
+      "insight": "2.1.0 与 2.1.1 的头文件和库不能混用，升级需重编译，每只手只保留一个触觉读取端。可在同一总线负载下对比丢页率和触觉帧间隔的第 99 百分位。",
+      "score": 93,
+      "tags": [
+        "灵巧手",
+        "触觉",
+        "CAN",
+        "关节控制"
+      ],
+      "links": [
+        {
+          "label": "变更与测试",
+          "url": "https://github.com/linker-bot/linkerbot-hand-cpp-sdk/pull/36"
+        },
+        {
+          "label": "迁移说明",
+          "url": "https://github.com/linker-bot/linkerbot-hand-cpp-sdk/blob/v2.1.1/RELEASE_NOTES.md#211"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-29",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.47032",
+      "title": "四足带球遇上移动障碍，已进入的带球路段通过率从 93% 降至 78%",
+      "original": "Obstacle-Aware Quadruped Dribbling with Timed-Path Planning Among Moving Obstacles",
+      "summary": "研究者在仿真中让四足机器人交替跑动和带球，规划器同时给出路径与到达时间。314 条含移动障碍的路线中，无球导航段和带球段通过率分别为 67% 和 78%。移除移动障碍后复测 313 条路线，两项分别为 94% 和 93%。",
+      "insight": "分母只含机器人实际到达的路段，滑墙与移动横杆也只放在导航段。要判断带球增加了多少难度，可固定行人轨迹及取送点，比较同一路段的碰撞率和全程送完三球的比例。",
+      "score": 92,
+      "tags": [
+        "四足",
+        "动态避障",
+        "轨迹规划",
+        "仿真"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.47032"
+        }
+      ],
+      "reviewed": true,
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper"
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-29",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.46645",
+      "title": "OmniTree 把互相干扰的动作分开训练，再交给一个 G1 策略执行",
+      "original": "OmniTree: Overcoming Cross-Motion Optimization Conflicts in Humanoid Motion Tracking via Conflict-Driven Expert Tree",
+      "summary": "作者按不同动作对彼此训练的影响分组，让多名专家分别学习，再把策略逐层蒸馏给一个学生模型。1,228 段未见高难动作的仿真成功率为 79.37%，同表 Sonic 为 51.66%。论文另展示了 G1 实机动作。",
+      "insight": "仿真中任一帧根节点高度误差超过 0.25 米或朝向误差超过 1 弧度即失败。仓库已开放视频重定向和筛选工具，专家分组与策略训练代码仍列为待发布。复核时还需比较关节位置误差。",
+      "score": 91,
+      "tags": [
+        "人形",
+        "全身控制",
+        "模仿学习",
+        "实机迁移"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/pdf/2612.46645"
+        },
+        {
+          "label": "数据预处理与开放进度",
+          "url": "https://github.com/wangziming0527/OmniTree-Release"
+        }
+      ],
+      "reviewed": true,
+      "via": "Zweisteine96/daily-paper",
+      "viaUrl": "https://github.com/Zweisteine96/daily-paper"
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-30",
+      "source": "MuJoCo · GitHub Issue #4276",
+      "url": "https://github.com/google-deepmind/mujoco/issues/4276",
+      "title": "MuJoCo 用户报告，肌腱驱动仿真加速度一致，力传感器却相差 10 牛",
+      "original": "MJX-JAX force sensors ignore spatial tendon forces",
+      "summary": "报告者让 1 千克物体沿竖直滑轨运动。空间肌腱接电机时，MuJoCo 的轴向力读数为 0 牛，MJX-JAX 为 10 牛，两者的关节加速度一致。去掉肌腱上的施力项后读数都为零。对应版本文档注明，约束后逆动力学计算未计入肌腱力。",
+      "insight": "带腱绳的灵巧手若把力读数用作奖励，迁移前应在相同状态下逐项开关电机、弹簧与限位，同时比对关节加速度和传感器输出。该问题仍处于开放状态。",
+      "score": 90,
+      "tags": [
+        "灵巧手",
+        "腱驱动",
+        "仿真",
+        "社区讨论"
+      ],
+      "links": [
+        {
+          "label": "对应版本文档",
+          "url": "https://github.com/google-deepmind/mujoco/blob/ecf86b6ba86381ff198e9fd12c91db9da798847e/doc/mjx.rst#L553"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-30",
+      "source": "华为",
+      "url": "https://consumer.huawei.com/cn/accessories/mate-x8-modular-camera-case/",
+      "title": "Mate X8 用连接壳接入睿影 Z10，装壳后有线快充上限为 22.5 瓦",
+      "original": "HUAWEI Mate X8 模块相机连接壳",
+      "summary": "12 月 30 日开售的 Mate X8 典藏版套装通过 HyperClick 卡口固定相机，连接壳底部的 Type-C 插头接入手机。Z10 模块自带 1 英寸堆栈式 CMOS 和等效 24 至 240 毫米伸缩式电动变焦镜头。华为注明，装壳后手机有线超级快充最高为 22.5 瓦。",
+      "insight": "厂商还提示，高速传输可能影响通信、定位和充电。可用同一充电器对照裸机、仅装壳和接入相机连续录像三种状态，记录输入功率与定位偏差。",
+      "score": 97,
+      "tags": [
+        "手机影像",
+        "模块相机",
+        "光学变焦",
+        "外接镜头"
+      ],
+      "links": [
+        {
+          "label": "相机规格",
+          "url": "https://consumer.huawei.com/cn/accessories/xmage-z10-modular-camera/specs/"
+        },
+        {
+          "label": "套装开售报道",
+          "url": "https://www.ithome.com/1/049/696.htm"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-30",
+      "source": "TechRadar",
+      "url": "https://www.techradar.com/cameras/i-tested-the-hoverair-versa-the-handheld-camera-that-transforms-into-a-drone-in-seconds-and-sadly-i-found-that-its-footage-stays-grounded",
+      "title": "加装 67 克飞行套件，HOVERAir VERSA 从手持云台变成航拍相机",
+      "original": "HoverAir Versa review: a pocket gimbal camera that transforms into a drone",
+      "summary": "VERSA 把 1/1.3 英寸 CMOS 和三轴机械云台装在 163 克机身上，扣上磁吸飞行套件后整机重 230 克。TechRadar 实测认为，手持跟随时云台转动偏生硬，部分视频可见压缩痕迹。",
+      "insight": "两种形态共用同一成像模组。比较稳定性时可固定视角和帧率，用相同角速度横摇，分别测量起转延迟与停止后的回摆。",
+      "score": 94,
+      "tags": [
+        "运动相机",
+        "三轴云台",
+        "航拍",
+        "实测"
+      ],
+      "links": [
+        {
+          "label": "厂商结构与规格",
+          "url": "https://hoverair.com/pages/versa"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 专利授权",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849697-20261229.html",
+      "title": "佳能堆叠传感器专利让转移栅与放大管使用不同介电常数的绝缘膜",
+      "original": "Photoelectric conversion apparatus and equipment for transferring a charge from a photoelectric conversion element to a semiconductor region (US12849697B2)",
+      "summary": "佳能的 US12849697B2 将受光元件和电荷转移栅放在第一层衬底，在另一层布置放大晶体管。权利要求 1 限定两处栅绝缘膜的相对介电常数不同。日本优先权日为 2022 年 6 月 6 日，美国申请于 2023 年 12 月 7 日公开，2026 年 12 月 29 日获授权。",
+      "insight": "权利要求 1 没有限定哪一层的介电常数更高。要评估分层选材的代价，可在相同像素尺寸下同时测量电荷转移残留与读出噪声。公报未给出量产机型。",
+      "score": 91,
+      "tags": [
+        "专利",
+        "影像传感器",
+        "堆叠结构"
+      ],
+      "links": [
+        {
+          "label": "美国专利公报附图",
+          "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849697-20261229-D00000.gif"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 专利授权",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849701-20261229.html",
+      "title": "佳能把受光列和遮光列的比较器分开供给参考信号",
+      "original": "Photoelectric conversion device and imaging system (US12849701B2)",
+      "summary": "US12849701B2 在像素阵列中按列分区。受光区含光电转换元件，遮光区设有不含该元件的像素。两区列电路的比较器通过各自的信号线接收不同参考信号。日本优先权日为 2022 年 11 月 18 日，美国申请于 2024 年 11 月 28 日公开，2026 年 12 月 29 日获授权。",
+      "insight": "分开布线也要处理两路参考信号的偏差。可在各档增益和不同温度下拍摄暗场，对比列均值漂移和固定图样噪声。授权本身不能证明画质改善或量产采用。",
+      "score": 90,
+      "tags": [
+        "专利",
+        "影像传感器",
+        "列读出"
+      ],
+      "links": [
+        {
+          "label": "美国专利公报附图",
+          "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849701-20261229-D00000.gif"
+        }
+      ],
+      "reviewed": true
+    }
+  ],
+  "note": "",
+  "checked": "2026-12-30T23:10:51+00:00",
+  "producer": "codex"
+}
