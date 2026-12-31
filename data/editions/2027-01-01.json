@@ -1,0 +1,313 @@
+{
+  "day": "2027-01-01",
+  "items": [
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-28",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.44851",
+      "original": "MXI-Heft: Outcome-Driven Dexterous Control from Incomplete Intents",
+      "title": "灵巧手跟得更像就能做得更好？939 段仿真里，两项指标给出相反排名",
+      "summary": "在 22 关节 Sharpa Wave 手的仿真中，Dexify 在宽松的动作跟踪指标上以 76.1% 领先 Heft 的 71.4%。改看物体是否按要求完成动作，Heft 以 53.6% 领先 Dexify 的 31.3%。单看手内转向，二者完成率分别为 33.9% 和 4.1%。",
+      "insight": "Heft 每步读取触觉和本体反馈，但物体位姿每隔 16 至 50 步才刷新、且带 1 厘米和 10° 误差时，完成率降到 8.2%。复现时可分别降低刷新率、加入位姿误差，并把握住物体和转到目标角度分开计分。",
+      "score": 97,
+      "tags": [
+        "灵巧手",
+        "手内操作",
+        "触觉",
+        "仿真"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.44851v2"
+        },
+        {
+          "label": "作者项目页",
+          "url": "https://mxiteam.github.io/MXI-Heft/"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-30",
+      "source": "MuJoCo Discussions · HULL6",
+      "url": "https://github.com/google-deepmind/mujoco/discussions/4283",
+      "original": "Reproducible 500 Hz 5-finger grasp case: GPU PhysX (TGS) 19/19 pass vs. MuJoCo 3.12 drop at step 5049 — open traces & offline verifier",
+      "title": "五指抓持同一条轨迹，拇指受力先分叉，约 3.4 秒后才完全失去接触",
+      "summary": "HULL6 公布一条 500 Hz、抓取 120 克物体的仿真记录。GPU PhysX 通过单次流程的 19 项判据，MuJoCo 3.12 回放未能保持抓持。第 5049 步（10.098 秒）先出现拇指法向力差异，之后两边总法向力都曾达到约 6 牛。MuJoCo 到第 6760 步才持续归零。",
+      "insight": "把标题里的 5049 当作掉落时刻会错过中间的受力变化。可对齐三根手指的法向力和切向力，逐项检查接触柔顺性和摩擦设定。这个单例无法判定哪个引擎更接近实机。",
+      "score": 96,
+      "tags": [
+        "灵巧手",
+        "接触力",
+        "跨引擎仿真",
+        "社区讨论"
+      ],
+      "links": [
+        {
+          "label": "案例与离线核验工具",
+          "url": "https://github.com/WERFESTT/hull6-verify"
+        },
+        {
+          "label": "原始轨迹发布页",
+          "url": "https://github.com/WERFESTT/hull6-verify/releases/tag/v0.2.0"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-30",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.49157",
+      "original": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
+      "title": "G1 实机四项任务平均成功率 82.5%，连续完成四项的成功率为 40%",
+      "summary": "AnthroVLA 让每段动作沿用预测时的坐标系，避免机器人行走后参考系移动，下一段接上时手腕和脚踝突然跳动。作者在 G1 实机上对扔瓶子、拉窗帘、从衣柜取衣和拉出椅子四项任务各测 20 次，成功率依次为 75%、90%、70%、95%。连续完成十个子目标的测试另做 20 次，成功 8 次。",
+      "insight": "单项成功率相乘约为 45%，接近连做时的 40%。仅凭这 20 次还难判断动作衔接带来了多少额外失败。可固定任务顺序，记录切换前后的腕踝指令突变和落脚误差，再回看失败发生在哪一步。",
+      "score": 96,
+      "tags": [
+        "双足人形",
+        "移动操作",
+        "G1",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.49157v1"
+        },
+        {
+          "label": "项目与实机演示",
+          "url": "https://galaxygeneralrobotics.github.io/anthrovla/"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-30",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.47947",
+      "original": "OpenMotion: Open Infrastructure for Building and Benchmarking Legged Controllers",
+      "title": "G1 六项仿真总成绩领先的步行策略，到了崎岖地面只通过 13 次",
+      "summary": "OpenMotion 在八种双足模型上进行了 4500 次仿真。给 G1 两套策略相同的航向引导，AGILE 在六项任务中完成 216/300，Playground 完成 95/300。单看崎岖地面，Playground 通过 45/50，AGILE 只通过 13/50。",
+      "insight": "崎岖地面考核前进距离和路线保持，平地另有速度误差门槛。复用开源基准时，可从同一初态回放两套策略，把跌倒、越界和速度不达标分别统计，判断哪类失败会影响目标场景。",
+      "score": 94,
+      "tags": [
+        "双足人形",
+        "步态控制",
+        "仿真",
+        "基准测试"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.47947v1"
+        },
+        {
+          "label": "代码和基准",
+          "url": "https://github.com/Philip-Niu/OpenMotion"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-31",
+      "source": "GitHub · YCCC-xcy",
+      "url": "https://github.com/YCCC-xcy/quadruped-sc-sr",
+      "original": "Quadruped SC + SR",
+      "title": "四足恢复策略少了 87 次误触，完整任务却少通过 17 次",
+      "summary": "楼梯上抬头时，四足机器人该继续走还是切到恢复策略？作者同时改了判别器权重和投票门槛。回放 284 条本可正常完成的轨迹，首次误触从 89 条降至 2 条。但从相同的 336 个起点做闭环仿真，新方案通过 260 次，低于原来的 277 次。",
+      "insight": "新方案多过了 10 个起点，却丢掉 27 个，其中 21 个只差最后站稳。可单列交回行走策略后的稳定时间。公开代码是 Go2 移植版，原平台的权重和原始数据未公开，不能用短时训练直接复核这组数字。",
+      "score": 95,
+      "tags": [
+        "四足",
+        "失衡恢复",
+        "策略切换",
+        "仿真"
+      ],
+      "links": [
+        {
+          "label": "逐项结果和限制",
+          "url": "https://github.com/YCCC-xcy/quadruped-sc-sr/blob/main/docs/RESULTS.md"
+        },
+        {
+          "label": "切换逻辑",
+          "url": "https://github.com/YCCC-xcy/quadruped-sc-sr/blob/main/switching.py"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-30",
+      "source": "GitHub · shanzhetong",
+      "url": "https://github.com/shanzhetong/tron1-rl-getup",
+      "original": "tron1-rl-getup",
+      "title": "TRON 1 轮足起身代码公开，关节或惯导数据超时后如何退出控制",
+      "summary": "该项目提供 Isaac Gym 训练、ONNX 权重和 MuJoCo 跨仿真验证。部署配置为 200 Hz 底层循环，每 4 拍更新一次策略，腿控位置、轮控速度。机器人状态或惯导任一路超过 0.25 秒没更新，控制器就停止推理，切入零刚度的被动阻尼模式。",
+      "insight": "仓库测试覆盖两路数据分别超时、同时超时和恢复后保持被动阻尼。可在仿真里把断流安排在撑地和轮子加速两个时刻，比较触发前的轮速峰值。代码和测试用例还不能给出实机起身成功率。",
+      "score": 91,
+      "tags": [
+        "轮足",
+        "跌倒恢复",
+        "跨仿真",
+        "部署"
+      ],
+      "links": [
+        {
+          "label": "控制参数",
+          "url": "https://github.com/shanzhetong/tron1-rl-getup/blob/main/deployment/controllers/model/WF_TRON1A/getup_params.yaml"
+        },
+        {
+          "label": "超时测试",
+          "url": "https://github.com/shanzhetong/tron1-rl-getup/blob/main/deployment/tests/test_controller_safety.py"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-30",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.48389",
+      "original": "Many-Legged Morphology Enables Dynamic Robotic Climbing",
+      "title": "六节多足机器人爬约 80° 斜面，减少同时接触的腿反而爬得上去",
+      "summary": "实机采用旋转腿和被动微刺。作者改变腿在一个旋转周期内减速的时段，平均约六条腿处于预定接触阶段的快步态，10 次有 5 次持续爬升。约十条腿处于接触阶段的慢步态和匀速旋转各试 10 次，均未成功。",
+      "insight": "另一次垂直试验用的是便于微刺挂入和脱开的毛毡，连续驱动时爬速约 0.2 米/秒。比较不同表面时，应同时记录实际挂住的足数和脱钩时间，不能直接用步态设定推算支撑力。",
+      "score": 90,
+      "tags": [
+        "多足",
+        "攀爬",
+        "步态",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.48389v1"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-31",
+      "source": "GitHub · MuJoCo",
+      "url": "https://github.com/google-deepmind/mujoco/pull/4291",
+      "original": "Fix sysid residual normalization for float16 measurements",
+      "title": "MuJoCo 社区发现半精度测量可能让系统辨识的整路残差归零",
+      "summary": "PR #4291 指出，用半精度测量值求归一化系数时，8 个数值为 100 的样本平方和达到 80000，超出 float16 范围。除以无穷大的系数后，该通道残差会归零。反过来，0.0001 的平方可能下溢，残差失去缩放。",
+      "insight": "补丁只在计算范数前把半精度测量升到 float32，并加入两档幅值和零通道对照。采编时尚未合并。可用同一条关节电流记录分别按两种精度计算残差，先确认各通道在拟合中仍有权重。",
+      "score": 88,
+      "tags": [
+        "系统辨识",
+        "MuJoCo",
+        "社区讨论"
+      ],
+      "links": [
+        {
+          "label": "代码差异与回归测试",
+          "url": "https://github.com/google-deepmind/mujoco/pull/4291/files"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-30",
+      "source": "OPPO India · The Tribune 刊发",
+      "url": "https://www.tribuneindia.com/news/business/oppo-reno17-series-brings-a-trendsetting-portrait-camera-with-50mp-3-5x-telephoto-camera-launching-on-7th-january/amp",
+      "original": "OPPO Reno17 Series Brings a Trendsetting Portrait Camera with 50MP 3.5x Telephoto Camera, Launching on 7th January",
+      "title": "OPPO 印度版 Reno17 和 17c 都配 3.5 倍长焦，超广角分别为 5000 万和 800 万像素",
+      "summary": "OPPO 印度团队 12 月 30 日披露，两款机型都配有 5000 万像素、等效 85 毫米的独立长焦，计划于 1 月 7 日在印度发布。标准版长焦采用 JN5 并配光学防抖。两款后置超广角视场均为 116°，标准版为 5000 万像素，17c 为 800 万像素。",
+      "insight": "公告只明确列出标准版长焦的传感器型号和防抖配置。两款的标称倍率相同，暗光表现仍需实拍。可固定照度和快门速度，核对取景时实际调用的镜头，再比较长焦手持成片率。",
+      "score": 94,
+      "tags": [
+        "手机影像",
+        "长焦",
+        "光学防抖",
+        "超广角"
+      ],
+      "links": [
+        {
+          "label": "Reno17 全球版光学规格",
+          "url": "https://www.oppo.com/en/smartphones/series-reno/reno17/specs/"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 美国授权公报",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12846112-20261229.html",
+      "original": "Optical imaging system (US12846112B2)",
+      "title": "三星电机七片式镜头专利，70° 限制的是视场角与像高焦距比的乘积",
+      "summary": "US12846112B2 的第一项权利要求把七片透镜从物侧起依次排为正、负、正、负、正、负、负光焦度。视场角乘以成像面半对角线与总焦距之比，结果须大于 70°。韩国优先权日为 2022 年 9 月 14 日，美国申请于 2024 年 3 月 21 日公开，2026 年 12 月 29 日获授权。",
+      "insight": "如果成像面半对角线恰为焦距的八成，这一项就要求视场角大于 87.5°。评估具体模组时应先核对有效成像范围，再代入焦距，不能从 70° 直接推断某款手机的视角。",
+      "score": 92,
+      "tags": [
+        "专利",
+        "镜头设计",
+        "光学结构"
+      ],
+      "links": [
+        {
+          "label": "授权公报附图",
+          "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12846112-20261229-D00000.gif"
+        },
+        {
+          "label": "申请公开文本与附图",
+          "url": "https://patents.google.com/patent/US20240094507A1/en"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 美国授权公报",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849066-20261229.html",
+      "original": "Solid-state imaging device and imaging system (US12849066B2)",
+      "title": "佳能堆叠传感器专利在电路基板开孔，把孔内电极接到外部焊盘",
+      "summary": "US12849066B2 将像素和电路分置在两块半导体基板上，中间是布线结构。第一项权利要求限定第二块基板开孔，孔内电极与外接焊盘相连，保护电路也接到该焊盘。该案追溯至 2010 年 6 月 30 日的日本优先权，本次美国继续申请于 2025 年 3 月 20 日公开，2026 年 12 月 29 日授权。",
+      "insight": "看剖面图时，可从外部焊盘分两路追踪到孔内电极和保护电路，再比较不同引出方式占用的芯片边缘面积。授权文本没有给出量产机型或读出速度增益。",
+      "score": 89,
+      "tags": [
+        "专利",
+        "影像传感器",
+        "堆叠",
+        "互连"
+      ],
+      "links": [
+        {
+          "label": "授权公报附图",
+          "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849066-20261229-D00000.gif"
+        },
+        {
+          "label": "申请公开文本与附图",
+          "url": "https://patents.google.com/patent/US20250097608A1/en"
+        }
+      ],
+      "reviewed": true
+    }
+  ],
+  "note": "",
+  "checked": "2026-12-31T23:14:43+00:00",
+  "producer": "codex"
+}
