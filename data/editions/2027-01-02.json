@@ -1,0 +1,404 @@
+{
+  "day": "2027-01-02",
+  "items": [
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-31",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.49599",
+      "original": "DexFacet: Capability-Factored Learning for Long-Horizon Bimanual Dexterous Manipulation",
+      "title": "DexFacet 双手拧螺丝，30 次里有 26 次咬合，只有 9 次拧紧",
+      "summary": "DexFacet 用模仿学习协调双手，再用局部强化学习补上单手转动物体的动作。实机从桌面开始，刷拭方块完成 15/20，扫码后放回完成 9/20，拧螺丝完成 9/30。单独摆好起始姿态测试拧紧时，成功了 15/30。",
+      "insight": "螺纹斜着咬合，下一步就可能拧不动。复现时保存每次咬合后的相对角度和指尖受力，用同一套拧紧策略回放，找出需要重新对准的姿态。",
+      "score": 98,
+      "tags": [
+        "灵巧手",
+        "双手协作",
+        "手内操作",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.49599v1"
+        },
+        {
+          "label": "项目与实机演示",
+          "url": "https://aus.bot/research/dexfacet/"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-31",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.51062",
+      "original": "CarryMPC: CBF-Based Nonlinear MPC for Cooperative Humanoid Loco-Manipulation",
+      "title": "两台 G1 协同搬运，平稳走八字时平均水平误差 1.8 厘米，受推时峰值达 31.9 厘米",
+      "summary": "CarryMPC 用控制障碍函数约束双机和载荷，以 10 Hz 求解非线性模型预测控制。实机八字轨迹扣除前 4 秒，载荷保持水平时平均水平位置误差为 1.8 厘米，人工推扰组均值为 5.2 厘米、峰值为 31.9 厘米。20 组随机障碍布局中的 75% 通过率来自仿真，单步二次规划基线为 10%。",
+      "insight": "求解耗时中位数为 61 至 64 毫秒，各次试验仍有 0.2% 至 5.8% 的求解超出控制周期。复测可把超时帧和载荷侵入预留间隙的时刻对齐，检查推扰时是否需要减速。",
+      "score": 97,
+      "tags": [
+        "双足",
+        "人形",
+        "协同搬运",
+        "MPC",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.51062v1"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-31",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.49752",
+      "original": "DexGenTransfer: Cross-Embodiment Dexterous Grasp Generation with Training-Free Interaction Adaptation",
+      "title": "DexGenTransfer 把人手抓姿迁移到五种机械手，Wuji Hand 实机抓取成功率为 76%",
+      "summary": "先生成 MANO 人手抓姿，再按语义关键点拟合目标手，逐指修正接触。作者用五种机械手做仿真，另在 Franka FR3 上装配 20 自由度 Wuji Hand，用固定的 L515 提取物体点云。在选取的 25 种物体上，作者报告实机抓取成功率为 76%。",
+      "insight": "25 是物体数，文中未逐件列出实机尝试次数。仓库提供生成器权重与 SAPIEN 仿真流程，未包含实机部署脚本。可先按物体统计接近时碰撞、合指后滑落和提起成功三类结果。",
+      "score": 96,
+      "tags": [
+        "灵巧手",
+        "抓取",
+        "跨本体迁移",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.49752v1"
+        },
+        {
+          "label": "代码与开放范围",
+          "url": "https://github.com/MingX1ao/DexGenTransfer"
+        },
+        {
+          "label": "实机补充视频",
+          "url": "https://github.com/MingX1ao/DexGenTransfer/releases/tag/video-v1.0"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-30",
+      "source": "GitHub · DexRobot #4",
+      "url": "https://github.com/DexRobot/dexrobot_mujoco/issues/4",
+      "original": "DexHand021: joints oscillate at the torque limit on MuJoCo 4.x and do not reach their targets",
+      "title": "DexHand021 仿真到位后仍在抖，复测发现速度阈值漏掉了小幅振荡",
+      "summary": "社区逐个驱动右手 20 个执行器，每个测试 4 个目标。偏差超过关节行程 10% 的目标，在 MuJoCo 3.17.0 中有 1/80，在 4.2.0 中有 25/80。原帖作者加入 0.01 kg·m² 折算惯量后，阶跃测试全部到位，但从振荡状态起步，1 毫秒步长下仍有 19/20 个关节持续换向。",
+      "insight": "1 月 1 日复测者承认原先约 0.5 rad/s 的判据漏检了小振荡。应同时记录速度换向和力矩是否反复触及 ±10 N·m。帖中为数值稳定而调的惯量缺乏电机实测依据。",
+      "score": 95,
+      "tags": [
+        "灵巧手",
+        "力矩限幅",
+        "仿真",
+        "复现讨论"
+      ],
+      "links": [
+        {
+          "label": "扰动试验与分母",
+          "url": "https://github.com/DexRobot/dexrobot_mujoco/issues/4#issuecomment-8257506465"
+        },
+        {
+          "label": "复测更正",
+          "url": "https://github.com/DexRobot/dexrobot_mujoco/issues/4#issuecomment-8270555129"
+        },
+        {
+          "label": "右手模型",
+          "url": "https://github.com/DexRobot/dexrobot_mujoco/blob/9ab1423/dexrobot_mujoco/models/dexhand021_right.xml"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-31",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.50194",
+      "original": "EchoLoco: Adapting Kinematic Motion Planners to Pre-Trained Humanoid Whole-Body Controllers",
+      "title": "EchoLoco 校准后 G1 平移漂移降到 6.50%，弧线航向误差却变大",
+      "summary": "研究者用执行模型预测全身控制器能走出的轨迹，再修正规划指令。29 自由度 G1 实机每种方案各测 21 次。开环平移漂移为 12.21%，零样本方案为 7.47%。另采 100 段动作，筛出 92 段做校准后，漂移降到 6.50%，弧线航向误差从 8.51° 升到 10.01°。",
+      "insight": "同样校准后关闭指令修正，漂移为 6.85%，弧线航向误差为 9.85°。可按转弯半径和脚底摩擦分组，分别比较横向偏离与转向误差。",
+      "score": 94,
+      "tags": [
+        "人形",
+        "全身控制",
+        "里程计",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.50194v1"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-31",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.50035",
+      "original": "QR-DOV: A DeepONet-Aided Unscented Kalman Filter for Quadrupedal Robot Navigation",
+      "title": "四足机器人靠本体传感定位，QR-DOV 比腿式里程计平均降低 43.9% 的位置误差",
+      "summary": "作者对 ANYmal-D 的 20 条轨迹与 Go2 的 9 条轨迹做交叉验证。网络以 50 Hz 估计速度，误差状态无迹卡尔曼滤波器以 100 Hz 预测。按两套数据取平均，位置均方根误差比腿式里程计降低 43.88%，比神经测量网络基线降低 26.50%。",
+      "insight": "这组结果来自离线实录。缺乏绝对航向参考时，偏航误差仍会累积。可按里程切成等长区间，分别统计碎石、平地与连续转向时的水平漂移。",
+      "score": 93,
+      "tags": [
+        "四足",
+        "状态估计",
+        "腿式里程计",
+        "实录数据"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.50035v1"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2027-01-01",
+      "source": "GitHub · 双轮腿项目",
+      "url": "https://github.com/iselinecastel-source/Two-Wheeled-Bipedal-Robot",
+      "original": "Two-Wheeled Bipedal Robot",
+      "title": "双轮腿原型用两侧髋关节角度差估计坡度，公开倾斜托盘演示和摔倒录像",
+      "summary": "这台外接 24 V 电源的原型以 10 Hz 速度环给出目标俯仰角，100 Hz 姿态环调节轮速。横滚控制先从机身侧倾中扣除两腿高度差带来的倾角，再让两腿反向伸缩。作者公开了托盘倾斜、推扰恢复及晃动摔倒的视频。",
+      "insight": "演示没有给出最大可调平坡度或重复成功率，作者还提示说明文档的增益已经过时。可固定固件版本，扫过车身高度与斜坡角度，比较横滚残差和髋关节饱和时间。",
+      "score": 92,
+      "tags": [
+        "轮足",
+        "双轮腿",
+        "姿态控制",
+        "实机"
+      ],
+      "links": [
+        {
+          "label": "横滚控制源码",
+          "url": "https://github.com/iselinecastel-source/Two-Wheeled-Bipedal-Robot/blob/ab13c67/Firmware/Main/level.cpp"
+        },
+        {
+          "label": "主循环",
+          "url": "https://github.com/iselinecastel-source/Two-Wheeled-Bipedal-Robot/blob/ab13c67/Firmware/Main/Main.ino"
+        },
+        {
+          "label": "实机视频目录",
+          "url": "https://github.com/iselinecastel-source/Two-Wheeled-Bipedal-Robot/tree/ab13c67/Media/videos"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "论文",
+      "date": "2026-12-31",
+      "source": "arXiv",
+      "url": "https://arxiv.org/abs/2612.50100",
+      "original": "DexTactile-Harness: Visuotactile In-Context Learning for Dexterous Manipulation",
+      "title": "给视觉示范配上触觉，220 个配对回合多成功 7 次，电动拧螺丝反降 2 次",
+      "summary": "DexTactile-Harness 离线对齐示范中的图像、触觉和动作，在线按操作阶段查阅接触线索。DexJoCo2 选取的 11 项任务中，视触觉方案成功 199/220，纯视觉基线为 192/220。分项看，6 项提高、3 项持平、2 项下降，电动拧螺丝从 19/20 降到 17/20。",
+      "insight": "论文把单独开关在线触觉的消融列为后续工作。可固定示范和动作步数，交叉开关示范触觉与实时触觉，测出哪类任务仅靠接触示例就能改善。",
+      "score": 90,
+      "tags": [
+        "灵巧手",
+        "触觉",
+        "接触操作",
+        "基准测试"
+      ],
+      "links": [
+        {
+          "label": "论文全文",
+          "url": "https://arxiv.org/html/2612.50100v1"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2026-12-30",
+      "source": "GitHub · Unitree ROS #165",
+      "url": "https://github.com/unitreerobotics/unitree_ros/issues/165",
+      "original": "URDF and MJCF files of the same robot disagree (B2 head 100 kg, G1 torque limits, G1+ and H1 masses, hand joints)",
+      "title": "同一版 G1 踝关节，URDF 限矩 35 N·m，MJCF 写的是 50 N·m",
+      "summary": "宇树 ROS 仓库的社区核查覆盖 18 对同名模型。对照提交 aba18f4 的 G1 29 自由度 rev_1_0 文件，左踝俯仰的角度范围一致，URDF 的 effort 为 35，MJCF 的关节执行器力矩范围为 ±50 N·m。两份文件给仿真控制器留下的余量相差 15 N·m。",
+      "insight": "模型差异无法判定硬件额定力矩。先确认加载器是否实际执行限幅，再对同一单脚支撑轨迹分别采用两档上限，统计饱和时长和踝角跟踪误差。",
+      "score": 90,
+      "tags": [
+        "双足",
+        "人形",
+        "力矩控制",
+        "模型核查"
+      ],
+      "links": [
+        {
+          "label": "G1 的 URDF",
+          "url": "https://github.com/unitreerobotics/unitree_ros/blob/aba18f4/robots/g1_description/g1_29dof_rev_1_0.urdf"
+        },
+        {
+          "label": "同版 MJCF",
+          "url": "https://github.com/unitreerobotics/unitree_ros/blob/aba18f4/robots/g1_description/g1_29dof_rev_1_0.xml"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "motion",
+      "kind": "开源",
+      "date": "2027-01-01",
+      "source": "GitHub · MuJoCo #4305",
+      "url": "https://github.com/google-deepmind/mujoco/issues/4305",
+      "original": "multiccd under-reports the depth of a tilted capsule near a mesh edge (0.016 mm instead of 0.435 mm in 4.2.0)",
+      "title": "MuJoCo 网格边缘接触复现，胶囊体平移 1 微米，报告穿透深度跳变约 0.43 毫米",
+      "summary": "MuJoCo 4.2.0 用户让倾斜的胶囊体接触立方体网格边缘。Linux 复测只把 Y 坐标从 5.119 改到 5.120 毫米，报告深度就从 0.0004 变为 0.4336 毫米。两处的几何距离查询都给出约 0.4336 毫米，改用盒体或单接触也与之相符。",
+      "insight": "原帖在边缘附近随机取了 1,500 个姿态，40 个的深度偏差超过 0.02 毫米。这个比例只适用于该采样范围。可把指尖模型沿棱边逐点平移，同时记录接触深度与法向力，排查抓持抖动。",
+      "score": 88,
+      "tags": [
+        "接触仿真",
+        "MuJoCo",
+        "复现讨论"
+      ],
+      "links": [
+        {
+          "label": "Linux 相邻姿态复测",
+          "url": "https://github.com/google-deepmind/mujoco/issues/4305#issuecomment-8292127179"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-31",
+      "source": "长光辰芯 Gpixel",
+      "url": "https://www.gpixel.com/en/details_248.html",
+      "original": "Gpixel Introduces GCINE2252: 52 MP Micro Four Thirds Sensor with 8K Video, Single-Exposure HDR and All-Pixel Autofocus",
+      "title": "长光辰芯发布 5200 万像素 M43 传感器，4K 两档读出模式的动态范围相差 12.6 dB",
+      "summary": "GCINE2252 采用 2.15 微米背照式像素、Quad Bayer 滤色阵列和 2×2 片上微透镜，支持全像素相位对焦。厂商标注，4K 120 帧单增益为 12 位、79.1 dB，功耗 730 毫瓦。双增益下，4K 60 帧为 14 位、86 dB，4K 30 帧为 16 位、91.7 dB。",
+      "insight": "最高动态范围与最高帧率对应不同读出模式。评估运动相机时，可在同一曝光时间下拍摄逆光运动标靶，分档测量高光剪切、读出时间和持续录制温升。",
+      "score": 98,
+      "tags": [
+        "影像传感器",
+        "CMOS",
+        "双增益",
+        "相位对焦"
+      ],
+      "links": [
+        {
+          "label": "中文产品规格",
+          "url": "https://www.gpixel.com/pro_details_11321.html"
+        },
+        {
+          "label": "行业报道",
+          "url": "https://petapixel.com/2026/12/31/gpixels-new-52mp-micro-four-thirds-sensor-could-fix-the-formats-resolution-problem/"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2027-01-01",
+      "source": "Digital Camera World",
+      "url": "https://www.digitalcameraworld.com/tech/android-phones/rugone-xsnap-7-pro-review",
+      "original": "RugOne Xsnap 7 Pro review: a rugged phone with a pop-out action camera",
+      "title": "RugOne 可拆运动相机实测，户外遥控约 15 米，断连后仍能按键录制",
+      "summary": "Xsnap 7 Pro 的磁吸相机可独立存储，最高录制 2.7K 30 帧，靠手机热点连接专用应用。评测者在户外测得约 15 米、隔墙约 10 米，低于厂商宣称的 50 米。单次续航约 40 分钟，最高分辨率下更短。",
+      "insight": "相机没有自动对焦，强防抖会裁切画面，断连后应用有时难以重连。做胸挂或头戴测试时，可分别记录可用视角、预览掉线距离和本地录像是否连续。",
+      "score": 94,
+      "tags": [
+        "手机",
+        "可拆卸相机",
+        "运动相机",
+        "实测"
+      ],
+      "links": [
+        {
+          "label": "厂商磁吸结构介绍",
+          "url": "https://www.ulefone.com/blogs/newsroom/ai-evolve-your-armor-join-ulefone-at-eletrolar-show-2026"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 专利授权",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849490-20261229.html",
+      "original": "Camera module with improved degree of design freedom, and electronic device comprising same (US12849490B2)",
+      "title": "三星相机模组专利沿硬板对角线折叠软板，让连接器换边出线",
+      "summary": "三星电子的 US12849490B2 把相机固定在刚性电路板正面，柔性部分从背面延伸。按权利要求 1，折轴穿过两处对角，折叠可让连接器分别朝向两条相互垂直的板边。韩国优先权日为 2021 年 11 月 1 日，美国申请于 2025 年 10 月 30 日公开，2026 年 12 月 29 日获授权。",
+      "insight": "这为同一模组适配两种主板接口位置提供了方案，尚无量产依据。评估时可叠加两种布线状态的厚度图，检查折弯半径、连接器净空和装配后回弹。",
+      "score": 90,
+      "tags": [
+        "专利",
+        "相机模组",
+        "柔性电路板"
+      ],
+      "links": [
+        {
+          "label": "美国申请公开文本与图示说明",
+          "url": "https://patents.google.com/patent/US20250338404A1/en"
+        },
+        {
+          "label": "USPTO 专利全文",
+          "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849490.pn.&db=USPAT"
+        }
+      ],
+      "reviewed": true
+    },
+    {
+      "section": "imaging",
+      "kind": "产业",
+      "date": "2026-12-29",
+      "source": "USPTO · 专利授权",
+      "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849545-20261229.html",
+      "original": "Contact structure of camera module and electronic device comprising same (US12849545B2)",
+      "title": "三星后摄结构专利用固定件连通外露装饰件与内部支架",
+      "summary": "US12849545B2 在导电相机装饰件和固定件之间加入导电件。固定件一处接通装饰件，一处连接后部结构，另一处接到支架，同时承担相机组件或电路板的固定。最早韩国优先权日为 2020 年 9 月 22 日，本次美国申请于 2025 年 8 月 14 日公开，2026 年 12 月 29 日获授权。",
+      "insight": "接触压力同时受固定方式和装配公差影响。可在不同锁付扭矩下测装饰件到支架的接触电阻，再经跌落和温度循环复测。授权文本无法证明具体机型已采用。",
+      "score": 86,
+      "tags": [
+        "专利",
+        "相机模组",
+        "结构设计"
+      ],
+      "links": [
+        {
+          "label": "申请公开文本",
+          "url": "https://patents.google.com/patent/US20250261352A1/en"
+        },
+        {
+          "label": "授权公报分解图",
+          "url": "https://patentsgazette.uspto.gov/week52/OG/html/1553-5/US12849545-20261229-D00000.gif"
+        },
+        {
+          "label": "USPTO 专利全文",
+          "url": "https://ppubs.uspto.gov/pubwebapp/external.html?q=12849545.pn.&db=USPAT"
+        }
+      ],
+      "reviewed": true
+    }
+  ],
+  "note": "",
+  "checked": "2027-01-01T23:09:15+00:00",
+  "producer": "codex"
+}
